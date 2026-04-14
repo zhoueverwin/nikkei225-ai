@@ -1,0 +1,23 @@
+以下の決算データに基づいて、JSON形式でレポートを生成してください。
+
+企業: {company_name} ({company_code})
+決算期: {fiscal_year} {fiscal_period}
+会計基準: {accounting_standard}
+
+主要業績:
+{metrics_text}
+
+前年同期比:
+{yoy_text}
+
+以下のJSON形式で回答してください（他のテキストは不要）:
+{{
+  "title": "{fiscal_year} {period_label} 決算短信 AIサマリー",
+  "signal": "positive" or "negative" or "neutral",
+  "summary": "3-4文の分析サマリー。何が起きたか、なぜか、注意点は何か。"
+}}
+
+signalの判断基準:
+- positive: 増収増益、または特筆すべきポジティブ要因がある
+- negative: 減収減益、または重大なリスク要因がある
+- neutral: 増収減益/減収増益の混在、または横ばい

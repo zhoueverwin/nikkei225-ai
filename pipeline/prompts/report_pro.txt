@@ -1,0 +1,62 @@
+以下の決算データに基づいて、詳細分析レポートをJSON形式で生成してください。
+
+企業: {company_name} ({company_code})
+決算期: {fiscal_year} {fiscal_period}
+会計基準: {accounting_standard}
+
+【損益計算書】
+{pl_text}
+
+【財政状態】
+{bs_text}
+
+【1株当たり情報】
+{eps_text}
+
+【セグメント情報】
+{segments_text}
+
+【テクニカル指標】
+{technicals_text}
+
+【進捗率】
+{progress_text}
+
+以下のJSON形式で回答してください（他のテキストは不要）:
+{{
+  "title": "{fiscal_year} {period_label} 決算短信 詳細分析",
+  "signal": "positive" or "negative" or "neutral",
+  "summary": "2-3文の要約",
+  "fivePointAnalysis": [
+    {{
+      "title": "業績はどうだったか？",
+      "tag": "好調" or "減益" or "横ばい" etc.,
+      "tagColor": "positive" or "negative" or "caution" or "info",
+      "body": "3-4文の分析"
+    }},
+    {{
+      "title": "予想に対する進捗は？",
+      "tag": "順調" or "やや遅れ" or "予想非開示" etc.,
+      "tagColor": "positive" or "negative" or "caution" or "info",
+      "body": "3-4文の分析"
+    }},
+    {{
+      "title": "何が変わったか？",
+      "tag": "キーワード（例: 資源安、OpenAI効果）",
+      "tagColor": "positive" or "negative" or "caution" or "info",
+      "body": "3-4文の分析"
+    }},
+    {{
+      "title": "業績予想の修正は？",
+      "tag": "上方修正" or "据え置き" or "予想非開示" etc.,
+      "tagColor": "positive" or "negative" or "caution" or "info",
+      "body": "3-4文の分析"
+    }},
+    {{
+      "title": "注意すべきリスクは？",
+      "tag": "要注意" or "注意" or "低リスク",
+      "tagColor": "caution" or "negative" or "info",
+      "body": "3-4文の分析"
+    }}
+  ]
+}}

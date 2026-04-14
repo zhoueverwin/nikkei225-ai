@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+*.egg
+
+# Node
+node_modules/
+dist/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data
+data/
+*.csv
+!scan_results.csv
+
+# Secrets
+config.py
+
+# Test artifacts
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Build
+*.b64
+chart_b64_*.txt
+chart_data_*.json
+
+# PDFs (large binary files)
+*.pdf
+
+# Reports (generated)
+report_*.html
+
+# gstack
+.claude/skills/gstack/
+
+# TDnet downloads
+tdnet_kessan_downloads/
+nikkei225-ai/

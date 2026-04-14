@@ -1,0 +1,62 @@
+以下の決算データに基づいて、統合分析レポートをJSON形式で生成してください。
+Pro+レポートとして、スコアリング・リスクマトリクス・タイムラインを含めてください。
+
+企業: {company_name} ({company_code})
+決算期: {fiscal_year} {fiscal_period}
+会計基準: {accounting_standard}
+
+【損益計算書】
+{pl_text}
+
+【財政状態】
+{bs_text}
+
+【1株当たり情報】
+{eps_text}
+
+【セグメント情報】
+{segments_text}
+
+【テクニカル指標】
+{technicals_text}
+
+【進捗率】
+{progress_text}
+
+【マクロ環境メモ】
+{macro_text}
+
+以下のJSON形式で回答してください（他のテキストは不要）:
+{{
+  "title": "{fiscal_year} {period_label} 統合分析レポート",
+  "signal": "positive" or "negative" or "neutral",
+  "summary": "3-4文の総合評価",
+  "scores": {{
+    "performance": "A+" or "A" or "B+" or "B" or "C+" or "C" or "D",
+    "financial": "同上",
+    "growth": "同上",
+    "risk": "同上"
+  }},
+  "riskMatrix": [
+    {{
+      "level": "high" or "medium" or "low",
+      "title": "リスク名",
+      "desc": "1-2文の説明"
+    }}
+  ],
+  "timeline": [
+    {{
+      "date": "YYYY年MM月",
+      "event": "イベント内容",
+      "importance": "critical" or "important" or "info"
+    }}
+  ],
+  "macroOverlay": "3-4文のマクロ環境分析"
+}}
+
+riskMatrixは4-6項目、timelineは3-5項目で作成してください。
+scoresの基準:
+- A+/A: 業種上位10-20%の水準
+- B+/B: 業種平均付近
+- C+/C: 業種平均以下だが致命的ではない
+- D: 深刻な懸念あり
