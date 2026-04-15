@@ -41,13 +41,33 @@ def _fmt(val, unit=1_000_000) -> str:
     """Format number in Japanese yen style."""
     if val is None:
         return "データなし"
-    return format_yen(val, unit)
+    try:
+        return format_yen(float(val), unit)
+    except (TypeError, ValueError):
+        return str(val)
 
 
 def _pct(val) -> str:
     if val is None:
         return "N/A"
-    return format_change(val)
+    try:
+        return format_change(float(val))
+    except (TypeError, ValueError):
+        return str(val)
+
+
+def _parse_unit(unit_val) -> int:
+    """Convert unit string or number to numeric multiplier."""
+    if isinstance(unit_val, (int, float)):
+        return int(unit_val)
+    if isinstance(unit_val, str):
+        if "百万" in unit_val:
+            return 1_000_000
+        if "千" in unit_val:
+            return 1_000
+        if "億" in unit_val:
+            return 100_000_000
+    return 1_000_000  # default: 百万円
 
 
 def _pair_text(label: str, pair: dict, unit: int = 1_000_000) -> str:
@@ -114,49 +134,75 @@ def _gen_overview(ctx: dict) -> str:
     pl = fd.get("pl", {})
     bs = fd.get("bs", {})
     ps = fd.get("per_share", {})
-    unit = fd.get("unit", 1_000_000)
+    unit = _parse_unit(fd.get("unit", 1_000_000))
 
-    lines = [
-        f"## {company['name']}（{company['id']}）の決算概要\n",
-        f"**決算期:** {fd.get('fiscal_year', '')} {fd.get('fiscal_period', '')}",
-        f"**会計基準:** {fd.get('accounting_standard', 'N/A')}\n",
-    ]
+    name = company["name"]
+    fy = fd.get("fiscal_year", "")
+    fp = fd.get("fiscal_period", "")
 
-    # P&L
+    # Lead with the report summary if available (the smart analysis)
+    summary = ""
+    if ctx["report"] and ctx["report"].get("summary"):
+        summary = ctx["report"]["summary"]
+
+    lines = [f"## {name}（{company['id']}）{fy} {fp}\n"]
+
+    if summary:
+        lines.append(f"{summary}\n")
+
+    # Key metrics table
     revenue = pl.get("revenue", {})
-    net_income = pl.get("net_income", {})
-    pretax = pl.get("pretax_profit", {})
     op = pl.get("operating_profit", {})
+    pretax = pl.get("pretax_profit", {})
+    net_income = pl.get("net_income", {})
 
-    if revenue.get("current"):
-        lines.append(_pair_text("売上高/収益", revenue, unit))
-    if pretax.get("current"):
-        lines.append(_pair_text("税引前利益", pretax, unit))
-    elif op.get("current"):
-        lines.append(_pair_text("営業利益", op, unit))
-    if net_income.get("current"):
-        lines.append(_pair_text("最終利益", net_income, unit))
+    has_data = any(p.get("current") for p in [revenue, op, pretax, net_income])
+    if has_data:
+        lines.append("| 項目 | 当期 | 前年同期比 |")
+        lines.append("|------|------|-----------|")
+        for key, label, pair in [
+            ("rev", "売上高", revenue),
+            ("op", "営業利益", op),
+            ("pretax", "税引前利益", pretax),
+            ("ni", "最終利益", net_income),
+        ]:
+            if pair.get("current") is not None:
+                curr_str = _fmt(pair["current"], unit)
+                yoy_str = _pct(pair.get("yoy_pct")) if pair.get("yoy_pct") is not None else "N/A"
+                lines.append(f"| {label} | {curr_str} | {yoy_str} |")
+
+    # Profitability analysis
+    if revenue.get("current") and op.get("current"):
+        margin = round(float(op["current"]) / float(revenue["current"]) * 100, 1)
+        level = "高水準" if margin > 15 else "標準的" if margin > 5 else "低水準"
+        lines.append(f"\n営業利益率は **{margin}%** で{level}です。")
 
     # EPS
     eps = ps.get("eps", {})
     if eps.get("current"):
-        lines.append(f"\n**EPS:** {eps['current']}円（前期: {eps.get('prior', 'N/A')}円）")
+        eps_line = f"EPS: **{eps['current']}円**"
+        if eps.get("prior"):
+            eps_change = round((float(eps["current"]) - float(eps["prior"])) / abs(float(eps["prior"])) * 100, 1)
+            direction = "増加" if eps_change > 0 else "減少"
+            eps_line += f"（前期{eps['prior']}円から{abs(eps_change):.1f}%{direction}）"
+        lines.append(eps_line)
 
     # BS
     eq_ratio = bs.get("equity_ratio", {})
     if eq_ratio.get("current"):
-        lines.append(f"**自己資本比率:** {eq_ratio['current']}%（前期末: {eq_ratio.get('prior', 'N/A')}%）")
+        ratio = float(eq_ratio["current"])
+        health = "極めて健全" if ratio > 50 else "健全" if ratio > 30 else "やや注意" if ratio > 15 else "要注意"
+        lines.append(f"自己資本比率: **{ratio}%**（{health}）")
 
     # Price
-    if ctx["prices"]:
+    if ctx["prices"] and len(ctx["prices"]) >= 2:
         latest = ctx["prices"][-1]
-        lines.append(f"\n**直近株価:** {latest['close']:,.0f}円（{latest['date']}）")
+        oldest = ctx["prices"][0]
+        price_change = round((latest["close"] - oldest["close"]) / oldest["close"] * 100, 1)
+        direction = "上昇" if price_change > 0 else "下落"
+        lines.append(f"\n直近株価: **{latest['close']:,.0f}円**（{len(ctx['prices'])}日間で{abs(price_change):.1f}%{direction}）")
 
-    # Report summary
-    if ctx["report"] and ctx["report"].get("summary"):
-        lines.append(f"\n**AI分析:** {ctx['report']['summary']}")
-
-    lines.append("\n\n出典: 決算短信、株価データ（Yahoo Finance）")
+    lines.append(f"\n出典: {fy} {fp} 決算短信、株価データ（Yahoo Finance）")
     return "\n".join(lines)
 
 
@@ -166,7 +212,7 @@ def _gen_pl(ctx: dict) -> str:
         return "損益計算書のデータがまだ取得されていません。"
 
     pl = fd.get("pl", {})
-    unit = fd.get("unit", 1_000_000)
+    unit = _parse_unit(fd.get("unit", 1_000_000))
 
     lines = ["## 損益計算書サマリー\n"]
     lines.append("| 項目 | 前年同期 | 当期 | 増減率 |")
@@ -203,7 +249,7 @@ def _gen_bs(ctx: dict) -> str:
         return "財政状態のデータがまだ取得されていません。"
 
     bs = fd.get("bs", {})
-    unit = fd.get("unit", 1_000_000)
+    unit = _parse_unit(fd.get("unit", 1_000_000))
 
     lines = ["## 財政状態\n"]
     lines.append("| 項目 | 前期末 | 当期末 | 変化 |")
@@ -320,7 +366,7 @@ def _gen_yoy(ctx: dict) -> str:
     pl = fd.get("pl", {})
     bs = fd.get("bs", {})
     ps = fd.get("per_share", {})
-    unit = fd.get("unit", 1_000_000)
+    unit = _parse_unit(fd.get("unit", 1_000_000))
 
     lines = ["## 前年同期比較\n"]
     lines.append("| 項目 | 前年同期 | 当期 | 変化率 |")

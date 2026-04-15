@@ -439,6 +439,107 @@ def filter_kessan_tanshin(
     return results
 
 
+# ============================================================================
+# IR Disclosure Type Classification
+# ============================================================================
+
+DISCLOSURE_TYPES = {
+    "kessan_tanshin": {
+        "label": "決算短信",
+        "patterns": ["決算短信"],
+        "exclude": ["訂正"],
+        "icon": "📊",
+    },
+    "forecast_revision": {
+        "label": "業績修正",
+        "patterns": ["業績予想", "業績修正", "通期業績予想", "業績の修正"],
+        "exclude": ["決算短信"],
+        "icon": "📈",
+    },
+    "buyback": {
+        "label": "自社株買い",
+        "patterns": ["自己株式の取得", "自社株買い", "自己株式取得", "自己株券買付"],
+        "exclude": [],
+        "icon": "💰",
+    },
+    "dividend_change": {
+        "label": "配当修正",
+        "patterns": ["配当予想", "配当の修正", "増配", "減配", "配当方針"],
+        "exclude": ["決算短信"],
+        "icon": "💵",
+    },
+    "ma": {
+        "label": "M&A",
+        "patterns": ["買収", "合併", "事業譲渡", "株式取得", "TOB", "公開買付", "資本業務提携"],
+        "exclude": [],
+        "icon": "🤝",
+    },
+    "equity_issuance": {
+        "label": "増資・新株発行",
+        "patterns": ["新株式発行", "公募増資", "第三者割当", "MSCB", "転換社債"],
+        "exclude": [],
+        "icon": "📉",
+    },
+    "stock_split": {
+        "label": "株式分割",
+        "patterns": ["株式分割", "株式併合"],
+        "exclude": [],
+        "icon": "✂️",
+    },
+    "partnership": {
+        "label": "業務提携",
+        "patterns": ["業務提携", "資本提携", "戦略的提携"],
+        "exclude": ["資本業務提携"],  # already in M&A
+        "icon": "🤝",
+    },
+    "ir_event": {
+        "label": "IR資料・説明会",
+        "patterns": ["決算説明会", "経営方針", "中期経営計画", "投資家向け説明会"],
+        "exclude": [],
+        "icon": "🎤",
+    },
+}
+
+
+def classify_disclosure(title: str) -> str | None:
+    """Classify a TDnet disclosure title into one of our types.
+
+    Returns the type key (e.g. 'forecast_revision') or None if unknown.
+    Order matters: more specific patterns checked first.
+    """
+    title_normalized = title.replace("（", "(").replace("）", ")")
+    if "訂正" in title:
+        return None  # skip corrections
+
+    for type_key, spec in DISCLOSURE_TYPES.items():
+        for pattern in spec["patterns"]:
+            if pattern in title_normalized:
+                # Check exclusions
+                if any(ex in title_normalized for ex in spec["exclude"]):
+                    continue
+                return type_key
+    return None
+
+
+def filter_ir_disclosures(
+    disclosures: list[Disclosure],
+    types: list[str] = None,
+) -> list[tuple[Disclosure, str]]:
+    """Filter disclosures to all IR-relevant types, returning (disclosure, type_key) tuples.
+
+    Args:
+        disclosures: List of all disclosures
+        types: Optional list of type keys to include. If None, all IR types.
+    """
+    results = []
+    allowed = set(types) if types else set(DISCLOSURE_TYPES.keys())
+    for d in disclosures:
+        type_key = classify_disclosure(d.title)
+        if type_key and type_key in allowed:
+            results.append((d, type_key))
+    return results
+
+
 def _resolve_kabutan_cdn_url(disclosure: Disclosure) -> Optional[str]:
     """
     Scrape the Kabutan disclosure page to find the actual CDN PDF URL.

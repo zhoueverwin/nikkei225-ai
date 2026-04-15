@@ -110,6 +110,67 @@ CREATE TABLE IF NOT EXISTS users (
     created_at          TEXT DEFAULT (datetime('now'))
 );
 
+CREATE TABLE IF NOT EXISTS watchlist (
+    id              TEXT PRIMARY KEY,
+    user_ip         TEXT NOT NULL,
+    company_id      TEXT NOT NULL REFERENCES companies(id),
+    created_at      TEXT DEFAULT (datetime('now')),
+    UNIQUE(user_ip, company_id)
+);
+
+CREATE TABLE IF NOT EXISTS earnings_calendar (
+    id              TEXT PRIMARY KEY,
+    company_id      TEXT NOT NULL REFERENCES companies(id),
+    expected_date   TEXT NOT NULL,
+    fiscal_year     TEXT,
+    fiscal_period   TEXT,
+    confirmed       INTEGER DEFAULT 0,
+    source          TEXT,
+    created_at      TEXT DEFAULT (datetime('now')),
+    UNIQUE(company_id, expected_date)
+);
+
+CREATE TABLE IF NOT EXISTS premium_reports (
+    id              TEXT PRIMARY KEY,
+    report_type     TEXT NOT NULL DEFAULT 'company',  -- 'company' | 'industry' | 'macro' | 'theme'
+    company_id      TEXT REFERENCES companies(id),     -- null for industry/macro reports
+    sector          TEXT,                              -- for industry reports
+    title           TEXT NOT NULL,
+    summary         TEXT,
+    preview         TEXT,
+    content         TEXT NOT NULL,
+    price_jpy       INTEGER DEFAULT 980,
+    published_at    TEXT DEFAULT (datetime('now')),
+    author          TEXT DEFAULT 'AI Analyst',
+    tags            TEXT,
+    cover_emoji     TEXT DEFAULT '📊'
+);
+
+CREATE TABLE IF NOT EXISTS ai_summary_usage (
+    id              TEXT PRIMARY KEY,
+    user_ip         TEXT NOT NULL,
+    disclosure_id   TEXT NOT NULL,
+    used_at         TEXT DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_ai_summary_ip_date ON ai_summary_usage(user_ip, used_at);
+
+CREATE TABLE IF NOT EXISTS premium_purchases (
+    id              TEXT PRIMARY KEY,
+    user_ip         TEXT NOT NULL,
+    report_id       TEXT NOT NULL REFERENCES premium_reports(id),
+    paid_jpy        INTEGER NOT NULL,
+    paid_at         TEXT DEFAULT (datetime('now')),
+    UNIQUE(user_ip, report_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_premium_reports_company ON premium_reports(company_id);
+CREATE INDEX IF NOT EXISTS idx_premium_reports_published ON premium_reports(published_at DESC);
+CREATE INDEX IF NOT EXISTS idx_premium_purchases_ip ON premium_purchases(user_ip);
+
+CREATE INDEX IF NOT EXISTS idx_watchlist_ip ON watchlist(user_ip);
+CREATE INDEX IF NOT EXISTS idx_calendar_date ON earnings_calendar(expected_date);
+
 CREATE UNIQUE INDEX IF NOT EXISTS idx_stock_prices_company_date
     ON stock_prices(company_id, date);
 

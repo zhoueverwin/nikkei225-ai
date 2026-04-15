@@ -3,6 +3,8 @@
 @theme {
   --font-sans: "Noto Sans JP", "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", monospace;
+
+  /* Light theme */
   --color-bg: #FFFFFF;
   --color-surface: #F7F8FA;
   --color-surface-hover: #EFF0F3;
@@ -11,9 +13,26 @@
   --color-text-primary: #1A1A2E;
   --color-text-secondary: #6B7280;
   --color-text-muted: #9CA3AF;
+
+  /* Signal colors (Japanese convention) */
   --color-positive: #DC2626;
   --color-negative: #2563EB;
   --color-neutral: #6B7280;
+
+  /* Accent */
   --color-accent: #0891B2;
   --color-accent-light: #ECFEFF;
+}
+
+/* Prose-sm overrides for chat markdown */
+.prose-sm { font-size: 13px; line-height: 1.6; }
+.prose-sm p { margin-bottom: 0.5em; }
+.prose-sm p:last-child { margin-bottom: 0; }
+.prose-sm ul, .prose-sm ol { padding-left: 1.2em; margin-bottom: 0.5em; }
+.prose-sm li { margin-bottom: 0.15em; }
+
+/* Focus visible ring */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
