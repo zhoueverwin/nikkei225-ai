@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS companies (
     name_short      TEXT,
     sector          TEXT,
     edinet_code     TEXT,
-    is_nikkei225    INTEGER DEFAULT 1,
+    is_nikkei225    INTEGER DEFAULT 0,
     created_at      TEXT DEFAULT (datetime('now')),
     updated_at      TEXT DEFAULT (datetime('now'))
 );

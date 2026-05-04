@@ -13,6 +13,7 @@ dist/
 # IDE
 .vscode/
 .idea/
+.claude/
 
 # OS
 .DS_Store
@@ -21,7 +22,7 @@ Thumbs.db
 # Data
 data/
 *.csv
-!scan_results.csv
+reports/
 
 # Secrets
 config.py

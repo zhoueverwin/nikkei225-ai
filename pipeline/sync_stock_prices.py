@@ -15,25 +15,37 @@ from pipeline import jquants
 
 
 def _filter_outliers(quotes: list[dict]) -> list[dict]:
-    """Remove obvious data anomalies (price >50% different from neighbors).
+    """Remove single-day bad ticks — prices that spike then immediately revert.
 
-    yfinance occasionally returns split-adjustment artifacts or bad ticks.
+    A real trend or split creates sustained changes (and yfinance auto-adjusts splits).
+    Only flag a quote when it jumps >25% from the prior day AND the next day reverts
+    back to within 10% of the prior day — classic bad-tick signature.
+
+    Previous logic compared every quote to the global median of the full 5-year window,
+    which wrongly removed legitimate price trends (8031 ranged 950→6600, 27% of quotes
+    were filtered away).
     """
     if len(quotes) < 5:
         return quotes
 
-    closes = [q["close"] for q in quotes if q.get("close")]
-    if not closes:
-        return quotes
-
-    sorted_closes = sorted(closes)
-    median = sorted_closes[len(sorted_closes) // 2]
-
+    quotes = sorted(quotes, key=lambda q: q["date"])
     cleaned = []
-    for q in quotes:
+    for i, q in enumerate(quotes):
         c = q.get("close")
-        if c and median > 0 and abs(c - median) / median > 0.5:
-            # Anomaly: skip
+        # Keep edges + null-close rows as-is
+        if not c or i == 0 or i == len(quotes) - 1:
+            cleaned.append(q)
+            continue
+        prev_c = quotes[i - 1].get("close")
+        next_c = quotes[i + 1].get("close")
+        if not prev_c or not next_c or prev_c <= 0:
+            cleaned.append(q)
+            continue
+        jump = abs(c - prev_c) / prev_c
+        revert = abs(next_c - c) / c if c > 0 else 0
+        direct = abs(next_c - prev_c) / prev_c
+        # Spike-and-revert pattern: big jump, big reversal, neighbors are close
+        if jump > 0.25 and revert > 0.25 and direct < 0.10:
             continue
         cleaned.append(q)
     return cleaned

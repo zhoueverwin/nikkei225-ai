@@ -1,0 +1,9 @@
+Alembic migrations for Nikkei225 AI.
+
+Usage:
+    alembic upgrade head          # apply all pending migrations
+    alembic current               # show applied revision
+    alembic history               # list all migrations
+    alembic downgrade -1          # revert last migration
+
+DATABASE_URL is read from config.py (env var with dev default).

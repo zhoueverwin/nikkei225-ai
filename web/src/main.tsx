@@ -2,6 +2,9 @@ import { StrictMode, Component, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './App.css'
 import App from './App.tsx'
+import { AuthProvider } from './context/AuthContext'
+import { LoginModal } from './components/auth/LoginModal'
+import { PaywallModal } from './components/auth/PaywallModal'
 
 class ErrorBoundary extends Component<{ children: ReactNode }, { error: string | null }> {
   state = { error: null as string | null };
@@ -19,7 +22,11 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { error: string |
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>
-      <App />
+      <AuthProvider>
+        <App />
+        <LoginModal />
+        <PaywallModal />
+      </AuthProvider>
     </ErrorBoundary>
   </StrictMode>,
 )

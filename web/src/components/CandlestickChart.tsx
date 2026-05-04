@@ -13,7 +13,8 @@ type Props = {
   prices: PriceData[];
   height?: number;
   showVolume?: boolean;
-  earningsDate?: string; // highlight this date
+  earningsDate?: string;           // highlight this date
+  hideTimeframe?: boolean;         // suppress internal timeframe tabs when parent already filters
 };
 
 const TIMEFRAMES: { key: string; label: string; days: number }[] = [
@@ -32,9 +33,13 @@ const COLOR_GRID = "#F0F1F3";
 const COLOR_TEXT = "#9CA3AF";
 const COLOR_EARNINGS = "#0891B2"; // accent for earnings date marker
 
-export default function CandlestickChart({ prices, height = 220, showVolume = true, earningsDate }: Props) {
+export default function CandlestickChart({ prices, height = 220, showVolume = true, earningsDate, hideTimeframe = false }: Props) {
   const [tfKey, setTfKey] = useState("3M");
-  const tf = TIMEFRAMES.find(t => t.key === tfKey) || TIMEFRAMES[1];
+  // When parent filters data (e.g. IndexDetailPage has its own period tabs),
+  // bypass the internal timeframe and use all passed prices directly.
+  const tf = hideTimeframe
+    ? { key: "ALL", label: "全期間", days: 99999 }
+    : (TIMEFRAMES.find(t => t.key === tfKey) || TIMEFRAMES[1]);
 
   // Compute price summary for header
   const summary = useMemo(() => {
@@ -182,20 +187,22 @@ export default function CandlestickChart({ prices, height = 220, showVolume = tr
               <span className="text-[10px] text-text-muted ml-1">{tf.label}</span>
             </div>
           )}
-          {/* Timeframe selector */}
-          <div className="flex gap-0.5 bg-surface rounded p-0.5">
-            {TIMEFRAMES.map(t => (
-              <button
-                key={t.key}
-                onClick={() => setTfKey(t.key)}
-                className={`px-2 py-0.5 text-[10px] font-mono rounded transition-colors duration-100 ${
-                  tfKey === t.key ? "bg-bg text-accent shadow-sm font-semibold" : "text-text-muted hover:text-text-secondary"
-                }`}
-              >
-                {t.key}
-              </button>
-            ))}
-          </div>
+          {/* Timeframe selector — hidden when the parent controls the period */}
+          {!hideTimeframe && (
+            <div className="flex gap-0.5 bg-surface rounded p-0.5">
+              {TIMEFRAMES.map(t => (
+                <button
+                  key={t.key}
+                  onClick={() => setTfKey(t.key)}
+                  className={`px-2 py-0.5 text-[10px] font-mono rounded transition-colors duration-100 ${
+                    tfKey === t.key ? "bg-bg text-accent shadow-sm font-semibold" : "text-text-muted hover:text-text-secondary"
+                  }`}
+                >
+                  {t.key}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
         {summary && (
           <div className="flex items-center gap-3 text-[10px] text-text-muted">
