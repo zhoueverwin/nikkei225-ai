@@ -1,14 +1,21 @@
 # Nikkei225 AI — Agent Architecture
 
-Two distinct agent systems live in this repo:
+Three distinct agent systems live in this repo:
 
 1. **Chat Agent** (`chat/agent/`) — dexter-style streaming agent for
    real-time Q&A in the web UI. Single conversational turn, ~10–30s.
-2. **Deep Research Agent** (`agents/`) — AutoFAS-style multi-phase
-   research engine that produces full analyst reports. Iterative,
-   ~3–5 min per run.
+2. **Rapid Rating Agent** (`agents/rapid_rating/` + `agents/financial/`
+   + `agents/business/` + `agents/conclusion/`) — linear 4-stage
+   pipeline producing a POSITIVE/NEUTRAL/NEGATIVE rating per company.
+   ~20s.
+3. **Deep Research Agent** (`agents/research/` + `agents/report/`) —
+   AutoFAS-style iterative pipeline that produces a full analyst
+   report. ~3–5 min per run.
 
-Both share the same SQLite DB and `agent_memos` cross-feed.
+All three share the same SQLite DB. **Rapid Rating writes** memos to
+`agent_memos`; **Deep Research reads** them via its ICL engine — a
+cross-feed loop that makes deep research smarter every time a rapid
+rating runs.
 
 ---
 
@@ -123,7 +130,99 @@ Same wire format as the legacy implementation — all React components in `web/s
 
 ---
 
-# 2. Deep Research Agent (AutoFAS)
+# 2. Rapid Rating Agent
+
+Linear 4-stage pipeline. Three sequential LLM calls produce a rating
+that survives downstream as a `MemoNode` cross-feed for Deep Research.
+Target latency: **~20 seconds**.
+
+```mermaid
+flowchart LR
+    User([User / API])
+
+    subgraph Pipeline["Rapid Rating Pipeline · agents/rapid_rating/pipeline.py · ~20s"]
+        direction LR
+        S1["Stage 1<br/>Financial Analyzer<br/>(metrics.py + LLM)"]
+        S2["Stage 2<br/>Business Analyzer<br/>(6-section + factors)"]
+        S3["Stage 3<br/>Conclusion Deriver<br/>(POS/NEU/NEG rating)"]
+        S4["Stage 4<br/>Memo Writeback"]
+
+        S1 -->|FinancialAnalyzerOutput<br/>metrics + flags| S2
+        S2 -->|BusinessAnalyzerOutput<br/>sections + weighted factors| S3
+        S3 -->|ConclusionOutput<br/>rating + confidence + explanation| S4
+    end
+
+    subgraph Sources3["Data Sources"]
+        direction TB
+        FD3[("financial_data<br/>(PL / BS / per_share / forecasts)")]
+        Doc3[("documents<br/>(EDINET 有報 metadata)")]
+        News3[("news<br/>(pipeline.news RSS)")]
+    end
+
+    Memos3[("agent_memos<br/>memo_type='rapid_rating'")]
+
+    User -->|code| S1
+    FD3 -.->|tools.get_latest_financials| S1
+    Doc3 -.->|tools.get_edinet_data| S2
+    News3 -.->|tools.get_news| S2
+    S3 -->|ConclusionOutput| User
+    S4 --> Memos3
+
+    Memos3 -.->|cross-feed via ICL Engine<br/>(Deep Research reads these)| Deep["→ Deep Research"]
+
+    classDef stage fill:#F4B89D,stroke:#A65A35,color:#000
+    classDef src fill:#A8C0DC,stroke:#3D5A80,color:#000
+    classDef memo fill:#F2DDA0,stroke:#A6862F,color:#000
+    classDef out fill:#A8C99D,stroke:#3F6B2E,color:#000
+    class S1,S2,S3,S4 stage
+    class FD3,Doc3,News3 src
+    class Memos3 memo
+    class Deep out
+```
+
+## Stages
+
+| Stage | File | What it does | LLM? |
+|---|---|---|---|
+| **1. Financial Analyzer** | `agents/financial/analyzer.py` + `metrics.py` | Pull latest `financial_data` row, compute YoY / QoQ / progress rate in pure Python via `_compute_metrics()`, then one LLM call to interpret the numbers and emit "flags" (e.g. 営業利益進捗率 < 50%, 通期予想下方修正リスク) | ✓ |
+| **2. Business Analyzer** | `agents/business/analyzer.py` | Reads Stage 1 output + EDINET 事業の内容/リスク metadata + 5 latest news titles. One LLM call produces a 6-section structured analysis with parsed positive/negative weighted factors | ✓ |
+| **3. Conclusion Deriver** | `agents/conclusion/deriver.py` | Takes the Business Analyzer's factors and emits a rating: **POSITIVE / NEUTRAL / NEGATIVE** + confidence (0–1) + explanation. Strict JSON output, fallback parser handles malformed LLM responses | ✓ |
+| **4. Memo Writeback** | inlined in `pipeline.py` | Builds a `MemoNode(memo_type="rapid_rating")` from the conclusion + business sections and saves to `agent_memos`. **This is the cross-feed** that lets Deep Research's ICL pull prior ratings for context | (no LLM) |
+
+## Why this pipeline is linear (not a loop)
+
+- Each stage's output is **strictly the input** to the next. No need for re-planning.
+- Pure-Python math (Stage 1's `_compute_metrics`) is deterministic — runs before any LLM call to avoid asking the model to do arithmetic it would hallucinate.
+- LLM calls happen **sequentially** because Stage 2 needs Stage 1's output, etc. No parallelism win available within one rating.
+- Throughput parallelism is at the **batch level**: rate 225 Nikkei companies overnight by running the pipeline 225× concurrently.
+
+## Cross-feed loop with Deep Research
+
+```
+[Rapid Rating run]
+   ↓ writes
+[agent_memos: memo_type='rapid_rating']
+   ↓ reads (BM25)
+[Deep Research ICL Engine]
+   ↓ formats as "institutional knowledge" in macro-agent THINK prompt
+[Macro-Agent: knows what prior ratings concluded → asks better questions]
+```
+
+This is the AutoFAS "institutional knowledge" pattern. Deep Research
+runs initially ignorant; after Rapid Rating has covered the universe,
+Deep Research starts cold-reading prior ratings and identifies gaps
+faster.
+
+## Trigger Surface
+
+- **CLI:** `python -m agents.cli rapid-rating --code 9984`
+- **HTTP:** `POST /api/agents/rapid-rating/{code}` (server.py)
+- **Background batch:** invoked from `run_missing_reports.py` for unrated companies
+- **Run audit:** every run logged to `agent_runs` table
+
+---
+
+# 3. Deep Research Agent (AutoFAS)
 
 Multi-phase research pipeline that produces an analyst-grade report from
 a free-form query. Iterative macro-agent reasoning + parallel sub-agent
@@ -244,15 +343,17 @@ flowchart LR
 - **HTTP:** `POST /api/agents/deep-research/{code}/generate` (server.py:3115) — runs in `BackgroundTasks`, status polled via `/status/{run_id}`, final report retrieved via `/api/agents/report/{code}/html` (rendered) or DB
 - **Run audit:** every run logged to `agent_runs` table for observability
 
-## Comparing the two agents
+## Comparing the three agents
 
-| | Chat Agent | Deep Research Agent |
-|---|---|---|
-| **Latency budget** | 10–30s (real-time UX) | 3–5 min (background job) |
-| **Pattern** | Tool-use loop (LLM picks 1–N tools per turn) | THINK→ASSIGN→CHECK macro loop + parallel sub-agents |
-| **Output** | Streaming SSE blocks (text + widgets + citations) | Structured `ResearchReport` (sections + metrics + citations) |
-| **Iterations** | 1–5 per turn (tier-capped) | Up to ~5 macro iterations × N sub-agents |
-| **Memory write** | Optional flush at end of session | **Mandatory** memo writeback for cross-feed |
-| **Memory read** | At session start (recall) | Loop start via ICL engine |
-| **Concurrency** | `asyncio.gather` of safe tools | `asyncio.gather` of analysis units & section writers |
-| **LLM** | DeepSeek (OpenAI-compatible streaming) | Claude CLI (developer login) |
+| | Chat Agent | Rapid Rating | Deep Research |
+|---|---|---|---|
+| **Latency budget** | 10–30s (real-time UX) | ~20s (3 sequential LLM calls) | 3–5 min (background job) |
+| **Pattern** | Tool-use loop (LLM picks 1–N tools per turn) | **Linear** 4-stage pipeline | THINK→ASSIGN→CHECK macro loop + parallel sub-agents |
+| **Output** | Streaming SSE blocks (text + widgets + citations) | `ConclusionOutput` (POS/NEU/NEG rating + confidence + factors) | `ResearchReport` (sections + metrics + citations) |
+| **Iterations** | 1–5 per turn (tier-capped) | None — linear | Up to ~5 macro iterations × N sub-agents |
+| **Memory write** | Optional flush at end of session | **Mandatory** memo writeback (the cross-feed source) | **Mandatory** memo writeback |
+| **Memory read** | At session start (recall) | None | Loop start via ICL engine — pulls Rapid Rating + prior Research memos |
+| **Concurrency** | `asyncio.gather` of safe tools | None within a run; batch-level across companies | `asyncio.gather` of analysis units & section writers |
+| **LLM** | DeepSeek (OpenAI-compatible streaming) | Claude CLI (developer login) | Claude CLI (developer login) |
+| **Pure-Python math** | Renderer fills widgets | `metrics.py` computes YoY/QoQ before LLM | Renderer fills `{{KEY_METRICS}}` markers |
+| **Cross-feed role** | consumer (reads memos) | **producer** (writes memos) | producer + consumer (reads RR memos, writes its own) |
