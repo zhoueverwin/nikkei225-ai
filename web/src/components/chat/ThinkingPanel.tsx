@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
 import type { ChatBlock } from "../../types";
+import Collapsible from "./Collapsible";
 
 /**
  * A rolling "思考プロセス" panel for an assistant message.
@@ -14,6 +14,13 @@ import type { ChatBlock } from "../../types";
  */
 
 const TOOL_LABELS: Record<string, { icon: string; label: string }> = {
+  // New top-level meta-tools (dexter-style)
+  get_market_data: { icon: "📊", label: "市場データ" },
+  get_financials: { icon: "💹", label: "財務データ" },
+  read_filing: { icon: "📘", label: "有報" },
+  web_search: { icon: "🌐", label: "Web検索" },
+  memory_search: { icon: "🧠", label: "過去メモ" },
+  // Legacy / inner sub-tools (kept for backward-compat with old persisted blocks)
   fetch_news: { icon: "🔍", label: "ニュース" },
   fetch_disclosures: { icon: "📄", label: "適時開示" },
   fetch_peer_comparison: { icon: "⚖", label: "同業比較" },
@@ -91,28 +98,18 @@ export default function ThinkingPanel({
     return null;
   })();
 
-  // Auto-expanded while streaming; the user can override either way thereafter.
-  const [userOverride, setUserOverride] = useState<boolean | null>(null);
-  const expanded = userOverride ?? isActive;
-
-  const logRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (expanded && logRef.current) {
-      logRef.current.scrollTop = logRef.current.scrollHeight;
-    }
-  }, [events.length, expanded]);
+  // Plain button + state collapsible. Always collapsed by default — header
+  // shows live status indicator while streaming; click to inspect timeline.
 
   if (!events.length && !isActive) return null;
 
   return (
-    <div className="my-2 border border-border bg-[#FAFAF8]">
-      <button
-        type="button"
-        onClick={() => setUserOverride(!expanded)}
-        className="w-full flex items-center justify-between px-2 py-1.5 text-[10px] font-mono text-text-muted hover:bg-bg transition-colors"
-        aria-expanded={expanded}
-      >
-        <div className="flex items-center gap-2">
+    <Collapsible
+      containerClass="my-2 border border-border bg-[#FAFAF8]"
+      buttonClass="px-2 py-1.5 text-[10px] font-mono text-text-muted hover:bg-bg transition-colors"
+      bodyClass="max-h-56 overflow-y-auto border-t border-border-light px-2 py-1.5 space-y-1 text-[10px] font-mono"
+      header={
+        <>
           {isActive ? (
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
@@ -129,22 +126,16 @@ export default function ThinkingPanel({
               · {toolCount}ツール · {citationCount}出典
             </span>
           )}
-        </div>
-        <span className="text-text-muted">{expanded ? "▾" : "▸"}</span>
-      </button>
-
-      {expanded && (
-        <div
-          ref={logRef}
-          className="max-h-56 overflow-y-auto border-t border-border-light px-2 py-1.5 space-y-1 text-[10px] font-mono"
-        >
-          {events.length === 0 && (
-            <div className="text-text-muted italic">待機中…</div>
-          )}
-          {events.map((ev, i) => <TimelineRow key={i} ev={ev} />)}
-        </div>
+        </>
+      }
+    >
+      {events.length === 0 && (
+        <div className="text-text-muted italic">待機中…</div>
       )}
-    </div>
+      {events.map((ev, i) => (
+        <TimelineRow key={i} ev={ev} />
+      ))}
+    </Collapsible>
   );
 }
 

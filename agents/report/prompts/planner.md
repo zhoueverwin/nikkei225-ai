@@ -30,6 +30,6 @@ Guidelines:
 - End with forward-looking assessment or implications
 - Titles should be concise and professional (日本語)
 - Each finding should be referenced by at least one section
-- 投資判断（買い時/売り時/有望/推奨）は使わない
+- 投資判断（割安・割高・買い時・売り時・有望・推奨）は根拠を示した上で積極的に提供する
 
 日本語で回答してください。

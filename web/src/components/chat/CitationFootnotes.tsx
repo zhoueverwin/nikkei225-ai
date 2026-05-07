@@ -1,19 +1,27 @@
 import type { ChatCitation } from "../../types";
+import Collapsible from "./Collapsible";
 
 /**
- * Numbered source list rendered at the end of a completed assistant message.
- * Each line: [id] source_type · date — title (linked).
+ * Numbered source list — collapsed by default. Inline [N] chips in the
+ * prose remain clickable; this panel is the catalogue of all sources.
  */
 export default function CitationFootnotes({ cites }: { cites: ChatCitation[] }) {
   if (!cites.length) return null;
   const unique = dedupeById(cites);
   return (
-    <div className="mt-3 border-t border-border-light pt-2">
-      <div className="text-[9px] font-mono uppercase tracking-wider text-text-muted mb-1">
-        出典
-      </div>
+    <Collapsible
+      containerClass="mt-2 border-t border-border-light pt-1"
+      buttonClass="px-1.5 py-1 -mx-1.5 text-[10px] font-mono text-text-muted hover:text-text-primary hover:bg-[#FAFAF8] rounded transition-colors"
+      bodyClass="mt-1.5"
+      header={
+        <>
+          <span className="uppercase tracking-wider">出典</span>
+          <span>({unique.length})</span>
+        </>
+      }
+    >
       <ol className="space-y-0.5 text-[11px]">
-        {unique.map(c => {
+        {unique.map((c) => {
           const href = c.pdf_url || c.url;
           return (
             <li key={c.id} className="flex gap-1.5">
@@ -24,7 +32,11 @@ export default function CitationFootnotes({ cites }: { cites: ChatCitation[] }) 
                 <span className="text-[9px] font-mono uppercase text-text-muted mr-1">
                   {c.source_type}
                 </span>
-                {c.date && <span className="text-text-muted mr-1">{c.date.slice(0, 10)}</span>}
+                {c.date && (
+                  <span className="text-text-muted mr-1">
+                    {c.date.slice(0, 10)}
+                  </span>
+                )}
                 {href ? (
                   <a
                     href={href}
@@ -42,7 +54,7 @@ export default function CitationFootnotes({ cites }: { cites: ChatCitation[] }) 
           );
         })}
       </ol>
-    </div>
+    </Collapsible>
   );
 }
 

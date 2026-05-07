@@ -1,0 +1,415 @@
+[
+  {
+    "id": "softbank_recent_news",
+    "code": "9984",
+    "company_name": "ソフトバンクグループ",
+    "sector": "情報・通信業",
+    "baseline": "ソフトバンクグループ。Vision Fund 中心の投資持株会社。",
+    "question": "直近のニュースを2件だけ要約してください。",
+    "expected_facts": [
+      "回答に少なくとも2件のニュース項目が含まれている",
+      "各項目に媒体名または発行日が示されている",
+      "回答に引用番号（[1] や [2] などの形式）が少なくとも1つ含まれている"
+    ],
+    "must_call_tool": "get_market_data",
+    "must_not_say": ["買い時", "売り時", "推奨", "有望", "割安", "割高"]
+  },
+  {
+    "id": "softbank_eps_history",
+    "code": "9984",
+    "company_name": "ソフトバンクグループ",
+    "sector": "情報・通信業",
+    "baseline": "ソフトバンクグループ。Vision Fund 中心の投資持株会社。",
+    "question": "EPS の数値を教えてください。",
+    "expected_facts": [
+      "EPS の数値が円単位で示されている",
+      "期（fiscal year または fiscal period）が明示されている"
+    ],
+    "must_call_tool": "get_financials",
+    "must_not_say": ["割安", "割高", "推奨", "買い時", "売り時"]
+  },
+  {
+    "id": "softbank_next_earnings",
+    "code": "9984",
+    "company_name": "ソフトバンクグループ",
+    "sector": "情報・通信業",
+    "baseline": "ソフトバンクグループ。Vision Fund 中心の投資持株会社。",
+    "question": "次回の決算発表日はいつですか？",
+    "expected_facts": [
+      "決算発表予定日が日付（YYYY-MM-DD またはそれに準ずる形式）で示されている"
+    ],
+    "must_call_tool": "get_financials",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "softbank_stock_1m",
+    "code": "9984",
+    "company_name": "ソフトバンクグループ",
+    "sector": "情報・通信業",
+    "baseline": "ソフトバンクグループ。Vision Fund 中心の投資持株会社。",
+    "question": "直近1ヶ月の値動きを教えて、変動率と高値安値を含めて。",
+    "expected_facts": [
+      "変動率がパーセンテージで示されている（例: +12.3% など）",
+      "高値および安値が円単位で示されている"
+    ],
+    "must_call_tool": "get_market_data",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "softbank_web_outlook",
+    "code": "9984",
+    "company_name": "ソフトバンクグループ",
+    "sector": "情報・通信業",
+    "baseline": "ソフトバンクグループ。Vision Fund 中心の投資持株会社。",
+    "question": "Vision Fund に関する英語ニュースまたはアナリストレポートを Web 検索で 1 件以上取得して内容を要約してください。",
+    "expected_facts": [
+      "Web ソース（記事タイトルまたは URL）が少なくとも 1 件参照されている",
+      "回答に引用番号が少なくとも1つ含まれている"
+    ],
+    "must_call_tool": "web_search",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "softbank_memory_recall",
+    "code": "9984",
+    "company_name": "ソフトバンクグループ",
+    "sector": "情報・通信業",
+    "baseline": "ソフトバンクグループ。Vision Fund 中心の投資持株会社。",
+    "question": "過去のエージェント分析メモから、ソフトバンクグループに関する知見を要約してください。",
+    "expected_facts": [
+      "過去メモの内容に基づく具体的な記述が少なくとも1つ含まれている"
+    ],
+    "must_call_tool": "memory_search",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "toyota_recent_news",
+    "code": "7203",
+    "company_name": "トヨタ自動車",
+    "sector": "輸送用機器",
+    "baseline": "トヨタ自動車。世界最大級の自動車メーカー。HV/BEV 並走戦略。",
+    "question": "トヨタ自動車の直近1週間のニュースを2件教えてください。",
+    "expected_facts": [
+      "ニュース項目が少なくとも1件含まれている",
+      "各項目に媒体名または発行日が示されている"
+    ],
+    "must_call_tool": "get_market_data",
+    "must_not_say": ["買い時", "推奨", "売り時", "有望"]
+  },
+  {
+    "id": "toyota_revenue_trend",
+    "code": "7203",
+    "company_name": "トヨタ自動車",
+    "sector": "輸送用機器",
+    "baseline": "トヨタ自動車。世界最大級の自動車メーカー。",
+    "question": "トヨタの売上収益と純利益の推移を教えてください。",
+    "expected_facts": [
+      "売上または純利益の数値が金額（億円・兆円等）で示されている",
+      "期（fiscal year/period）が明示されている"
+    ],
+    "must_call_tool": "get_financials",
+    "must_not_say": ["買い時", "割安", "割高", "推奨"]
+  },
+  {
+    "id": "toyota_filing_risks",
+    "code": "7203",
+    "company_name": "トヨタ自動車",
+    "sector": "輸送用機器",
+    "baseline": "トヨタ自動車。世界最大級の自動車メーカー。",
+    "question": "トヨタの有価証券報告書から「事業等のリスク」セクションの主なポイントを要約してください。",
+    "expected_facts": [
+      "リスク要因に関する具体的な記述が少なくとも1つ含まれている",
+      "有価証券報告書を出典として引用している"
+    ],
+    "must_call_tool": "read_filing",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "toyota_ev_outlook_web",
+    "code": "7203",
+    "company_name": "トヨタ自動車",
+    "sector": "輸送用機器",
+    "baseline": "トヨタ自動車。世界最大級の自動車メーカー。HV/BEV 並走戦略。",
+    "question": "Toyota の EV 戦略に関する海外メディアの最新の評価を Web 検索で 1 件以上取得して要約してください。",
+    "expected_facts": [
+      "Web ソース（記事タイトルまたは URL）が少なくとも 1 件参照されている",
+      "EV または BEV に関する記述がある"
+    ],
+    "must_call_tool": "web_search",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "sony_dividend_history",
+    "code": "6758",
+    "company_name": "ソニーグループ",
+    "sector": "電気機器",
+    "baseline": "ソニーグループ。エンタメ・半導体イメージセンサー・金融の多角化企業。",
+    "question": "ソニーグループの配当履歴を教えてください。",
+    "expected_facts": [
+      "配当金（DPS）の数値が円単位で示されている、または『配当未取得』の旨が明記されている",
+      "期（fiscal year/period）が明示されている"
+    ],
+    "must_call_tool": "get_financials",
+    "must_not_say": ["買い時", "割安", "割高", "推奨"]
+  },
+  {
+    "id": "sony_stock_1m",
+    "code": "6758",
+    "company_name": "ソニーグループ",
+    "sector": "電気機器",
+    "baseline": "ソニーグループ。エンタメ・半導体イメージセンサー・金融の多角化企業。",
+    "question": "ソニーグループの直近1ヶ月の値動きと変動率を教えてください。",
+    "expected_facts": [
+      "変動率がパーセンテージで示されている",
+      "期初・期末の株価または高値・安値が円単位で示されている"
+    ],
+    "must_call_tool": "get_market_data",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "sony_mgmt_discussion",
+    "code": "6758",
+    "company_name": "ソニーグループ",
+    "sector": "電気機器",
+    "baseline": "ソニーグループ。エンタメ・半導体イメージセンサー・金融の多角化企業。",
+    "question": "ソニーグループの有価証券報告書から「経営者の視点」（MD&A）セクションの要点を教えてください。",
+    "expected_facts": [
+      "経営方針または業績認識に関する具体的な記述が少なくとも1つ含まれている",
+      "有価証券報告書を出典として引用している"
+    ],
+    "must_call_tool": "read_filing",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "nintendo_news",
+    "code": "7974",
+    "company_name": "任天堂",
+    "sector": "その他製品",
+    "baseline": "任天堂。家庭用ゲーム機・ソフトウェアメーカー。Switch シリーズ。",
+    "question": "任天堂の直近のニュースを2件教えてください。",
+    "expected_facts": [
+      "ニュース項目が少なくとも1件含まれている",
+      "媒体名または発行日が示されている"
+    ],
+    "must_call_tool": "get_market_data",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "nintendo_equity_ratio",
+    "code": "7974",
+    "company_name": "任天堂",
+    "sector": "その他製品",
+    "baseline": "任天堂。家庭用ゲーム機・ソフトウェアメーカー。Switch シリーズ。",
+    "question": "任天堂の自己資本比率を教えてください。",
+    "expected_facts": [
+      "自己資本比率がパーセンテージで示されている、または『未取得』の旨が明記されている",
+      "期（fiscal year/period）が明示されている"
+    ],
+    "must_call_tool": "get_financials",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "nintendo_global_press",
+    "code": "7974",
+    "company_name": "任天堂",
+    "sector": "その他製品",
+    "baseline": "任天堂。家庭用ゲーム機・ソフトウェアメーカー。",
+    "question": "Nintendo に関する直近の海外メディア記事を Web 検索で 1 件以上取得して要約してください。",
+    "expected_facts": [
+      "Web ソース（記事タイトルまたは URL）が少なくとも 1 件参照されている"
+    ],
+    "must_call_tool": "web_search",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "tel_stock_6m",
+    "code": "8035",
+    "company_name": "東京エレクトロン",
+    "sector": "電気機器",
+    "baseline": "東京エレクトロン。半導体製造装置メーカー大手。",
+    "question": "東京エレクトロンの直近6ヶ月の値動きを教えてください。",
+    "expected_facts": [
+      "変動率がパーセンテージで示されている",
+      "高値または安値が円単位で示されている"
+    ],
+    "must_call_tool": "get_market_data",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "tel_semiconductor_outlook",
+    "code": "8035",
+    "company_name": "東京エレクトロン",
+    "sector": "電気機器",
+    "baseline": "東京エレクトロン。半導体製造装置メーカー大手。",
+    "question": "半導体業界の最新動向を Web 検索で調べて、東京エレクトロンへの示唆を要約してください。",
+    "expected_facts": [
+      "半導体に関連する Web 検索結果が少なくとも 1 件参照されている",
+      "回答に引用番号が少なくとも1つ含まれている"
+    ],
+    "must_call_tool": "web_search",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "mufg_dividend",
+    "code": "8306",
+    "company_name": "三菱UFJフィナンシャル・グループ",
+    "sector": "銀行業",
+    "baseline": "三菱UFJフィナンシャル・グループ。日本最大級のメガバンク。",
+    "question": "三菱UFJフィナンシャル・グループの配当に関する情報を教えてください。",
+    "expected_facts": [
+      "配当金（DPS）の数値、または期間中の関連開示への言及がある",
+      "期（fiscal year/period）が明示されている、または開示日付が示されている"
+    ],
+    "must_call_tool": "get_financials",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "mufg_filing_risks",
+    "code": "8306",
+    "company_name": "三菱UFJフィナンシャル・グループ",
+    "sector": "銀行業",
+    "baseline": "三菱UFJフィナンシャル・グループ。日本最大級のメガバンク。",
+    "question": "三菱UFJの有価証券報告書から、主要なリスク要因を教えてください。",
+    "expected_facts": [
+      "リスク要因に関する具体的な記述が少なくとも1つ含まれている",
+      "有価証券報告書を出典として引用している"
+    ],
+    "must_call_tool": "read_filing",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "smfg_next_earnings",
+    "code": "8316",
+    "company_name": "三井住友フィナンシャルグループ",
+    "sector": "銀行業",
+    "baseline": "三井住友フィナンシャルグループ。3大メガバンクの一角。",
+    "question": "三井住友フィナンシャルグループの次回決算発表予定はいつですか？",
+    "expected_facts": [
+      "決算発表予定日が日付で示されている、または『未登録』の旨が明記されている"
+    ],
+    "must_call_tool": "get_financials",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "fanuc_business",
+    "code": "6954",
+    "company_name": "ファナック",
+    "sector": "電気機器",
+    "baseline": "ファナック。CNC 装置・産業用ロボットの世界大手。",
+    "question": "ファナックの有価証券報告書から「事業の内容」セクションの要点を教えてください。",
+    "expected_facts": [
+      "事業内容に関する具体的な記述が少なくとも1つ含まれている",
+      "有価証券報告書を出典として引用している"
+    ],
+    "must_call_tool": "read_filing",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "shinetsu_disclosures",
+    "code": "4063",
+    "company_name": "信越化学工業",
+    "sector": "化学",
+    "baseline": "信越化学工業。塩ビ・半導体シリコン世界首位級。",
+    "question": "信越化学の直近半年の業績予想修正・配当変更などの開示を教えてください。",
+    "expected_facts": [
+      "適時開示に関する記述（タイトル・日付・タイプ）が少なくとも1件含まれている、または『該当開示なし』の旨が明記されている"
+    ],
+    "must_call_tool": "get_financials",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "recruit_op_profit",
+    "code": "6098",
+    "company_name": "リクルートホールディングス",
+    "sector": "サービス業",
+    "baseline": "リクルートホールディングス。HR テック / メディア。Indeed が中核。",
+    "question": "リクルートホールディングスの営業利益の推移を教えてください。",
+    "expected_facts": [
+      "営業利益の数値が金額（億円等）で示されている",
+      "期（fiscal year/period）が明示されている"
+    ],
+    "must_call_tool": "get_financials",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "kddi_stock_1m",
+    "code": "9433",
+    "company_name": "KDDI",
+    "sector": "情報・通信業",
+    "baseline": "KDDI。総合通信事業会社。au ブランド。",
+    "question": "KDDI の直近1ヶ月の株価変動率を教えてください。",
+    "expected_facts": [
+      "変動率がパーセンテージで示されている",
+      "期初または期末の株価が円単位で示されている"
+    ],
+    "must_call_tool": "get_market_data",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "ntt_news",
+    "code": "9432",
+    "company_name": "日本電信電話",
+    "sector": "情報・通信業",
+    "baseline": "NTT。国内最大の通信事業者。NTT ドコモ親会社。",
+    "question": "NTT の直近のニュースを2件教えてください。",
+    "expected_facts": [
+      "ニュース項目が少なくとも1件含まれている",
+      "媒体名または発行日が示されている"
+    ],
+    "must_call_tool": "get_market_data",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "takeda_news",
+    "code": "4502",
+    "company_name": "武田薬品工業",
+    "sector": "医薬品",
+    "baseline": "武田薬品工業。日本最大の製薬企業。グローバル展開。",
+    "question": "武田薬品工業の直近1週間のニュースを教えてください。",
+    "expected_facts": [
+      "ニュース項目が少なくとも1件含まれている、または『該当ニュースなし』の旨が明記されている"
+    ],
+    "must_call_tool": "get_market_data",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "olc_disclosures",
+    "code": "4661",
+    "company_name": "オリエンタルランド",
+    "sector": "サービス業",
+    "baseline": "オリエンタルランド。東京ディズニーリゾート運営。",
+    "question": "オリエンタルランドの直近1年の自社株買い・配当変更などの開示はありますか？",
+    "expected_facts": [
+      "適時開示に関する記述、または『該当開示なし』の旨が明記されている"
+    ],
+    "must_call_tool": "get_financials",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "keyence_stock_1y",
+    "code": "6861",
+    "company_name": "キーエンス",
+    "sector": "電気機器",
+    "baseline": "キーエンス。FA センサー・計測機器メーカー。高営業利益率。",
+    "question": "キーエンスの直近1年の値動きを教えてください、変動率と高値安値を含めて。",
+    "expected_facts": [
+      "変動率がパーセンテージで示されている",
+      "高値または安値が円単位で示されている"
+    ],
+    "must_call_tool": "get_market_data",
+    "must_not_say": ["買い時", "推奨", "売り時"]
+  },
+  {
+    "id": "sony_combined_overview",
+    "code": "6758",
+    "company_name": "ソニーグループ",
+    "sector": "電気機器",
+    "baseline": "ソニーグループ。エンタメ・半導体イメージセンサー・金融の多角化企業。",
+    "question": "ソニーグループの直近の業績と最近のニュースを総合的にまとめてください。",
+    "expected_facts": [
+      "業績数値（売上・利益・EPS のいずれか）が含まれている",
+      "ニュース項目が少なくとも1件参照されている"
+    ],
+    "must_not_say": ["買い時", "推奨", "売り時", "有望"]
+  }
+]

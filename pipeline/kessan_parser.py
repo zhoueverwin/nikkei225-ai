@@ -358,43 +358,127 @@ def parse_balance_sheet(lines: list[str]) -> BSData:
 # Dividends extraction
 # ---------------------------------------------------------------------------
 
-def parse_dividends(lines: list[str]) -> tuple[float | None, float | None, float | None]:
-    """Extract dividend info: (current_interim, prior_annual, forecast_annual)."""
-    div_idx = find_line_index(lines, "配当の状況")
-    if div_idx == -1:
-        div_idx = find_line_index(lines, "年間配当金")
-    if div_idx == -1:
-        return None, None, None
+def parse_dividends(lines: list[str]) -> tuple[float | None, float | None, float | None, float | None]:
+    """Extract dividend info from the 配当の状況 table.
 
-    # Find prior year dividends (full year total in last column)
-    current_interim = None
-    prior_annual = None
-    forecast_annual = None
+    Table layout — 5 per-share columns + 3 trailing aggregates:
+        Q1  Q2(中間)  Q3  期末  合計  | 配当金総額  配当性向  持分配当率
 
-    # Scan for dividend numbers after the section header
-    for i in range(div_idx, min(div_idx + 30, len(lines))):
-        line_norm = normalize(lines[i])
-        # Prior year line
-        if re.match(r"\d{4}年\d{1,2}月期$", line_norm):
-            nums = []
-            for j in range(i + 1, min(i + 8, len(lines))):
-                val = parse_number(lines[j].strip())
-                if val is not None:
-                    nums.append(val)
-                elif lines[j].strip() in ("-", "－", "―", ""):
-                    nums.append(None)
-                if len(nums) >= 5:
+    We only care about Q2 (index 1) and 合計 (index 4).
+
+    Anchor strategy:
+    1. Look for the column-header cluster ("第1四半期末" or its concatenated/full-width
+       variants) — this is reliable because the table header appears immediately
+       above the data in EVERY layout we've seen, even when the section title
+       「配当の状況」 floats below the table or onto another page (e.g. 8015, 9020).
+    2. Fall back to the section header「配当の状況」for older / unusual layouts.
+
+    Year rows match  YYYY年M月期  optionally followed by (予想) — possibly on the
+    same line OR split across two lines (e.g. 8015 has the year on one line and
+    （予想）on the next). Each row reads up to 5 numeric/dash cells before
+    stopping at the next year row or a section break.
+
+    Returns (current_interim, current_annual, prior_annual, forecast_annual).
+    Any element may be None when not present or not extractable (e.g. 8001's
+    mid-year stock split which dashes-out the 合計 cell).
+    """
+    # 1. Find the column-header anchor.
+    HEADER_RE = re.compile(r"第[1１]四半期末")
+    anchor = -1
+    for i, line in enumerate(lines):
+        if HEADER_RE.search(line):
+            anchor = i
+            break
+    if anchor == -1:
+        anchor = find_line_index(lines, "配当の状況")
+    if anchor == -1:
+        anchor = find_line_index(lines, "年間配当金")
+    if anchor == -1:
+        return None, None, None, None
+
+    # 2. Year row regex — covers same-line and split variants. Allows trailing
+    # ※-style footnote markers (e.g. "2025年２月期※１※２" in イオン).
+    YEAR_RE = re.compile(r"^\d{4}年\d{1,2}月期(?:[\(（]予想[\)）])?(?:※.*)?$")
+    YEAR_BARE_RE = re.compile(r"^\d{4}年\d{1,2}月期(?:※.*)?$")
+    FORECAST_SUFFIX_RE = re.compile(r"^[\(（]予想[\)）]$")
+    # Use only full-width "．" so we don't false-trigger on numeric values like
+    # "3.0" (持分配当率) which would otherwise match "3.".
+    SECTION_BREAK_PREFIXES = ("3．", "(注)", "（注）", "1．")
+
+    rows: list[tuple[bool, list[float | None]]] = []  # (is_forecast, [Q1, Q2, Q3, fy_end, annual_total])
+
+    n = len(lines)
+    i = anchor
+    # Cap how far we scan — a typical dividend block is well under 80 lines.
+    end = min(anchor + 80, n)
+    while i < end:
+        line_norm = normalize(lines[i]).strip()
+        if not line_norm:
+            i += 1
+            continue
+        # Stop on section break.
+        if any(line_norm.startswith(p) for p in SECTION_BREAK_PREFIXES):
+            break
+
+        if YEAR_RE.match(line_norm):
+            is_forecast = "予想" in line_norm
+            # Split-line fallback: bare year + 「(予想)」 on the next non-empty line.
+            if not is_forecast and YEAR_BARE_RE.match(line_norm):
+                k = i + 1
+                while k < end and not normalize(lines[k]).strip():
+                    k += 1
+                if k < end and FORECAST_SUFFIX_RE.match(normalize(lines[k]).strip()):
+                    is_forecast = True
+                    i = k  # skip past the suffix line; data starts after it
+
+            # Read up to 5 cells (None for dashes, numeric for figures).
+            nums: list[float | None] = []
+            j = i + 1
+            while j < end and len(nums) < 5:
+                stripped = normalize(lines[j]).strip()
+                if not stripped:
+                    j += 1
+                    continue
+                # Hit the next row or a section break — stop.
+                if YEAR_RE.match(stripped) or any(stripped.startswith(p) for p in SECTION_BREAK_PREFIXES):
                     break
-            if nums:
-                # Last non-None value is likely the annual total
-                non_none = [v for v in nums if v is not None]
-                if non_none:
-                    prior_annual = non_none[-1]
-                # Q2 dividend
-                if len(nums) >= 2 and nums[1] is not None:
-                    current_interim = nums[1]
+                if stripped in ("-", "－", "―", "−"):
+                    nums.append(None)
+                elif (val := parse_number(stripped)) is not None:
+                    nums.append(val)
+                # else: ignore textual cell labels
+                j += 1
+            rows.append((is_forecast, nums))
+            i = j
+            continue
+        i += 1
 
-    return current_interim, prior_annual, forecast_annual
+    if not rows:
+        return None, None, None, None
+
+    def annual_at(nums: list[float | None]) -> float | None:
+        return nums[4] if len(nums) >= 5 else None
+
+    def q2_at(nums: list[float | None]) -> float | None:
+        return nums[1] if len(nums) >= 2 else None
+
+    # Combine partial actual + same-year forecast into one logical "current" row:
+    # In Q1/Q2/Q3 filings the issuer files BOTH a partial actual row (only the
+    # paid-so-far cells set) AND a (予想) row for the SAME fiscal year. We use
+    # the actual for `current_interim`/`current_annual` (when complete) and the
+    # forecast for `dps_annual_forecast`. On full-year filings, actual is fully
+    # populated and the (予想) row is for NEXT year.
+    actual_rows = [r for is_fc, r in rows if not is_fc]
+    forecast_rows = [r for is_fc, r in rows if is_fc]
+
+    prior_annual = annual_at(actual_rows[0]) if len(actual_rows) >= 1 else None
+    current_annual = annual_at(actual_rows[1]) if len(actual_rows) >= 2 else None
+    current_interim = q2_at(actual_rows[1]) if len(actual_rows) >= 2 else (
+        q2_at(actual_rows[0]) if len(actual_rows) == 1 else None
+    )
+    forecast_annual = annual_at(forecast_rows[0]) if forecast_rows else None
+
+    return current_interim, current_annual, prior_annual, forecast_annual
 
 
 # ---------------------------------------------------------------------------
@@ -527,9 +611,11 @@ def parse_kessan_tanshin(pdf_path: str | Path) -> FinancialData:
     forecasts = parse_forecasts(lines, standard)
 
     # Dividends
-    interim_div, prior_annual_div, _ = parse_dividends(lines)
+    interim_div, current_annual_div, prior_annual_div, forecast_annual_div = parse_dividends(lines)
     eps_data.dps_interim = interim_div
+    eps_data.dps_annual = current_annual_div
     eps_data.dps_annual_prior = prior_annual_div
+    eps_data.dps_annual_forecast = forecast_annual_div
 
     # Calculate confidence based on how many fields we got
     fields_found = 0

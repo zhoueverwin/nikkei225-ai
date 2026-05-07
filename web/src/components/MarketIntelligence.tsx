@@ -148,88 +148,271 @@ function MarketBreadthCard({ data }: { data: BreadthData | null }) {
   );
 }
 
-// ── Card 2: Foreign Investor Flows ──
+// ── Card 2: Investor Flows (all types) ──
+type InvestorKey = "foreign" | "individual" | "trust_bank" | "investment_trust" | "corporate";
+
+const INVESTOR_TYPES: { key: InvestorKey; label: string; short: string; color: string; tip: string }[] = [
+  { key: "foreign",           label: "海外投資家",  short: "海外", color: "#CC2222", tip: "外国法人＋外国個人。売買代金の約60%を占める最重要プレーヤー。" },
+  { key: "individual",        label: "個人投資家",  short: "個人", color: "#F59E0B", tip: "国内の個人投資家。短期売買が多く、海外の逆張りになりやすい。" },
+  { key: "trust_bank",        label: "信託銀行",    short: "信託", color: "#8B5CF6", tip: "年金・投資信託の受託機関。GPIFリバランスの窓口。" },
+  { key: "investment_trust",  label: "投資信託",    short: "投信", color: "#06B6D4", tip: "国内の投資信託（ファンド）。国内機関投資家の代表指標。" },
+  { key: "corporate",         label: "事業法人",    short: "事法", color: "#6B7280", tip: "上場企業の自社株買い・持ち合い解消が主体。" },
+];
+
+function streak(reversed: FlowsData["weeks"], key: InvestorKey): { count: number; dir: "buy" | "sell" | null } {
+  let count = 0; let dir: "buy" | "sell" | null = null;
+  for (let i = reversed.length - 1; i >= 0; i--) {
+    const v = reversed[i].flows[key];
+    if (v == null) break;
+    const d = v > 0 ? "buy" : v < 0 ? "sell" : null;
+    if (d == null) break;
+    if (dir == null) { dir = d; count = 1; }
+    else if (dir === d) count++;
+    else break;
+  }
+  return { count, dir };
+}
+
 function ForeignFlowsCard({ data }: { data: FlowsData | null }) {
+  const [activeKey, setActiveKey] = useState<InvestorKey>("foreign");
+
   if (!data) return <div className="py-6 text-center text-[11px] text-text-muted">読み込み中...</div>;
   if (!data.weeks?.length) return <div className="py-6 text-center text-[11px] text-text-muted">フローデータなし</div>;
 
-  const reversed = [...data.weeks].reverse();  // oldest → newest
-  const values = reversed.map(w => w.flows.foreign).filter((v): v is number => v != null);
-  if (!values.length) return <div className="py-6 text-center text-[11px] text-text-muted">海外投資家データなし</div>;
-
-  const absMax = Math.max(...values.map(Math.abs));
+  const reversed = [...data.weeks].reverse();
   const latest = reversed[reversed.length - 1];
-  const latestForeign = latest?.flows?.foreign ?? null;
+  const active = INVESTOR_TYPES.find(t => t.key === activeKey)!;
 
-  // Trend summary: consecutive weeks of same direction
-  let streak = 0;
-  let streakDir: "buy" | "sell" | null = null;
-  for (let i = reversed.length - 1; i >= 0; i--) {
-    const v = reversed[i].flows.foreign;
-    if (v == null) break;
-    const dir = v > 0 ? "buy" : v < 0 ? "sell" : null;
-    if (dir == null) break;
-    if (streakDir == null) { streakDir = dir; streak = 1; }
-    else if (streakDir === dir) streak++;
-    else break;
-  }
-  const trendLabel = streakDir === "buy"
-    ? `${streak}週連続 買い越し`
-    : streakDir === "sell"
-    ? `${streak}週連続 売り越し`
-    : "混在";
+  const values = reversed.map(w => w.flows[activeKey]).filter((v): v is number => v != null);
+  const absMax = Math.max(...values.map(Math.abs), 1);
+  const latestVal = latest?.flows?.[activeKey] ?? null;
+  const { count: streakCount, dir: streakDir } = streak(reversed, activeKey);
+  const trendLabel = streakDir === "buy" ? `${streakCount}週連続 買い越し` : streakDir === "sell" ? `${streakCount}週連続 売り越し` : "方向性なし";
+
+  // Latest week summary row (all types)
+  const latestWeekLabel = latest?.week?.match(/\d+\/\d+\s*-\s*\d+\/\d+/)?.[0] || latest?.week?.match(/\d+\/\d+/)?.[0] || "";
 
   return (
     <div className="bg-surface border border-border-light rounded p-3">
-      <div className="flex items-center gap-1.5 mb-3">
-        <span className="text-[11px]">🌏</span>
-        <h3 className="text-[11px] font-semibold">海外投資家フロー (週次)</h3>
-        <InfoTip text="JPXが毎週木曜に公表する「投資部門別売買状況」のうち、海外投資家（法人＋個人）の週次ネット売買額。日本株売買代金の約6割を占めるため、日経225の方向性を左右する最重要需給指標です。" />
-        <span className="text-[9px] text-text-muted ml-auto">JPX 投資部門別売買状況</span>
+      <div className="flex items-center gap-1.5 mb-2">
+        <span className="text-[11px]">📊</span>
+        <h3 className="text-[11px] font-semibold">投資部門別フロー (週次)</h3>
+        <InfoTip text="JPXが毎週公表する「投資部門別売買状況」。買い金額−売り金額のネット値（億円）。＋赤＝買い越し、−青＝売り越し。" />
+        <span className="text-[9px] text-text-muted ml-auto">JPX</span>
       </div>
 
-      {/* Latest-week big number */}
-      <div className="mb-3">
-        <div className="text-[10px] text-text-muted mb-0.5 inline-flex items-center">
-          最新週の海外投資家 差引き
-          <InfoTip text="買い金額から売り金額を引いたネット値。＋（赤・買い越し）＝海外勢が日本株を買い増している、−（青・売り越し）＝資金流出。数週連続の同方向は明確なトレンドを示します。" />
-        </div>
+      {/* Investor type tabs */}
+      <div className="flex gap-0.5 mb-3 flex-wrap">
+        {INVESTOR_TYPES.map(t => (
+          <button
+            key={t.key}
+            onClick={() => setActiveKey(t.key)}
+            title={t.tip}
+            className={`px-2 py-0.5 rounded text-[9px] font-bold transition-colors ${
+              activeKey === t.key
+                ? "text-white"
+                : "bg-surface-dim text-text-muted hover:text-text-secondary"
+            }`}
+            style={activeKey === t.key ? { background: t.color } : {}}
+          >
+            {t.short}
+          </button>
+        ))}
+      </div>
+
+      {/* Latest big number */}
+      <div className="mb-2">
+        <div className="text-[9px] text-text-muted mb-0.5">{active.label} — 最新週ネット</div>
         <div className="flex items-baseline gap-2">
-          <span className={`font-mono text-[22px] font-bold leading-none ${pctClr(latestForeign)}`}>
-            {fmtOku(latestForeign)}
+          <span className="font-mono text-[20px] font-bold leading-none" style={{ color: latestVal == null ? "#9CA3AF" : latestVal >= 0 ? "#CC2222" : "#2563EB" }}>
+            {fmtOku(latestVal)}
           </span>
-          <span className={`text-[10px] font-semibold ${streakDir === "buy" ? "text-positive" : streakDir === "sell" ? "text-negative" : "text-text-muted"}`}>
+          <span className="text-[9px] font-semibold" style={{ color: streakDir === "buy" ? "#CC2222" : streakDir === "sell" ? "#2563EB" : "#9CA3AF" }}>
             {trendLabel}
           </span>
         </div>
         <div className="text-[8px] text-text-muted font-mono mt-0.5">{latest?.week || ""}</div>
       </div>
 
-      {/* Bar chart of last 8 weeks */}
-      <div>
+      {/* Bar chart */}
+      <div className="mb-3">
         <div className="text-[9px] text-text-muted mb-1">直近 {reversed.length} 週の推移</div>
-        <div className="flex items-end gap-0.5 h-[60px]">
+        <div className="flex items-center gap-0.5 h-[56px]">
           {reversed.map((w, i) => {
-            const v = w.flows.foreign;
-            if (v == null) return <div key={i} className="flex-1 bg-[#F5F5F3] rounded-sm" />;
-            const h = (Math.abs(v) / absMax) * 52;
-            const color = v > 0 ? "#CC2222" : "#1A55C8";
+            const v = w.flows[activeKey];
+            if (v == null) return <div key={i} className="flex-1 bg-[#F5F5F3] rounded-sm h-1 self-center" />;
+            const h = Math.max(2, (Math.abs(v) / absMax) * 48);
+            const color = v > 0 ? active.color : "#2563EB";
+            const title = `${w.week.match(/\d+\/\d+/)?.[0] || ""}: ${fmtOku(v)}`;
             return (
-              <div key={i} className="flex-1 flex flex-col items-center justify-end relative group" title={`${w.week}: ${fmtOku(v)}`}>
-                {v > 0 ? (
-                  <div style={{ height: h, background: color }} className="w-full rounded-sm" />
-                ) : (
-                  <div style={{ height: h, background: color, marginTop: "auto" }} className="w-full rounded-sm" />
-                )}
+              <div key={i} className="flex-1 flex flex-col items-center justify-center h-full relative group" title={title}>
+                {v > 0
+                  ? <div style={{ height: h, background: color, marginTop: "auto" }} className="w-full rounded-sm" />
+                  : <div style={{ height: h, background: color, marginBottom: "auto" }} className="w-full rounded-sm" />
+                }
               </div>
             );
           })}
         </div>
-        <div className="flex justify-between text-[8px] text-text-muted font-mono mt-1">
+        <div className="flex justify-between text-[8px] text-text-muted font-mono mt-0.5">
           <span>{reversed[0]?.week.match(/\d+\/\d+/)?.[0] || ""}</span>
           <span>{reversed[reversed.length - 1]?.week.match(/\d+\/\d+/)?.[0] || ""}</span>
         </div>
       </div>
+
+      {/* Latest week: all types summary */}
+      <div className="border-t border-border-light pt-2">
+        <div className="text-[9px] text-text-muted mb-1.5">最新週 全部門比較 {latestWeekLabel && <span className="font-mono">({latestWeekLabel})</span>}</div>
+        <div className="space-y-1">
+          {INVESTOR_TYPES.map(t => {
+            const v = latest?.flows?.[t.key] ?? null;
+            const pct = v != null ? Math.abs(v) / Math.max(...INVESTOR_TYPES.map(x => Math.abs(latest?.flows?.[x.key] ?? 0)), 1) : 0;
+            return (
+              <div key={t.key} className="flex items-center gap-2">
+                <span className="text-[9px] w-12 shrink-0" style={{ color: t.color }}>{t.short}</span>
+                <div className="flex-1 h-3 bg-surface-dim rounded-sm overflow-hidden relative">
+                  {v != null && (
+                    <div
+                      className="absolute top-0 h-full rounded-sm"
+                      style={{
+                        width: `${pct * 100}%`,
+                        background: v >= 0 ? t.color : "#2563EB",
+                        opacity: 0.8,
+                        [v >= 0 ? "left" : "right"]: 0,
+                      }}
+                    />
+                  )}
+                </div>
+                <span className="font-mono text-[9px] w-16 text-right shrink-0" style={{ color: v == null ? "#9CA3AF" : v >= 0 ? "#CC2222" : "#2563EB" }}>
+                  {fmtOku(v)}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── Card 3: GPIF Portfolio ──
+type GpifAsset = { aum_oku: number; aum_trillion: number; actual_pct: number; target_pct: number; deviation_pct: number };
+type GpifData = {
+  latest: {
+    as_of: string;
+    total_aum_trillion: number;
+    quarterly_return_pct: number | null;
+    assets: Record<string, GpifAsset>;
+  };
+  history: Array<{ as_of: string; assets: Record<string, GpifAsset>; quarterly_return_pct: number | null }>;
+};
+
+const GPIF_ASSETS: { key: string; label: string; short: string; color: string }[] = [
+  { key: "国内株式", label: "国内株式", short: "国内株", color: "#CC2222" },
+  { key: "外国株式", label: "外国株式", short: "外国株", color: "#F59E0B" },
+  { key: "国内債券", label: "国内債券", short: "国内債", color: "#2563EB" },
+  { key: "外国債券", label: "外国債券", short: "外国債", color: "#8B5CF6" },
+];
+
+function GpifCard({ data }: { data: GpifData | null }) {
+  if (!data) return <div className="py-6 text-center text-[11px] text-text-muted">読み込み中...</div>;
+
+  const { latest, history } = data;
+  const domStock = latest.assets["国内株式"];
+  const devSignal = domStock
+    ? domStock.deviation_pct > 1.5 ? { label: "売り圧力", color: "#2563EB" }
+      : domStock.deviation_pct < -1.5 ? { label: "買い圧力", color: "#CC2222" }
+      : { label: "中立", color: "#6B7280" }
+    : null;
+
+  return (
+    <div className="bg-surface border border-border-light rounded p-3">
+      <div className="flex items-center gap-1.5 mb-2">
+        <span className="text-[11px]">🏛</span>
+        <h3 className="text-[11px] font-semibold">GPIF ポートフォリオ</h3>
+        <InfoTip text="年金積立金管理運用独立行政法人（GPIF）の運用資産配分。約295兆円の資産を4資産各25%の基本ポートフォリオで運用。国内株式が25%を大幅に下回ると買い圧力、上回ると売り圧力が発生します。" />
+        <span className="text-[9px] text-text-muted ml-auto">{latest.as_of} 末現在</span>
+      </div>
+
+      {/* AUM + return summary */}
+      <div className="flex items-center gap-4 mb-3">
+        <div>
+          <div className="text-[9px] text-text-muted">運用資産額</div>
+          <div className="font-mono text-[16px] font-bold">{latest.total_aum_trillion?.toFixed(1)}兆円</div>
+        </div>
+        {latest.quarterly_return_pct != null && (
+          <div>
+            <div className="text-[9px] text-text-muted">当期収益率</div>
+            <div className={`font-mono text-[14px] font-bold ${latest.quarterly_return_pct >= 0 ? "text-positive" : "text-negative"}`}>
+              {latest.quarterly_return_pct >= 0 ? "+" : ""}{latest.quarterly_return_pct}%
+            </div>
+          </div>
+        )}
+        {devSignal && domStock && (
+          <div className="ml-auto text-right">
+            <div className="text-[9px] text-text-muted">国内株式シグナル</div>
+            <div className="text-[11px] font-bold" style={{ color: devSignal.color }}>{devSignal.label}</div>
+            <div className="text-[8px] text-text-muted font-mono">
+              {domStock.actual_pct}% (目標{domStock.target_pct}%, {domStock.deviation_pct >= 0 ? "+" : ""}{domStock.deviation_pct}%)
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Allocation bars: actual vs target */}
+      <div className="space-y-1.5 mb-3">
+        {GPIF_ASSETS.map(a => {
+          const asset = latest.assets[a.key];
+          if (!asset) return null;
+          const dev = asset.deviation_pct;
+          return (
+            <div key={a.key}>
+              <div className="flex items-center justify-between mb-0.5">
+                <span className="text-[9px] font-medium" style={{ color: a.color }}>{a.short}</span>
+                <div className="flex items-center gap-2 text-[9px] font-mono">
+                  <span className="text-text-secondary">{asset.actual_pct}%</span>
+                  <span className="text-text-muted">目標{asset.target_pct}%</span>
+                  <span style={{ color: dev > 0 ? "#2563EB" : dev < 0 ? "#CC2222" : "#6B7280" }}>
+                    {dev >= 0 ? "+" : ""}{dev}%
+                  </span>
+                </div>
+              </div>
+              <div className="relative h-3 bg-surface-dim rounded-sm overflow-hidden">
+                {/* target line */}
+                <div className="absolute top-0 bottom-0 w-px bg-[#1A1A1A]/30 z-10" style={{ left: `${asset.target_pct}%` }} />
+                {/* actual bar */}
+                <div className="h-full rounded-sm" style={{ width: `${asset.actual_pct}%`, background: a.color, opacity: 0.7 }} />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Historical 国内株式 allocation trend */}
+      {history.length > 1 && (
+        <div className="border-t border-border-light pt-2">
+          <div className="text-[9px] text-text-muted mb-1">国内株式 配分推移 (過去 {history.length} 四半期)</div>
+          <div className="flex items-end gap-0.5 h-[36px]">
+            {history.map((h, i) => {
+              const pct = h.assets["国内株式"]?.actual_pct ?? null;
+              if (pct == null) return <div key={i} className="flex-1 bg-surface-dim rounded-sm" />;
+              const barH = ((pct - 20) / 10) * 32; // scale 20-30% range
+              const dev = pct - 25;
+              const color = dev > 1 ? "#2563EB" : dev < -1 ? "#CC2222" : "#6B7280";
+              return (
+                <div key={i} className="flex-1 flex flex-col justify-end" title={`${h.as_of}: ${pct}%`}>
+                  <div style={{ height: Math.max(2, barH), background: color, opacity: 0.7 }} className="w-full rounded-sm" />
+                </div>
+              );
+            })}
+          </div>
+          <div className="flex justify-between text-[8px] text-text-muted font-mono mt-0.5">
+            <span>{history[0]?.as_of}</span>
+            <span>25%目標</span>
+            <span>{history[history.length - 1]?.as_of}</span>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -238,6 +421,7 @@ function ForeignFlowsCard({ data }: { data: FlowsData | null }) {
 export default function MarketIntelligence() {
   const [breadth, setBreadth] = useState<BreadthData | null>(null);
   const [flows, setFlows] = useState<FlowsData | null>(null);
+  const [gpif, setGpif] = useState<GpifData | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -246,6 +430,8 @@ export default function MarketIntelligence() {
       .then(d => { if (!cancelled) setBreadth(d); });
     fetch(`${API}/api/index/${sym}/flows`).then(r => r.ok ? r.json() : null).catch(() => null)
       .then(d => { if (!cancelled) setFlows(d); });
+    fetch(`${API}/api/market/gpif`).then(r => r.ok ? r.json() : null).catch(() => null)
+      .then(d => { if (!cancelled) setGpif(d); });
     return () => { cancelled = true; };
   }, []);
 
@@ -254,11 +440,12 @@ export default function MarketIntelligence() {
       <div className="flex items-center gap-2 mb-3 border-b-2 border-[#1A1A1A] pb-1.5">
         <span className="text-[13px]">📡</span>
         <h2 className="text-[13px] font-semibold">マーケット・インテリジェンス</h2>
-        <span className="text-[9px] text-text-muted">市場幅 · 海外フロー</span>
+        <span className="text-[9px] text-text-muted">市場幅 · 需給フロー · GPIF</span>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         <MarketBreadthCard data={breadth} />
         <ForeignFlowsCard data={flows} />
+        <GpifCard data={gpif} />
       </div>
     </div>
   );

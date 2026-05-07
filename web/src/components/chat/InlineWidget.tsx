@@ -1,12 +1,11 @@
 /**
- * Minimal Sprint-A widget dispatcher. Renders the structured payload from a
- * tool_result — no more "Claude describes this table in prose" hallucinations.
+ * Widget dispatcher — renders structured tool output (news, disclosures,
+ * peer table, P/L history, earnings schedule, sparkline).
  *
- * Sprint B expands the widget catalog (Sparkline, PLTable, YoYBar, PeerTable,
- * EarningsSchedule, RatingCard, ResearchRunCard). For now we ship list-shaped
- * widgets since those are the ones users ask for most ("latest news",
- * "recent disclosures"). Tabular widgets fall through to a readable fallback.
+ * UX: every widget is collapsed by default. Header pill ("ニュース (5) ▸");
+ * click to expand. Body lives below.
  */
+import Collapsible from "./Collapsible";
 
 type WidgetProps = {
   kind: string;
@@ -37,6 +36,46 @@ export default function InlineWidget({ kind, data }: WidgetProps) {
   }
 }
 
+// ─── shell ──────────────────────────────────────────────────────────
+
+function CollapsibleWidget({
+  title,
+  count,
+  rightLabel,
+  children,
+  defaultOpen = false,
+}: {
+  title: string;
+  count?: number;
+  rightLabel?: string;
+  children: React.ReactNode;
+  defaultOpen?: boolean;
+}) {
+  return (
+    <Collapsible
+      defaultOpen={defaultOpen}
+      containerClass="my-2 border border-border bg-white"
+      buttonClass="px-2 py-1.5 bg-[#FAFAF8] text-[10px] font-mono uppercase tracking-wider text-text-muted hover:bg-[#F0F0EC] hover:text-text-primary transition-colors border-b border-border-light"
+      bodyClass=""
+      header={
+        <>
+          <span>{title}</span>
+          {typeof count === "number" && (
+            <span className="text-text-secondary">({count})</span>
+          )}
+          {rightLabel && (
+            <span className="text-text-secondary normal-case tracking-normal">
+              · {rightLabel}
+            </span>
+          )}
+        </>
+      }
+    >
+      {children}
+    </Collapsible>
+  );
+}
+
 // ─── types ──────────────────────────────────────────────────────────
 
 type NewsRow = { id: number; title: string; source: string; date: string; url: string; snippet?: string };
@@ -58,10 +97,7 @@ type SchedRow = { code: string; name: string; date: string; fiscal_year: string;
 function NewsList({ rows }: { rows: NewsRow[] }) {
   if (!rows.length) return null;
   return (
-    <div className="my-2 border border-border bg-white">
-      <div className="px-2 py-1 border-b border-border-light bg-[#FAFAF8] text-[10px] font-mono uppercase tracking-wider text-text-muted">
-        ニュース ({rows.length}件)
-      </div>
+    <CollapsibleWidget title="ニュース" count={rows.length}>
       <ul className="divide-y divide-border-light">
         {rows.map(r => (
           <li key={r.id} className="px-2 py-1.5 text-[11px] leading-snug">
@@ -75,17 +111,14 @@ function NewsList({ rows }: { rows: NewsRow[] }) {
           </li>
         ))}
       </ul>
-    </div>
+    </CollapsibleWidget>
   );
 }
 
 function DisclosureList({ rows }: { rows: DiscRow[] }) {
   if (!rows.length) return null;
   return (
-    <div className="my-2 border border-border bg-white">
-      <div className="px-2 py-1 border-b border-border-light bg-[#FAFAF8] text-[10px] font-mono uppercase tracking-wider text-text-muted">
-        適時開示 ({rows.length}件)
-      </div>
+    <CollapsibleWidget title="適時開示" count={rows.length}>
       <ul className="divide-y divide-border-light">
         {rows.map(r => (
           <li key={r.id} className="px-2 py-1.5 text-[11px] leading-snug">
@@ -108,7 +141,7 @@ function DisclosureList({ rows }: { rows: DiscRow[] }) {
           </li>
         ))}
       </ul>
-    </div>
+    </CollapsibleWidget>
   );
 }
 
@@ -122,11 +155,7 @@ function PeerTable({ data }: { data: Record<string, unknown> }) {
   const isMonetary = data.is_monetary as boolean;
   if (!rows.length) return null;
   return (
-    <div className="my-2 border border-border bg-white">
-      <div className="px-2 py-1 border-b border-border-light bg-[#FAFAF8] text-[10px] font-mono uppercase tracking-wider text-text-muted flex justify-between">
-        <span>ピア比較: {metric}</span>
-        <span>{sector}</span>
-      </div>
+    <CollapsibleWidget title={`ピア比較: ${metric}`} count={rows.length} rightLabel={sector}>
       <table className="w-full text-[11px]">
         <thead className="bg-[#FAFAF8] border-b border-border-light text-text-muted">
           <tr>
@@ -156,7 +185,7 @@ function PeerTable({ data }: { data: Record<string, unknown> }) {
           ))}
         </tbody>
       </table>
-    </div>
+    </CollapsibleWidget>
   );
 }
 
@@ -174,44 +203,41 @@ const METRIC_LABELS: Record<MetricKey, string> = {
 
 function PLHistoryTable({ rows, metrics }: { rows: PLRow[]; metrics?: string[] }) {
   if (!rows.length) return null;
-  // Respect the LLM-requested metrics filter; fall back to all six columns.
   let visible: MetricKey[] = metrics && metrics.length
     ? ALL_METRICS.filter(m => metrics.includes(m))
     : [...ALL_METRICS];
-  // Drop columns that are fully empty (avoids a whole "—" column).
   visible = visible.filter(m => rows.some(r => hasMetric(r, m)));
   if (!visible.length) return null;
 
   return (
-    <div className="my-2 border border-border bg-white overflow-x-auto">
-      <div className="px-2 py-1 border-b border-border-light bg-[#FAFAF8] text-[10px] font-mono uppercase tracking-wider text-text-muted">
-        財務履歴 ({rows.length}期)
-      </div>
-      <table className="w-full text-[11px]">
-        <thead className="bg-[#FAFAF8] border-b border-border-light text-text-muted">
-          <tr>
-            <th className="text-left px-2 py-1 font-mono font-normal">期</th>
-            {visible.map(m => (
-              <th key={m} className="text-right px-2 py-1 font-mono font-normal">
-                {METRIC_LABELS[m]}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className="border-t border-border-light">
-              <td className="px-2 py-1 font-mono">{r.fiscal_year}{r.fiscal_period}</td>
+    <CollapsibleWidget title="財務履歴" count={rows.length} rightLabel="期">
+      <div className="overflow-x-auto">
+        <table className="w-full text-[11px]">
+          <thead className="bg-[#FAFAF8] border-b border-border-light text-text-muted">
+            <tr>
+              <th className="text-left px-2 py-1 font-mono font-normal">期</th>
               {visible.map(m => (
-                <td key={m} className="px-2 py-1 text-right font-mono">
-                  {renderMetric(r, m)}
-                </td>
+                <th key={m} className="text-right px-2 py-1 font-mono font-normal">
+                  {METRIC_LABELS[m]}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr key={i} className="border-t border-border-light">
+                <td className="px-2 py-1 font-mono">{r.fiscal_year}{r.fiscal_period}</td>
+                {visible.map(m => (
+                  <td key={m} className="px-2 py-1 text-right font-mono">
+                    {renderMetric(r, m)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </CollapsibleWidget>
   );
 }
 
@@ -236,7 +262,6 @@ function renderMetric(r: PLRow, m: MetricKey): React.ReactNode {
   }
 }
 
-/** Pick the best-available DPS for a row and tag its type (年間/予想/中間). */
 function formatDps(r: PLRow): React.ReactNode {
   if (r.dps_annual != null) return <span>{r.dps_annual}円</span>;
   const fcst = r.dps_annual_forecast ?? r.dps_forecast_from_forecasts;
@@ -252,10 +277,7 @@ function formatDps(r: PLRow): React.ReactNode {
 function EarningsSchedule({ rows }: { rows: SchedRow[] }) {
   if (!rows.length) return null;
   return (
-    <div className="my-2 border border-border bg-white">
-      <div className="px-2 py-1 border-b border-border-light bg-[#FAFAF8] text-[10px] font-mono uppercase tracking-wider text-text-muted">
-        決算予定 ({rows.length}件)
-      </div>
+    <CollapsibleWidget title="決算予定" count={rows.length}>
       <ul className="divide-y divide-border-light text-[11px]">
         {rows.map((r, i) => (
           <li key={i} className="px-2 py-1.5 flex items-baseline gap-2">
@@ -268,7 +290,7 @@ function EarningsSchedule({ rows }: { rows: SchedRow[] }) {
           </li>
         ))}
       </ul>
-    </div>
+    </CollapsibleWidget>
   );
 }
 
@@ -287,26 +309,23 @@ function Sparkline({ data }: { data: Record<string, unknown> }) {
   }).join(" ");
   const first = prices[0], last = prices[prices.length - 1];
   const up = last.close >= first.close;
+  const changePct = ((last.close - first.close) / first.close * 100).toFixed(1);
   return (
-    <div className="my-2 border border-border bg-white px-2 py-1.5">
-      <div className="flex items-baseline justify-between">
-        <span className="text-[10px] font-mono uppercase tracking-wider text-text-muted">
-          株価 {period}
-        </span>
-        <span className={"text-[11px] font-mono " + (up ? "text-positive" : "text-negative")}>
-          {last.close.toLocaleString()}円 (
-          {((last.close - first.close) / first.close * 100).toFixed(1)}%)
-        </span>
+    <CollapsibleWidget
+      title={`株価 ${period}`}
+      rightLabel={`${last.close.toLocaleString()}円 (${changePct}%)`}
+    >
+      <div className="px-2 py-1.5">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[54px]" preserveAspectRatio="none">
+          <polyline points={pts} fill="none" stroke={up ? "#CC2222" : "#1A55C8"} strokeWidth={1} />
+        </svg>
+        <div className="flex justify-between text-[9px] font-mono text-text-muted mt-0.5">
+          <span>{first.date}</span>
+          <span>高 {Math.round(max).toLocaleString()} / 安 {Math.round(min).toLocaleString()}</span>
+          <span>{last.date}</span>
+        </div>
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[54px] mt-1" preserveAspectRatio="none">
-        <polyline points={pts} fill="none" stroke={up ? "#CC2222" : "#1A55C8"} strokeWidth={1} />
-      </svg>
-      <div className="flex justify-between text-[9px] font-mono text-text-muted mt-0.5">
-        <span>{first.date}</span>
-        <span>高 {Math.round(max).toLocaleString()} / 安 {Math.round(min).toLocaleString()}</span>
-        <span>{last.date}</span>
-      </div>
-    </div>
+    </CollapsibleWidget>
   );
 }
 
@@ -315,8 +334,7 @@ function Sparkline({ data }: { data: Record<string, unknown> }) {
 function formatValue(v: number | null, isMonetary: boolean): string {
   if (v === null || v === undefined) return "—";
   if (!isMonetary) return typeof v === "number" ? String(v) : "—";
-  // v is in 百万円.
-  const oku = v / 100; // 億円
+  const oku = v / 100;
   if (Math.abs(oku) >= 10000) return `${(oku / 10000).toFixed(1)}兆円`;
   return `${Math.round(oku).toLocaleString()}億円`;
 }

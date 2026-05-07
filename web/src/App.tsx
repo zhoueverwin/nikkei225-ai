@@ -416,11 +416,13 @@ export default function App() {
       {metaView ? null : (<>
 
 
-      {!selectedCode && !selectedIndex && (
+      {!selectedCode && (
         <NavTabs
           view={view}
           onNavigate={tab => navigate({ view: "tab", tab })}
+          onSelectIndex={sym => navigate({ view: "index", symbol: sym })}
           watchlistCount={watchlist.length}
+          selectedIndex={selectedIndex || null}
         />
       )}
 

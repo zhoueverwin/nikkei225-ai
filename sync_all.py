@@ -284,7 +284,7 @@ def step_edinet(resume=False):
     import csv
     from xml.etree import ElementTree
 
-    log("EDINET", "Scanning EDINET for 有価証券報告書 + 四半期報告書 (5 years)...")
+    log("EDINET", "Scanning EDINET for 有価証券報告書 + 四半期報告書 + 半期報告書 (5 years)...")
     conn = get_connection()
     all_docs = []
     today = datetime.now()
@@ -302,7 +302,7 @@ def step_edinet(resume=False):
             nikkei = filter_nikkei225_documents(df)
             if nikkei.empty:
                 continue
-            reports = filter_by_doc_type(nikkei, ["120", "130", "140"])
+            reports = filter_by_doc_type(nikkei, ["120", "130", "140", "160"])
             if not reports.empty:
                 for _, row in reports.iterrows():
                     sec_code = str(row.get("secCode", "")).strip()[:4]
@@ -360,7 +360,7 @@ def step_edinet(resume=False):
         try:
             result_path = download_document(doc["doc_id"], doc_dir, doc_format="5")
             if result_path and os.path.exists(result_path):
-                doc_type = "yuho" if doc["type"] == "120" else "quarterly_report"
+                doc_type = "yuho" if doc["type"] == "120" else ("hanki_report" if doc["type"] == "160" else "quarterly_report")
                 insert_document(
                     conn, company_id=code, doc_type=doc_type,
                     fiscal_year="", fiscal_period="",

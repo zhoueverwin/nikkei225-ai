@@ -171,6 +171,33 @@ CREATE INDEX IF NOT EXISTS idx_premium_purchases_ip ON premium_purchases(user_ip
 CREATE INDEX IF NOT EXISTS idx_watchlist_ip ON watchlist(user_ip);
 CREATE INDEX IF NOT EXISTS idx_calendar_date ON earnings_calendar(expected_date);
 
+CREATE TABLE IF NOT EXISTS agent_memos (
+    id              TEXT PRIMARY KEY,
+    memo_type       TEXT,
+    company_id      TEXT NOT NULL,
+    fiscal_period   TEXT,
+    content         TEXT NOT NULL,
+    parent_memo_id  TEXT,
+    agent_id        TEXT,
+    created_at      TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_agent_memos_company ON agent_memos(company_id);
+
+CREATE TABLE IF NOT EXISTS agent_runs (
+    id              TEXT PRIMARY KEY,
+    run_type        TEXT,
+    company_id      TEXT NOT NULL,
+    query           TEXT,
+    status          TEXT NOT NULL,
+    agent           TEXT NOT NULL DEFAULT 'unknown',
+    result          TEXT,
+    started_at      TEXT,
+    finished_at     TEXT,
+    completed_at    TEXT,
+    output          TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_agent_runs_company ON agent_runs(company_id);
+
 CREATE UNIQUE INDEX IF NOT EXISTS idx_stock_prices_company_date
     ON stock_prices(company_id, date);
 
@@ -200,13 +227,14 @@ def upsert_company(conn: sqlite3.Connection, code: str, name: str,
                    sector: str = None, name_short: str = None,
                    edinet_code: str = None):
     conn.execute(
-        """INSERT INTO companies (id, name, name_short, sector, edinet_code)
-           VALUES (?, ?, ?, ?, ?)
+        """INSERT INTO companies (id, name, name_short, sector, edinet_code, is_nikkei225)
+           VALUES (?, ?, ?, ?, ?, 1)
            ON CONFLICT(id) DO UPDATE SET
                name = excluded.name,
                sector = COALESCE(excluded.sector, companies.sector),
                name_short = COALESCE(excluded.name_short, companies.name_short),
                edinet_code = COALESCE(excluded.edinet_code, companies.edinet_code),
+               is_nikkei225 = 1,
                updated_at = datetime('now')""",
         (code, name, name_short, sector, edinet_code),
     )

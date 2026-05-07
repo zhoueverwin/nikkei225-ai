@@ -271,7 +271,12 @@ def get_company_news(code: str, company_name: str, limit: int = 15, lang: str = 
     # Dedupe, filter noise, and sort by date
     just_items = [i for i, _ in all_items if _is_quality_news(i)]
     deduped = _dedupe(just_items)
-    deduped.sort(key=lambda x: x.pub_date or datetime(1970, 1, 1), reverse=True)
+    def _sort_key(item):
+        d = item.pub_date
+        if d is None:
+            return datetime(1970, 1, 1).timestamp()
+        return d.timestamp() if d.tzinfo is None else d.astimezone().timestamp()
+    deduped.sort(key=_sort_key, reverse=True)
 
     _cache[cache_key] = (now, deduped)
 

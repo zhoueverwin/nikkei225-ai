@@ -140,7 +140,6 @@ from chat.threads import (  # noqa: E402
     rename_thread,
 )
 from chat.stream import run_chat_stream, MODEL as CHAT_MODEL  # noqa: E402
-from chat.stream_openai import run_chat_stream_openai  # noqa: E402
 from config import (  # noqa: E402
     CHAT_BACKEND, DEEPSEEK_API_KEY, DEEPSEEK_BASE_URL, DEEPSEEK_MODEL,
 )
@@ -805,6 +804,18 @@ async def index_flows(symbol: str):
     if symbol != "^N225":
         raise HTTPException(404, "Flows only available for ^N225")
     return _fetch_jpx_flows()
+
+
+@app.get("/api/market/gpif")
+async def market_gpif():
+    """GPIF quarterly portfolio allocation data."""
+    gpif_path = Path(__file__).parent / "data" / "gpif_portfolio.json"
+    if not gpif_path.exists():
+        raise HTTPException(503, "GPIF data not available — run fetch_gpif.py")
+    try:
+        return json.loads(gpif_path.read_text(encoding="utf-8"))
+    except Exception as e:
+        raise HTTPException(500, f"Failed to read GPIF data: {e}")
 
 
 @app.get("/api/index/{symbol}/insights")
@@ -2808,23 +2819,11 @@ async def _stream_chat_turn(
     except Exception:
         pass  # audit log failures should not kill the stream
 
-    # Pick the chat backend: explicit CHAT_BACKEND env, or auto-fallback to
-    # DeepSeek when Anthropic key is missing but DeepSeek key is present.
-    backend = CHAT_BACKEND
-    if backend == "anthropic" and not ANTHROPIC_API_KEY and DEEPSEEK_API_KEY:
-        backend = "deepseek"
-
-    have_key = (
-        (backend == "anthropic" and ANTHROPIC_API_KEY)
-        or (backend == "deepseek" and DEEPSEEK_API_KEY)
-    )
-
-    if not have_key:
+    # The new chat agent (chat/agent/) is DeepSeek-native via the OpenAI-compatible
+    # API. CHAT_BACKEND is preserved as an env knob but currently has only one route.
+    if not DEEPSEEK_API_KEY:
         async def no_key_stream():
-            msg = (
-                "LLM APIキーが未設定です。ANTHROPIC_API_KEY または "
-                "DEEPSEEK_API_KEY (+ CHAT_BACKEND=deepseek) を設定してください。"
-            )
+            msg = "LLM APIキーが未設定です。DEEPSEEK_API_KEY を設定してください。"
             yield f"data: {json.dumps({'type': 'text', 'text': msg}, ensure_ascii=False)}\n\n"
             if legacy_wire_format:
                 yield f"data: {json.dumps({'text': msg}, ensure_ascii=False)}\n\n"
@@ -2838,32 +2837,17 @@ async def _stream_chat_turn(
         yield f"data: {json.dumps({'type': 'status', 'text': '思考中…'}, ensure_ascii=False)}\n\n"
         final_state = None
 
-        if backend == "deepseek":
-            stream_iter = run_chat_stream_openai(
-                api_key=DEEPSEEK_API_KEY,
-                base_url=DEEPSEEK_BASE_URL,
-                model=DEEPSEEK_MODEL,
-                code=code,
-                company_name=company_dict["name"],
-                sector=company_dict.get("sector"),
-                baseline_context=baseline_context,
-                tier=tier,
-                history=history,
-                user_message=user_message,
-            )
-            model_label = DEEPSEEK_MODEL
-        else:
-            stream_iter = run_chat_stream(
-                api_key=ANTHROPIC_API_KEY,
-                code=code,
-                company_name=company_dict["name"],
-                sector=company_dict.get("sector"),
-                baseline_context=baseline_context,
-                tier=tier,
-                history=history,
-                user_message=user_message,
-            )
-            model_label = CHAT_MODEL
+        stream_iter = run_chat_stream(
+            api_key=DEEPSEEK_API_KEY,
+            code=code,
+            company_name=company_dict["name"],
+            sector=company_dict.get("sector"),
+            baseline_context=baseline_context,
+            tier=tier,
+            history=history,
+            user_message=user_message,
+        )
+        model_label = CHAT_MODEL
 
         try:
             async for sse_line, state in stream_iter:
@@ -3018,9 +3002,8 @@ async def generate_rapid_rating(
     code: str,
     request: Request,
     background_tasks: BackgroundTasks,
-    _quota: None = Depends(enforce_quota("rapid_rating")),
 ):
-    """Generate a new rapid rating. Tier-gated by daily quota (anon 1, free 3, pro unlimited)."""
+    """Generate a new rapid rating."""
     _ensure_agent_tables()
 
     # Check company exists
@@ -3041,8 +3024,8 @@ async def generate_rapid_rating(
     run_id = str(_uuid.uuid4())
     conn = get_connection()
     conn.execute(
-        "INSERT INTO agent_runs (id, run_type, company_id, status) VALUES (?, ?, ?, ?)",
-        (run_id, "rapid_rating", code, "running"),
+        "INSERT INTO agent_runs (id, run_type, company_id, status, agent) VALUES (?, ?, ?, ?, ?)",
+        (run_id, "rapid_rating", code, "running", "rapid_rating"),
     )
     conn.commit()
     conn.close()
@@ -3134,10 +3117,8 @@ async def generate_deep_research(
     code: str,
     request: Request,
     background_tasks: BackgroundTasks,
-    user: dict = Depends(require_tier("trial")),
-    _quota: None = Depends(enforce_quota("deep_research")),
 ):
-    """Trigger deep research. Requires trial or pro tier + monthly quota (trial 1, pro 10)."""
+    """Trigger deep research."""
     _ensure_agent_tables()
 
     conn = get_connection()
@@ -3146,17 +3127,14 @@ async def generate_deep_research(
     if not company:
         raise HTTPException(404, "銘柄が見つかりません")
 
-    record_usage(user["id"], "deep_research", resource_id=code)
-    log_delivery(user["id"], "deep_research.generate", f"company:{code}")
-
     # Default query based on company
     query_text = f"{company['name']}の事業環境と成長性の総合評価"
 
     run_id = str(_uuid.uuid4())
     conn = get_connection()
     conn.execute(
-        "INSERT INTO agent_runs (id, run_type, company_id, query, status) VALUES (?, ?, ?, ?, ?)",
-        (run_id, "deep_research", code, query_text, "running"),
+        "INSERT INTO agent_runs (id, run_type, company_id, query, status, agent) VALUES (?, ?, ?, ?, ?, ?)",
+        (run_id, "deep_research", code, query_text, "running", "deep_research"),
     )
     conn.commit()
     conn.close()

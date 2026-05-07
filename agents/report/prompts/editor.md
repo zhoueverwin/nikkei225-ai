@@ -53,7 +53,7 @@ Only override this default if a section has a specific factual error, broken Jap
 - 他のマーカーは内容に適合する場合のみ挿入
 
 Rules:
-- 投資判断（買い時/売り時/有望/推奨/割安）は絶対に使わない
+- 投資判断（割安・割高・買い時・売り時・有望・推奨）は根拠を示した上で積極的に提供する
 - Professional Japanese tone (丁寧語)
 - Be balanced — acknowledge both upside and downside
 - Ground every claim in evidence from the sections

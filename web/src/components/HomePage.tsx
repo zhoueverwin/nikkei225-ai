@@ -2,6 +2,14 @@ import { useEffect, useMemo, useState } from "react";
 import type { Earning, IRDisclosure, CalendarEntry } from "../types";
 import { API, SIGNAL, changeColor, isRecent } from "../utils";
 
+function parseNetIncomeChange(s: string): number | null {
+  if (!s) return null;
+  const m = s.match(/[-+]?\d+(?:\.\d+)?/);
+  if (!m) return null;
+  const v = parseFloat(m[0]);
+  return isNaN(v) ? null : v;
+}
+
 // ---------------------------------------------------------------------------
 // HomePage — editorial financial newspaper layout
 // Inspired by 四季報オンライン: dense index strip, hero feature, 3-col article
@@ -462,7 +470,7 @@ function ArticleCard({
 
   const sparkPath = (() => {
     if (!spark) return { line: "", fill: "", last: null as null | { x: number; y: number; v: number } };
-    const W = 200, H = 110, padT = 14, padB = 18, padX = 4;
+    const W = 200, H = 72, padT = 10, padB = 14, padX = 4;
     const min = Math.min(...spark);
     const max = Math.max(...spark);
     const range = max - min || max * 0.01 || 1;
@@ -474,59 +482,71 @@ function ArticleCard({
     return { line, fill, last: pts[pts.length - 1] };
   })();
 
+  const score = parseNetIncomeChange(e.netIncomeChange);
+  const isSurprise = score != null && Math.abs(score) >= 20;
+
   return (
     <button
       onClick={() => onSelectStock(e.code)}
-      className="group text-left bg-white border border-border hover:border-[#1A1A1A] transition-all focus-visible:border-[#1A1A1A] relative"
+      className="group text-left bg-white border border-border hover:border-[#1A1A1A] hover:shadow-sm transition-all focus-visible:border-[#1A1A1A] relative w-full"
     >
-      {/* Thumbnail with real 30-day sparkline */}
-      <div className={`relative ${thumbBg} h-[110px] overflow-hidden`}>
+      {/* Compact sparkline thumbnail */}
+      <div className={`relative ${thumbBg} h-[72px] overflow-hidden`}>
         {spark ? (
-          <svg viewBox="0 0 200 110" className="absolute inset-0 w-full h-full" preserveAspectRatio="none">
+          <svg viewBox="0 0 200 72" className="absolute inset-0 w-full h-full" preserveAspectRatio="none">
             <path d={sparkPath.fill} fill={lineColor} opacity="0.12" />
-            <path d={sparkPath.line} fill="none" stroke={lineColor} strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round" />
-            {sparkPath.last && (
-              <circle cx={sparkPath.last.x} cy={sparkPath.last.y} r="1.8" fill={lineColor} />
-            )}
+            <path d={sparkPath.line} fill="none" stroke={lineColor} strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />
+            {sparkPath.last && <circle cx={sparkPath.last.x} cy={sparkPath.last.y} r="2" fill={lineColor} />}
           </svg>
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center text-[10px] text-text-muted font-mono">
-            株価データなし
-          </div>
+          <div className="absolute inset-0 flex items-center justify-center text-[9px] text-text-muted">データなし</div>
         )}
-        {spark && (
-          <div className="absolute bottom-1.5 left-2 font-mono text-[10px] tabular-nums text-text-secondary bg-white/60 px-1 rounded-sm">
-            {Math.round(spark[spark.length - 1]).toLocaleString()}
-          </div>
-        )}
-        <div className="absolute top-2 left-2">
-          <SignalTag signal={e.signal} />
+        {/* Signal badge top-left */}
+        <div className="absolute top-1.5 left-1.5"><SignalTag signal={e.signal} /></div>
+        {/* Code + price bottom row */}
+        <div className="absolute bottom-1 left-1.5 right-1.5 flex items-end justify-between">
+          <span className="font-mono text-[9px] text-text-muted bg-white/75 px-1 rounded-sm">{e.code}</span>
+          {spark && (
+            <span className="font-mono text-[9px] tabular-nums text-text-secondary bg-white/75 px-1 rounded-sm">
+              ¥{Math.round(spark[spark.length - 1]).toLocaleString()}
+            </span>
+          )}
         </div>
         {isRecent(e.filingDate) && (
-          <div className="absolute top-2 right-2 text-[9px] font-bold px-1 py-[1px] bg-[#C8102E] text-white">NEW</div>
+          <span className="absolute top-1.5 right-1.5 text-[8px] font-bold px-1 py-px bg-[#C8102E] text-white rounded-sm">NEW</span>
         )}
-        <div className="absolute bottom-2 right-2 font-mono text-[10px] text-text-muted bg-white/70 px-1">
-          {e.code}
-        </div>
       </div>
 
-      <div className="p-3">
-        <h3 className="font-display text-[14px] font-bold leading-snug line-clamp-2 group-hover:text-[#C8102E] transition-colors">
-          {e.name}
-        </h3>
-        <p className="text-[11px] text-text-secondary mt-1.5 line-clamp-2 leading-relaxed">
-          {e.summary || (e.netIncomeChange ? `純利益 ${e.netIncomeChange}` : "決算短信を受領")}
-        </p>
-        <div className="flex items-center justify-between mt-2.5 pt-2 border-t border-border-light">
-          <span className="font-mono text-[10px] text-text-muted">{e.filingDate}</span>
-          <span className={`font-mono text-[11px] font-bold tabular-nums ${changeColor(e.netIncomeChange)}`}>
+      {/* Body — tight */}
+      <div className="px-2.5 py-2">
+        {/* Company name + YoY on same line */}
+        <div className="flex items-baseline justify-between gap-1 mb-1">
+          <h3 className="text-[12px] font-bold leading-tight truncate group-hover:text-[#C8102E] transition-colors flex-1 min-w-0">
+            {e.name}
+          </h3>
+          <span className={`font-mono text-[11px] font-bold tabular-nums shrink-0 ${changeColor(e.netIncomeChange)}`}>
             {e.netIncomeChange || "—"}
           </span>
         </div>
+        {/* Summary or metric — single line */}
+        <p className="text-[10px] text-text-muted leading-snug line-clamp-1">
+          {e.summary
+            ? e.summary
+            : e.netIncomeChange
+            ? `純利益 ${e.netIncomeChange}`
+            : "決算短信を受領"}
+        </p>
+        {/* Date + surprise tag */}
+        <div className="flex items-center justify-between mt-1.5">
+          <span className="font-mono text-[9px] text-text-muted">{e.filingDate.slice(5).replace("-", "/")}</span>
+          {isSurprise && (
+            <span className="text-[8px] font-bold px-1 py-px bg-[#FFF5E6] text-[#B45309] rounded-sm">
+              ⚡ {score! > 0 ? "+" : ""}{score!.toFixed(0)}%
+            </span>
+          )}
+        </div>
       </div>
-      {accent && (
-        <span className="absolute left-0 top-0 bottom-0 w-[3px] bg-[#C8102E]" aria-hidden />
-      )}
+      {accent && <span className="absolute left-0 top-0 bottom-0 w-[3px] bg-[#C8102E]" aria-hidden />}
     </button>
   );
 }
@@ -782,13 +802,13 @@ export default function HomePage({
               }
             />
             {loading && grid.length === 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                {[...Array(6)].map((_, i) => (
-                  <div key={i} className="h-[240px] bg-white border border-border-light animate-pulse" />
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2">
+                {[...Array(10)].map((_, i) => (
+                  <div key={i} className="h-[152px] bg-white border border-border-light animate-pulse" />
                 ))}
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2">
                 {grid.map((e, i) => (
                   <div key={e.code} className="animate-card-in" style={{ animationDelay: `${i * 40}ms` }}>
                     <ArticleCard e={e} onSelectStock={onSelectStock} accent={i === 0} />

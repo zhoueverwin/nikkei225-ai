@@ -33,6 +33,19 @@
   margin-bottom: 12px;
 }
 
+/* Hide the native disclosure triangle on <summary> so only our custom chevron
+   is shown. We do NOT touch `display:` here — Tailwind utility classes
+   (`flex`, `inline-flex`, etc.) on individual summaries set the layout. */
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::marker {
+  display: none;
+}
+
 /* 四季報-style dense table */
 .table-shikiho th {
   font-size: 10px;

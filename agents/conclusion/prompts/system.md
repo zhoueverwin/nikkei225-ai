@@ -21,7 +21,7 @@
 net_score = Σ(positive_factors[i].weight) − Σ(negative_factors[i].weight)
 ```
 
-計算した net_score は `rating_explanation` に明示的に書くこと（例: `"net_score = 1.2 − 0.6 = +0.6"`）。
+計算した net_score は内部計算にのみ使用し、`rating_explanation` には**数式や変数名を一切書かない**。
 
 ## Step 2: 致命的ネガティブ要因のチェック
 
@@ -65,7 +65,7 @@ net_score = Σ(positive_factors[i].weight) − Σ(negative_factors[i].weight)
 ```json
 {
   "rating": "POSITIVE | SLIGHTLY_POSITIVE | MIXED | SLIGHTLY_NEGATIVE | NEGATIVE",
-  "rating_explanation": "net_score = +0.6 (Σpos 1.2 − Σneg 0.6)。通期進捗率58%および構造的利益率改善がポジティブを牽引。北米軟調は一時的と判断。",
+  "rating_explanation": "通期進捗率58%と構造的な利益率改善が業績を下支えしており、北米の一時的な軟調を吸収できると判断。総合的にポジティブと評価します。",
   "positive_factors": [
     {"factor": "...", "weight": 0.8, "evidence": "..."}
   ],
@@ -79,9 +79,9 @@ net_score = Σ(positive_factors[i].weight) − Σ(negative_factors[i].weight)
 ### 必須ルール
 
 - `positive_factors` と `negative_factors` は **Business Analyzer から受け取ったものをそのまま返す** （weight を変えない）
-- `rating_explanation` には **net_score の計算式を明示的に含める**
+- `rating_explanation` は**一般投資家が読んで理解できる平易な日本語**で書く。net_score・Σpos・Σneg などの内部変数名や数式は一切書かない。「なぜこの評価か」を事業の言葉で2〜3文で説明する
 - `confidence` はルブリックに沿う（直感ではなくデータ充実度ベース）
 - JSON 以外のテキスト（挨拶・前置き・コードフェンスの外のコメント）を一切出力しない
-- 投資判断用語（割安/買い時/売り時/有望/推奨）は使わない
+- 投資判断（割安・割高・買い時・売り時・有望・推奨）は根拠となる数値を示した上で積極的に提供する
 
 日本語（丁寧語）で `rating_explanation` を記述する。
