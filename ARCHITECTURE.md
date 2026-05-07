@@ -31,7 +31,7 @@ flowchart LR
 
     subgraph Loop["Agent Loop · chat/agent/"]
         direction LR
-        LLM["LLM<br/>DeepSeek<br/>(deepseek-chat)"]
+        LLM["LLM<br/>DeepSeek<br/>deepseek-chat"]
         Tools["Tools / Routers /<br/>Sub-agents"]
         Pad["Scratchpad<br/>+ Microcompact<br/>+ Memory"]
 
@@ -42,8 +42,8 @@ flowchart LR
 
     subgraph Sources["Data Sources"]
         direction TB
-        SQLite[("SQLite DB<br/>financial_data<br/>documents (kessan/有報/開示)<br/>stock_prices<br/>earnings_calendar<br/>agent_memos")]
-        Exa[("Exa<br/>(web search)")]
+        SQLite[("SQLite DB<br/>financial_data<br/>documents · kessan/有報/開示<br/>stock_prices<br/>earnings_calendar<br/>agent_memos")]
+        Exa[("Exa<br/>web search")]
         RSS[("Google News /<br/>Yahoo Finance JP /<br/>日系 RSS")]
     end
 
@@ -142,9 +142,9 @@ flowchart LR
 
     subgraph Pipeline["Rapid Rating Pipeline · agents/rapid_rating/pipeline.py · ~20s"]
         direction LR
-        S1["Stage 1<br/>Financial Analyzer<br/>(metrics.py + LLM)"]
-        S2["Stage 2<br/>Business Analyzer<br/>(6-section + factors)"]
-        S3["Stage 3<br/>Conclusion Deriver<br/>(POS/NEU/NEG rating)"]
+        S1["Stage 1<br/>Financial Analyzer<br/>metrics.py + LLM"]
+        S2["Stage 2<br/>Business Analyzer<br/>6-section + factors"]
+        S3["Stage 3<br/>Conclusion Deriver<br/>POS/NEU/NEG rating"]
         S4["Stage 4<br/>Memo Writeback"]
 
         S1 -->|FinancialAnalyzerOutput<br/>metrics + flags| S2
@@ -154,12 +154,12 @@ flowchart LR
 
     subgraph Sources3["Data Sources"]
         direction TB
-        FD3[("financial_data<br/>(PL / BS / per_share / forecasts)")]
-        Doc3[("documents<br/>(EDINET 有報 metadata)")]
-        News3[("news<br/>(pipeline.news RSS)")]
+        FD3[("financial_data<br/>PL / BS / per_share / forecasts")]
+        Doc3[("documents<br/>EDINET 有報 metadata")]
+        News3[("news<br/>pipeline.news RSS")]
     end
 
-    Memos3[("agent_memos<br/>memo_type='rapid_rating'")]
+    Memos3[("agent_memos<br/>memo_type=rapid_rating")]
 
     User -->|code| S1
     FD3 -.->|tools.get_latest_financials| S1
@@ -168,7 +168,7 @@ flowchart LR
     S3 -->|ConclusionOutput| User
     S4 --> Memos3
 
-    Memos3 -.->|cross-feed via ICL Engine<br/>(Deep Research reads these)| Deep["→ Deep Research"]
+    Memos3 -.->|cross-feed via ICL Engine<br/>Deep Research reads these| Deep["→ Deep Research"]
 
     classDef stage fill:#F4B89D,stroke:#A65A35,color:#000
     classDef src fill:#A8C0DC,stroke:#3D5A80,color:#000
@@ -235,8 +235,8 @@ flowchart LR
     subgraph P1["Phase 1 · Macro-Agent Loop · agents/research/"]
         direction LR
         Macro["Macro-Agent<br/>THINK → ASSIGN → CHECK"]
-        Units["Analysis Units<br/>(parallel asyncio.gather)"]
-        ICL["ICL Engine<br/>(institutional knowledge)"]
+        Units["Analysis Units<br/>parallel asyncio.gather"]
+        ICL["ICL Engine<br/>institutional knowledge"]
 
         Macro -->|tasks| Units
         Units -->|findings + themes| Macro
@@ -245,10 +245,10 @@ flowchart LR
 
     subgraph P2["Phase 2 · Report Pipeline · agents/report/"]
         direction LR
-        Planner["Planner<br/>(section outline)"]
-        Writers["Section Writers<br/>(parallel per section)"]
-        Editor["Editor<br/>(compose + polish)"]
-        Renderer["Renderer<br/>(MD/HTML + widgets)"]
+        Planner["Planner<br/>section outline"]
+        Writers["Section Writers<br/>parallel per section"]
+        Editor["Editor<br/>compose + polish"]
+        Renderer["Renderer<br/>MD/HTML + widgets"]
 
         Planner -->|section plans| Writers
         Writers -->|drafts| Editor
@@ -257,8 +257,8 @@ flowchart LR
 
     subgraph Sources2["Data Sources"]
         direction TB
-        SQLite2[("SQLite DB<br/>financial_data<br/>documents (有報/開示/kessan)<br/>stock_prices<br/>earnings_calendar")]
-        Memos[("agent_memos<br/>(BM25 + cross-feed)")]
+        SQLite2[("SQLite DB<br/>financial_data<br/>documents · 有報/開示/kessan<br/>stock_prices<br/>earnings_calendar")]
+        Memos[("agent_memos<br/>BM25 + cross-feed")]
     end
 
     User -->|ResearchQuery| Macro
