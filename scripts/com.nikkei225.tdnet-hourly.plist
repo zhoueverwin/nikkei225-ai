@@ -12,9 +12,9 @@
          heavy zone; the 16:30 daily sync catches anything missed. -->
     <key>ProgramArguments</key>
     <array>
-        <string>/bin/zsh</string>
-        <string>-lc</string>
-        <string>cd /Users/apple/nikkei225_data_tools &amp;&amp; source .venv/bin/activate &amp;&amp; set -a &amp;&amp; source .env.local &amp;&amp; set +a &amp;&amp; python sync_all.py --step kessan --resume &gt;&gt; logs/tdnet_hourly_$(date +%Y-%m-%d).log 2&gt;&amp;1 &amp;&amp; python sync_all.py --step ir --resume &gt;&gt; logs/tdnet_hourly_$(date +%Y-%m-%d).log 2&gt;&amp;1</string>
+        <string>/Users/apple/nikkei225_data_tools/.venv/bin/python</string>
+        <string>/Users/apple/nikkei225_data_tools/scripts/launchd_runner.py</string>
+        <string>tdnet-hourly</string>
     </array>
 
     <!-- Hourly 09:00-18:00 JST, weekdays. Mon=1, Fri=5. -->

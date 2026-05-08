@@ -11,9 +11,9 @@
          is chosen so quarterly publications are picked up promptly. -->
     <key>ProgramArguments</key>
     <array>
-        <string>/bin/zsh</string>
-        <string>-lc</string>
-        <string>cd /Users/apple/nikkei225_data_tools &amp;&amp; source .venv/bin/activate &amp;&amp; set -a &amp;&amp; source .env.local &amp;&amp; set +a &amp;&amp; python fetch_gpif.py &amp;&amp; python migrations/load_json_caches.py &gt;&gt; logs/gpif_$(date +%Y-%m-%d).log 2&gt;&amp;1</string>
+        <string>/Users/apple/nikkei225_data_tools/.venv/bin/python</string>
+        <string>/Users/apple/nikkei225_data_tools/scripts/launchd_runner.py</string>
+        <string>gpif-quarterly</string>
     </array>
 
     <key>StartCalendarInterval</key>

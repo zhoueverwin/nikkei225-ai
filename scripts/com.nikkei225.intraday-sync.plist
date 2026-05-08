@@ -15,9 +15,9 @@
     -->
     <key>ProgramArguments</key>
     <array>
-        <string>/bin/zsh</string>
-        <string>-lc</string>
-        <string>cd /Users/apple/nikkei225_data_tools &amp;&amp; source .venv/bin/activate &amp;&amp; set -a &amp;&amp; source .env.local &amp;&amp; ALLOW_INTRADAY_TODAY=1 set +a &amp;&amp; ALLOW_INTRADAY_TODAY=1 python -c 'from pipeline.db import get_connection; from pipeline.sync_stock_prices import sync_multiple; conn=get_connection(); codes=[r[&quot;id&quot;] for r in conn.execute(&quot;SELECT id FROM companies WHERE is_nikkei225=1&quot;).fetchall()]; conn.close(); sync_multiple(codes, days=2)' &gt;&gt; logs/intraday_$(date +%Y-%m-%d).log 2&gt;&amp;1</string>
+        <string>/Users/apple/nikkei225_data_tools/.venv/bin/python</string>
+        <string>/Users/apple/nikkei225_data_tools/scripts/launchd_runner.py</string>
+        <string>intraday-sync</string>
     </array>
 
     <!-- Hourly 09:00–15:00 JST, weekdays only. TSE: 09:00–15:30 JST. -->
