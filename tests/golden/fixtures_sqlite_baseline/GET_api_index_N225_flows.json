@@ -1,0 +1,157 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/index/^N225/flows"
+  },
+  "response": {
+    "body": {
+      "generated_at": "<masked>",
+      "latest": {
+        "flows": {
+          "corporate": null,
+          "foreign": 16352.0,
+          "individual": -7857.0,
+          "investment_trust": -1492.0,
+          "trust_bank": -540.0
+        },
+        "week": "2026年4月第2週 2026/4 week2  ( 4/6 - 4/10 )"
+      },
+      "source": "jpx_flows.json",
+      "weeks": [
+        {
+          "flows": {
+            "corporate": null,
+            "foreign": 16352.0,
+            "individual": -7857.0,
+            "investment_trust": -1492.0,
+            "trust_bank": -540.0
+          },
+          "week": "2026年4月第2週 2026/4 week2  ( 4/6 - 4/10 )"
+        },
+        {
+          "flows": {
+            "corporate": null,
+            "foreign": 19093.0,
+            "individual": -4504.0,
+            "investment_trust": null,
+            "trust_bank": null
+          },
+          "week": "2026年4月第1週 2026/4 week1  ( 3/30 - 4/3 )"
+        },
+        {
+          "flows": {
+            "corporate": -118.0,
+            "foreign": -15086.0,
+            "individual": -45.0,
+            "investment_trust": null,
+            "trust_bank": -1013.0
+          },
+          "week": "2026年3月第4週 2026/3 week4  ( 3/23 - 3/27 )"
+        },
+        {
+          "flows": {
+            "corporate": -1689.0,
+            "foreign": -4919.0,
+            "individual": null,
+            "investment_trust": null,
+            "trust_bank": -578.0
+          },
+          "week": "2026年3月第3週 2026/3 week3  ( 3/16 - 3/19 )"
+        },
+        {
+          "flows": {
+            "corporate": null,
+            "foreign": -4729.0,
+            "individual": null,
+            "investment_trust": -1118.0,
+            "trust_bank": -2659.0
+          },
+          "week": "2026年3月第2週 2026/3 week2  ( 3/9 - 3/13 )"
+        },
+        {
+          "flows": {
+            "corporate": null,
+            "foreign": 2261.0,
+            "individual": null,
+            "investment_trust": -1882.0,
+            "trust_bank": -10834.0
+          },
+          "week": "2026年3月第1週 2026/3 week1  ( 3/2 - 3/6 )"
+        },
+        {
+          "flows": {
+            "corporate": null,
+            "foreign": 7454.0,
+            "individual": -4147.0,
+            "investment_trust": -3551.0,
+            "trust_bank": -7530.0
+          },
+          "week": "2026年2月第4週 2026/2 week4  ( 2/24 - 2/27 )"
+        },
+        {
+          "flows": {
+            "corporate": null,
+            "foreign": 5234.0,
+            "individual": null,
+            "investment_trust": -3015.0,
+            "trust_bank": -9443.0
+          },
+          "week": "2026年2月第3週 2026/2 week3  ( 2/16 - 2/20 )"
+        },
+        {
+          "flows": {
+            "corporate": null,
+            "foreign": 11918.0,
+            "individual": -11382.0,
+            "investment_trust": -1645.0,
+            "trust_bank": -4337.0
+          },
+          "week": "2026年2月第2週 2026/2 week2  ( 2/9 - 2/13 )"
+        },
+        {
+          "flows": {
+            "corporate": null,
+            "foreign": 2487.0,
+            "individual": -4170.0,
+            "investment_trust": -557.0,
+            "trust_bank": -3765.0
+          },
+          "week": "2026年2月第1週 2026/2 week1  ( 2/2 - 2/6 )"
+        },
+        {
+          "flows": {
+            "corporate": null,
+            "foreign": 1870.0,
+            "individual": null,
+            "investment_trust": -932.0,
+            "trust_bank": -2883.0
+          },
+          "week": "2026年1月第4週 2026/1 week4  ( 1/26 - 1/30 )"
+        },
+        {
+          "flows": {
+            "corporate": null,
+            "foreign": 2128.0,
+            "individual": null,
+            "investment_trust": null,
+            "trust_bank": -4226.0
+          },
+          "week": "2026年1月第3週 2026/1 week3  ( 1/19 - 1/23 )"
+        },
+        {
+          "flows": {
+            "corporate": null,
+            "foreign": 7505.0,
+            "individual": -6402.0,
+            "investment_trust": -440.0,
+            "trust_bank": -2422.0
+          },
+          "week": "2026年1月第2週 2026/1 week2  ( 1/13 - 1/16 )"
+        }
+      ]
+    },
+    "elapsed_ms": 2.6,
+    "status": 200
+  }
+}

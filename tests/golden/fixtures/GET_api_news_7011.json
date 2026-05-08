@@ -1,0 +1,133 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/news/7011"
+  },
+  "response": {
+    "body": [
+      {
+        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9sZkRBZXlMT2xVblNWNEE4VmwtM19ZWE8zTnRBeWdNbDhvUVZQTmNIYzc1VnZUc0k4WVljeGRwUzdvclExWTk4bHBPZW1uWkQxYjNSTVRCSHlWQWcyTUxV?oc=5",
+        "publishedAt": "Thu, 07 May 2026 02:52:49 GMT",
+        "snippet": "三菱重工業(株)【7011】：今の株価の理由は？値動きの背景をAIが解説 &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "google",
+        "title": "三菱重工業(株)【7011】：今の株価の理由は？値動きの背景をAIが解説 - Yahoo!ファイナンス"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNVWtUZzQ3RnZ2d1FQX3NiS2xSWUdTZlRaX2tJUmZKY0tyaUNOZ2d6RGZvVVJmMUI2UlpfSEQtRXlpYXpETTdqdE5aMm1DU0pWOXg1YnJqcTFfTy1GS2RFTUhsR0l2R29WT2s2SU9hTmc3Y2pMRlc4WEVld0RTZ2QwWTFJRjB0OEY5Vl8tZ0ptT0V3R0RaTEhBa0V3ZVJnejVqUk5FemxnMGw?oc=5",
+        "publishedAt": "Wed, 06 May 2026 20:00:00 GMT",
+        "snippet": "三菱重工、主力のガスタービンで「効率投資」 競合の半分の資金で3割増産 &nbsp;&nbsp; 日本経済新聞",
+        "source": "日本経済新聞",
+        "sourceType": "google",
+        "title": "三菱重工、主力のガスタービンで「効率投資」 競合の半分の資金で3割増産 - 日本経済新聞"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNczBuQW5Mc01oQ3JYblU1YnhMcUtidjJmZE9JOHVkSWhGb2VqZ0w2cGh1elJ6QjJBQnJ2TVpMcDNXVzl0Q1diVGdWeHdxUEJZLXQ2Tlg5UktJYm5KbEQwT0IxODNWWGxyUnJTOTQwMGd0WVJKZVRQbWtvbGZtelBUTjVKYlptX3JwellmQTRrSzNUSldRM1ZfWmJYVE5xX1FUZmNiX1VzSTM?oc=5",
+        "publishedAt": "Wed, 06 May 2026 11:13:00 GMT",
+        "snippet": "原発人材の育成急げ IHIは期間5分の1に、三菱重工はVR活用 &nbsp;&nbsp; 日本経済新聞",
+        "source": "日本経済新聞",
+        "sourceType": "google",
+        "title": "原発人材の育成急げ IHIは期間5分の1に、三菱重工はVR活用 - 日本経済新聞"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5SamVHTUNkSnJTeFNoNU5mSzR4YzA3eWNGc3FMZnZvWjVURWUtX2lNRlhncjlsaTFmeHpJX3pIZ09LdmwySU5UQnAtN2FIS1RxWThNQzJscDRXUQ?oc=5",
+        "publishedAt": "Fri, 01 May 2026 10:32:26 GMT",
+        "snippet": "三菱重工業(株)【7011】：株価チャート &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "google",
+        "title": "三菱重工業(株)【7011】：株価チャート - Yahoo!ファイナンス"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQRGx1TmNCM2VtdDVoODJUcFhPdnp4dVlCdFNCc251UjNZZS15TVhndTJaaUdNSzNfZl9ZLXBrVlZ4SVJWc0FLVFNnVG4tVDNseUNoSzdCdGFfMWx5S1FoYWZCSi1lcGo2QVNRaDlEd0stV3dRZFhhNlBFSWk4cFUtc1c3Ri0yVXhWRTJ0RHR2ZlVqN3llWjBLUjhwenVhVVdldzFuRFhZZTM?oc=5",
+        "publishedAt": "Mon, 20 Apr 2026 07:00:00 GMT",
+        "snippet": "三菱重工の株価反発、一時5%高 豪への護衛艦輸出契約締結を好感 &nbsp;&nbsp; 日本経済新聞",
+        "source": "日本経済新聞",
+        "sourceType": "google",
+        "title": "三菱重工の株価反発、一時5%高 豪への護衛艦輸出契約締結を好感 - 日本経済新聞"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPVWRra0N1NUN1U0otU2tLMjZ5VC1raENYSGpfLWhQNzkzV0NCNGt5bEN1cXlpNHAwVWVxemg0OFRxTU1sTXNYaWFZR2toTFZpM3lLNWZBZG1hQkkxX0pHMmZxTURmZUJwSFNMSTBENEVyNm1PSXc0Y0J1LWRWWE1CR3ZKNHJ2bzg?oc=5",
+        "publishedAt": "Mon, 20 Apr 2026 07:00:00 GMT",
+        "snippet": "NXHD、三菱重工など／新聞からの銘柄材料一覧(フィスコ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "google",
+        "title": "NXHD、三菱重工など／新聞からの銘柄材料一覧(フィスコ) - Yahoo!ファイナンス"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9DTHJzVXBNM09XVThHejlzcG1uQjZfODZDRGlBeWZaeW9fb1F0a1dPZzhCb2VpVHppWWgxQW5GN2xucHpTRnR6VWp3Y1NETzR4S3ZEcW5R?oc=5",
+        "publishedAt": "Sun, 19 Apr 2026 07:00:00 GMT",
+        "snippet": "三菱重工、豪州次期フリゲート3隻契約 29年に1番艦 &nbsp;&nbsp; Aviation Wire",
+        "source": "Aviation Wire",
+        "sourceType": "google",
+        "title": "三菱重工、豪州次期フリゲート3隻契約 29年に1番艦 - Aviation Wire"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1Fa1c4a3gwbUpoNXN3THdsQkVCZGxGWXB6eTJyeDVVSVl1a3Uwd0xfYzd2RzhZTWxXQ2ZVZmJYYTZzT2NhZVF0UHBfWmpXNy1aeHk0X3ZlN2JjLVBXWWRkZHZtYw?oc=5",
+        "publishedAt": "Wed, 15 Apr 2026 04:33:49 GMT",
+        "snippet": "【三菱重工業（7011）】好決算なのにPER64倍、三菱重工の株価はなぜ上がり続けるのか？IRマネージャーが語る10兆円の予約券の正体 Hassan Nawaz (jdWwHetgq4) &nbsp;&nbsp; Mshale",
+        "source": "Mshale",
+        "sourceType": "google",
+        "title": "【三菱重工業（7011）】好決算なのにPER64倍、三菱重工の株価はなぜ上がり続けるのか？IRマネージャーが語る10兆円の予約券の正体 Hassan Nawaz (jdWwHetgq4) - Mshale"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5LeklBcW1zVURsaktJM1JkWEUzMFJzdEZYMnNCbmtpNXFEM0poUkFOb3huTFNVUEhTck11eDFBVFRVS3dZV25pbzVnZTM?oc=5",
+        "publishedAt": "Sun, 12 Apr 2026 07:00:00 GMT",
+        "snippet": "【三菱重工業(株)（7011）の株価】4月10日の終値「4,745円」前日比▲36円で続落、4,700円台で足踏み、過熱感の調整続く &nbsp;&nbsp; LIMO | くらしとお金の経済メディア",
+        "source": "LIMO | くらしとお金の経済メディア",
+        "sourceType": "google",
+        "title": "【三菱重工業(株)（7011）の株価】4月10日の終値「4,745円」前日比▲36円で続落、4,700円台で足踏み、過熱感の調整続く - LIMO | くらしとお金の経済メディア"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DNFhPelcwUGEwN2xvRnQ1SUM4XzZMbERuamlRQWpFU3ZUVWplQnhhVlpyMUwyNzhNS1d5Q01zNVdGSERCZEU4LUZmRV9OUUt6QjdZNUJvV2hmTWRxLUVkajV0eWNiVmw4V1FZZGxHQmNYaFpoT05zeHZxeVR0SWc?oc=5",
+        "publishedAt": "Fri, 10 Apr 2026 07:00:00 GMT",
+        "snippet": "三菱重工業（7011）優待なし・低配当でも爆騰「3年間で9.5倍」防衛装備庁の契約額1.4兆円超《国策》2大テーマ「防衛」「エネルギー」の有力株（LIMO） &nbsp;&nbsp; Yahoo!ニュース",
+        "source": "Yahoo!ニュース",
+        "sourceType": "google",
+        "title": "三菱重工業（7011）優待なし・低配当でも爆騰「3年間で9.5倍」防衛装備庁の契約額1.4兆円超《国策》2大テーマ「防衛」「エネルギー」の有力株（LIMO） - Yahoo!ニュース"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPTmxYLS13b1N1RjB1Z0tlV2NBckNBeDFOZmNtS3drWDBfNThFRDNoZW1zMFViSVFRa3J5SXhoQ09rOGtTai1ydGl3WjZpazNMUl8wUHpGYTdGTVdKdHpvSTNXczVBUU5nck94SUFBLVo1R2tTekg4ODI5NWIzMEtyT3dOY1pnNlU?oc=5",
+        "publishedAt": "Fri, 10 Apr 2026 07:00:00 GMT",
+        "snippet": "「3年で9.5倍！」国策銘柄：三菱重工（7011）なぜ「優待なし・低配当」でも買われるのか？注目の「稼ぐ力」とは？(LIMO) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "google",
+        "title": "「3年で9.5倍！」国策銘柄：三菱重工（7011）なぜ「優待なし・低配当」でも買われるのか？注目の「稼ぐ力」とは？(LIMO) - Yahoo!ファイナンス"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5sTTc3UlpaNjR3TE5mLVgxeHNvY205SHdyNk81bG15ZkU4eE1sYllidFNhazFyZEVKNDhuR0I1NGhUWTJkOEotT3JzaHF0cVZ2dGJXcWVR?oc=5",
+        "publishedAt": "Fri, 10 Apr 2026 07:00:00 GMT",
+        "snippet": "「3年で9.5倍！」国策銘柄：三菱重工（7011）なぜ「優待なし・低配当」でも買われるのか？注目の「稼ぐ力」とは？ 国策2大テーマ「防衛」「エネルギー」の有力株 &nbsp;&nbsp; LIMO | くらしとお金の経済メディア",
+        "source": "LIMO | くらしとお金の経済メディア",
+        "sourceType": "google",
+        "title": "「3年で9.5倍！」国策銘柄：三菱重工（7011）なぜ「優待なし・低配当」でも買われるのか？注目の「稼ぐ力」とは？ 国策2大テーマ「防衛」「エネルギー」の有力株 - LIMO | くらしとお金の経済メディア"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5nSnM5YmI5X3BHSkVUWThBLUZDc1Nhd1JHS2hFTE1jZ2dMVXNYWUJ5SGg1WlQzdzV0cUwzSEJQZVRrN3E2V3N0SE04b2N4TTlfRUE?oc=5",
+        "publishedAt": "Fri, 10 Apr 2026 01:38:18 GMT",
+        "snippet": "「3年で9.5倍！」国策銘柄：三菱重工（7011）なぜ「優待なし・低配当」でも買われるのか？注目の「稼ぐ力」とは？ &nbsp;&nbsp; LIMO | くらしとお金の経済メディア",
+        "source": "LIMO | くらしとお金の経済メディア",
+        "sourceType": "google",
+        "title": "「3年で9.5倍！」国策銘柄：三菱重工（7011）なぜ「優待なし・低配当」でも買われるのか？注目の「稼ぐ力」とは？ - LIMO | くらしとお金の経済メディア"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5oWWU3TE9pTWJzUkltenRaS2g0eHVBRk13ektDMjhNTzBlVjhNaGZGbHNIdFk4UUtOMnltOUpZT2VYYWh0TDRTNjRFaE0?oc=5",
+        "publishedAt": "Thu, 09 Apr 2026 07:00:00 GMT",
+        "snippet": "【三菱重工業（7011）の株価】4月9日の終値「4,781円」前日比▲69円で反落、高値圏での利益確定売りに押される展開《株価チャートをチェック》 &nbsp;&nbsp; LIMO | くらしとお金の経済メディア",
+        "source": "LIMO | くらしとお金の経済メディア",
+        "sourceType": "google",
+        "title": "【三菱重工業（7011）の株価】4月9日の終値「4,781円」前日比▲69円で反落、高値圏での利益確定売りに押される展開《株価チャートをチェック》 - LIMO | くらしとお金の経済メディア"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOVGNuN1k0SlJhUVFsMGpiV2N1MU5KWjVVMTV2Z2t0MmlDdXhxZ2VabTh0NnhORi1KRVo4UnFTb3BoRVVRaExUVlJKcHFMeFVtWEF6ckRGSG8zbVFrQWpYeW9IUGV6alUxc3dXa1FBQUdBcTQwbVM1VDVFcTVOdW5wSGJLeDZhOHM?oc=5",
+        "publishedAt": "Thu, 09 Apr 2026 07:00:00 GMT",
+        "snippet": "【アナリスト予想】三菱重工業、26年3月期経常予想。対前週0.6%下降。(アイフィス株予報) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "google",
+        "title": "【アナリスト予想】三菱重工業、26年3月期経常予想。対前週0.6%下降。(アイフィス株予報) - Yahoo!ファイナンス"
+      }
+    ],
+    "elapsed_ms": 1852.9,
+    "status": 200
+  }
+}

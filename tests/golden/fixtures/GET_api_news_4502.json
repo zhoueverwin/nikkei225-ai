@@ -1,0 +1,133 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/news/4502"
+  },
+  "response": {
+    "body": [
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNbTZMT2R5N25FNTBKc29ZSVh5MzlXTDNIWjQzRjdDdFB5enA2YkZmckZ5eDVMUGhkRWFzOTdsOEw4M2hGWEJyWS1wYnoyZlRPcURXUVplV21jdmw3VWxUd3M4VFZHc2NFUFdFMk1CSkxWWUtHUDNHZ1hrLTBHd0RTaktFWVNvRFU?oc=5",
+        "publishedAt": "Thu, 07 May 2026 06:36:00 GMT",
+        "snippet": "【決算速報】協和キリン、1-3月期(1Q)最終は95％増益で着地(株探ニュース) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "【決算速報】協和キリン、1-3月期(1Q)最終は95％増益で着地(株探ニュース)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9OTnpjMHlLY1ltQi0zNU5CYlc2b0lWU1JQODlIODdyaWhYbXI2NUhoS25WTWdoSWFVQ3c4c0w3OU84WFF4Q215TXJjelNVdHl5T1E?oc=5",
+        "publishedAt": "Thu, 07 May 2026 03:46:57 GMT",
+        "snippet": "(株)あらた【2733】：株価・株式情報 &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "(株)あらた【2733】：株価・株式情報"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNQ2I3SDVJenh2b2ZCcGlpSVVUc3ZhQ0VkbEY5Y2U0ZzJDUGl0WTE1WmhFWlRGM1NiTmVQeEZyVnFXMHl1YXYyNXlzWnpuRkVpVFZ5cDdNdVZHb2M0R3RXajV6cFJpM2NxYUdzRF9BLXNrUUJWVzN6WkdBYU1PQTFPYWFWVnZUams?oc=5",
+        "publishedAt": "Thu, 07 May 2026 02:07:00 GMT",
+        "snippet": "【アナリスト評価】アステラス製薬、レーティング中立を据置き、目標株価2,400円に引下げ（米系大手証券）(アイフィス株予報) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "【アナリスト評価】アステラス製薬、レーティング中立を据置き、目標株価2,400円に引下げ（米系大手証券）(アイフィス株予報)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNdXZld0FieVBicGlqRkZiLWs5aXFYT2hYeHBranR6VjZYUWNTekdkV2dNaTRuMzFGcTlxMmFZNVgzWFpCYTdPT1Y3MkQyUjBYaDBBaFBuU3NNMHFpbkpGbDlZQTR1M1JxQXFVbFZDMno0eUdyeURMeUxRS0prM252V0tsaXBCUjQ?oc=5",
+        "publishedAt": "Thu, 07 May 2026 00:04:00 GMT",
+        "snippet": "「株式」ADR日本株ランキング～全般買い優勢、シカゴは大阪日中比2690円高の62110円(フィスコ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "「株式」ADR日本株ランキング～全般買い優勢、シカゴは大阪日中比2690円高の62110円(フィスコ)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQRU1HZHY4dENzMEhwYWlBU0Fzd0tsX0NhN3lYc1liTHowVm5QR3U2aXZNc3ItQ0kzc3NnT0Ywa2VEc2NvRnNUMWR1Z0FtX210SUpwdnVGSldvUmhlUUJha3VpeGEwNXhKQXoycV9lcHo0cGpoR2lycUpPVTN1dElTZXZBQUVSMHM?oc=5",
+        "publishedAt": "Wed, 06 May 2026 23:48:00 GMT",
+        "snippet": "寄前【板状況】注文ランキング 【買いトップ】キオクシア 【売りトップ】住友商 [08:33](株探ニュース) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "寄前【板状況】注文ランキング 【買いトップ】キオクシア 【売りトップ】住友商 [08:33](株探ニュース)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPcW9XdkI1Ulp0QjNISVpCMzA4WG9rVGJ3Rmx4Sm5nazdUV0t4SXNtNlg5SVNRMkpJZ21QNHVvdTNtRnJDdF8tUC1VM1F0VXByYW5ndTBnQ1p0MmlmWERIdmNkSlhLUm45d0JLbFBvd3g4UG1GZi1IMHRBWFRxazhRZGR3eUZuY0E?oc=5",
+        "publishedAt": "Wed, 06 May 2026 23:04:00 GMT",
+        "snippet": "米国株式市場は続伸、ハイテクやイラン和平合意期待が主導／海外市場動向(フィスコ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "米国株式市場は続伸、ハイテクやイラン和平合意期待が主導／海外市場動向(フィスコ)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOQWxkdFZVLTUtaFZKckw0NGN0QnIyRFpmWG52aFAtcDlaY0FaanNzR0RsUk5ESE0tNmx6eUhFWUlpRjFTWFRfUm9WQmM1YmlHS3gwTVRHRU5KWkltQUU3UlVGOVc4R2h5d3dQblBsWW8xTWVPLTF3LTdFRndkVkdJUmplYXhsQlk?oc=5",
+        "publishedAt": "Wed, 06 May 2026 22:18:57 GMT",
+        "snippet": "ADR主要銘柄（日本）－ソフトバンクＧ、東京エレク、ニデックが上昇、ＩＮＰＥＸが下落(トレーダーズ・ウェブ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "ADR主要銘柄（日本）－ソフトバンクＧ、東京エレク、ニデックが上昇、ＩＮＰＥＸが下落(トレーダーズ・ウェブ)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQanpyUzFEQ0szNVpBMzVUbkk0R2dZbkd6UWNveDV4U19TWEE0T3BaeHB0NFl0QmpVa1ZtNVZQZTBrUENLdzVhRGFsVXBiV0FsWThRYzNyU0NSbW84YjctczltYmdUVEthaC1seFVUaXNJbTNmd3QtYmZyQ21YVzBCQ0VQdDFIdU0?oc=5",
+        "publishedAt": "Tue, 05 May 2026 23:34:00 GMT",
+        "snippet": "「株式」ADR日本株ランキング～全般買い優勢、シカゴは大阪日中比1200円高の60620円(フィスコ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "「株式」ADR日本株ランキング～全般買い優勢、シカゴは大阪日中比1200円高の60620円(フィスコ)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdjhrcFN0MFY0R1F6Ukc0SnlUOHV4SUNxTl9zaVhIaWx1NEVOZ3pOZHJ2UFZXTW5lRTBTdTY3ZlR4aHRIem5SZmkwRl9ybEZiVFROLWMxdmZDamliNWVEV082cnpYTEJFdzlucExaZG94WW9OSG04WFVIMVBTd3VuWVJJazJWdXc?oc=5",
+        "publishedAt": "Tue, 05 May 2026 22:52:00 GMT",
+        "snippet": "米国株式市場は反発、イラン停戦維持を好感／海外市場動向(フィスコ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "米国株式市場は反発、イラン停戦維持を好感／海外市場動向(フィスコ)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9UblEydUtaMzgxaFYwckhDRkd0UzFUYXdTN0picUhOTFFNcVdTUnJlZ21oUklzYXNLLXVyWnFCREFoS2NJTTFIbWFoSUY2MmMxWHk0cEZidWVHVzBlaXlDX29xcWxXUQ?oc=5",
+        "publishedAt": "Tue, 05 May 2026 11:59:10 GMT",
+        "snippet": "&nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "- Yahoo!ファイナンス"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1JYlNQSjJ2WG9jRlpOcFNJZVVGR1RleUdpaXV1eFBKM2k3NmFhTlNDd0dMSXlwTXRzOGs0UTB5QWxEb1BYMGo5ekgxRFZfMk5fZ1E?oc=5",
+        "publishedAt": "Tue, 05 May 2026 08:25:25 GMT",
+        "snippet": "武田薬品工業(株)【4502】：株価・株式情報 &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "google",
+        "title": "武田薬品工業(株)【4502】：株価・株式情報 - Yahoo!ファイナンス"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOOC1yUUF0Q1RkeW8yeDZGZ1BxVUNNWWE1b2FMTXdBUVFaZF9EY2h3a1N2OE5rNWF6NDczRENONXVyMnVqbDhFR1c1T0JTdTAzT0RBbWtjM3JpU0RVYXAyX1FHak1KM0xWYm14djlMaDF6SmREZjcxSjRuQVB1ZVRqMkNJNFpYd2c?oc=5",
+        "publishedAt": "Tue, 05 May 2026 00:01:00 GMT",
+        "snippet": "「株式」ADR日本株ランキング～全般売り優勢、シカゴは大阪日中比70円高の59490円(フィスコ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "「株式」ADR日本株ランキング～全般売り優勢、シカゴは大阪日中比70円高の59490円(フィスコ)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNdEV5Mzllai1reUJyb3c3MDNCSHRTRFhnTXVQenZaTVU1bXpadTIyUzlNeTFkei1SbmlwcDh2dENES1R6M0l0ekUzY3dZSU9Ycy0zZFFoVXZyRHl6Q0pkdzRkZHJDU1l4UEI0M1E1dlZUMGI3ZkN0azFuYlNtYjdXdmptcjFqMzQ?oc=5",
+        "publishedAt": "Mon, 04 May 2026 22:54:00 GMT",
+        "snippet": "米国株式市場は下落、イラン情勢の悪化を警戒／海外市場動向(フィスコ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "米国株式市場は下落、イラン情勢の悪化を警戒／海外市場動向(フィスコ)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPTmdtV0pmdkxPTFQ2U0tpRktyNXl0ZGpVY1ZWUHNyRDFieEJ6M1BGMG1CVTJ3dVdiXzZjRW8xZk1DUjQyUGF3aHdlcGZFN2FfMG9VRDlnWnJPVUwyTXpNM00td2M4S01qV0hpWXhQbGZXeVVWeWhUMFFQbjN1RklCTnJWWGkyblU?oc=5",
+        "publishedAt": "Sun, 03 May 2026 05:00:00 GMT",
+        "snippet": "【和島英樹のマーケット・フォーキャスト】─ハイテク一辺倒からの裾野拡大が焦点に(株探ニュース) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "【和島英樹のマーケット・フォーキャスト】─ハイテク一辺倒からの裾野拡大が焦点に(株探ニュース)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQbG1UeWs1RVpESElOUmkwYlh3WTJpZ0hNYmowMkZ3QXY3OHdVMlNyNUNuUFdDVjVDbG43Y0JlTGt1dVNBSXlFV2FSSzBqUkx3b1ZRQlBBc2dEZmlMaHhzODdOZEttdVRHRUg4OGVRZDJyZmNKcWpqVWtzd1l1Z2VnSGd3aVZYdVE?oc=5",
+        "publishedAt": "Sat, 02 May 2026 23:15:00 GMT",
+        "snippet": "信用残ランキング【売り残増加】 住友ファーマ、ソニーＦＧ、ＫＬａｂ(株探ニュース) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "信用残ランキング【売り残増加】 住友ファーマ、ソニーＦＧ、ＫＬａｂ(株探ニュース)"
+      }
+    ],
+    "elapsed_ms": 1858.9,
+    "status": 200
+  }
+}

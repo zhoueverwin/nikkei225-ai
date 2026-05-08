@@ -1,0 +1,128 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/watchlist"
+  },
+  "response": {
+    "body": [
+      {
+        "code": "8058",
+        "metrics": [
+          {
+            "change": "-7.7%",
+            "name": "収益",
+            "value": "8.64兆円"
+          },
+          {
+            "change": "-49.3%",
+            "name": "税引前利益",
+            "value": "4,585億円"
+          },
+          {
+            "change": "-42.4%",
+            "name": "最終利益",
+            "value": "3,558億円"
+          }
+        ],
+        "name": "三菱商事",
+        "sector": "卸売業",
+        "signal": "very_negative"
+      },
+      {
+        "code": "8058",
+        "metrics": [
+          {
+            "change": "-7.7%",
+            "name": "収益",
+            "value": "8.64兆円"
+          },
+          {
+            "change": "-49.3%",
+            "name": "税引前利益",
+            "value": "4,585億円"
+          },
+          {
+            "change": "-42.4%",
+            "name": "最終利益",
+            "value": "3,558億円"
+          }
+        ],
+        "name": "三菱商事",
+        "sector": "卸売業",
+        "signal": "very_negative"
+      },
+      {
+        "code": "8058",
+        "metrics": [
+          {
+            "change": "-7.7%",
+            "name": "収益",
+            "value": "8.64兆円"
+          },
+          {
+            "change": "-49.3%",
+            "name": "税引前利益",
+            "value": "4,585億円"
+          },
+          {
+            "change": "-42.4%",
+            "name": "最終利益",
+            "value": "3,558億円"
+          }
+        ],
+        "name": "三菱商事",
+        "sector": "卸売業",
+        "signal": "very_negative"
+      },
+      {
+        "code": "8058",
+        "metrics": [
+          {
+            "change": "-7.7%",
+            "name": "収益",
+            "value": "8.64兆円"
+          },
+          {
+            "change": "-49.3%",
+            "name": "税引前利益",
+            "value": "4,585億円"
+          },
+          {
+            "change": "-42.4%",
+            "name": "最終利益",
+            "value": "3,558億円"
+          }
+        ],
+        "name": "三菱商事",
+        "sector": "卸売業",
+        "signal": "very_negative"
+      },
+      {
+        "code": "8058",
+        "metrics": [
+          {
+            "change": "-7.7%",
+            "name": "収益",
+            "value": "8.64兆円"
+          },
+          {
+            "change": "-49.3%",
+            "name": "税引前利益",
+            "value": "4,585億円"
+          },
+          {
+            "change": "-42.4%",
+            "name": "最終利益",
+            "value": "3,558億円"
+          }
+        ],
+        "name": "三菱商事",
+        "sector": "卸売業",
+        "signal": "very_negative"
+      }
+    ],
+    "elapsed_ms": 2.2,
+    "status": 200
+  }
+}

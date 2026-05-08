@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/share/4063"
+  },
+  "response": {
+    "body": {
+      "code": "4063",
+      "metrics": [
+        {
+          "change": "+1.4%",
+          "name": "売上高",
+          "value": "1.28兆円"
+        },
+        {
+          "change": "-17.7%",
+          "name": "営業利益",
+          "value": "3,339億円"
+        },
+        {
+          "change": "-12.3%",
+          "name": "最終利益",
+          "value": "2,578億円"
+        }
+      ],
+      "name": "信越化学工業",
+      "ogp": {
+        "description": "信越化学工業の最新決算をAIが分析",
+        "title": "信越化学工業(4063) — AI決算分析 | Nikkei225 AI"
+      },
+      "sector": "化学",
+      "signal": "negative",
+      "signalLabel": "negative",
+      "signalScore": -17,
+      "summary": ""
+    },
+    "elapsed_ms": 177.3,
+    "status": 200
+  }
+}

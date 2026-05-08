@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.nikkei225.weekly-sync</string>
+
+    <!-- Weekly: JPX investor flows + market caps. JPX publishes prior week's
+         data each Thursday-Friday; running Sunday gives them time to publish.
+         Market caps (yfinance fast_info) is light enough to refresh weekly. -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/zsh</string>
+        <string>-lc</string>
+        <string>cd /Users/apple/Desktop/nikkei225_data_tools &amp;&amp; source .venv/bin/activate &amp;&amp; set -a &amp;&amp; source .env.local &amp;&amp; set +a &amp;&amp; python scripts/sync_jpx_flows.py &amp;&amp; python migrations/load_json_caches.py &amp;&amp; python scripts/sync_market_caps.py &gt;&gt; logs/weekly_$(date +%Y-%m-%d).log 2&gt;&amp;1</string>
+    </array>
+
+    <!-- Sundays at 10:00 JST. Sunday in launchd: Weekday=0 (or 7 — both accepted). -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Weekday</key><integer>0</integer>
+        <key>Hour</key><integer>10</integer>
+        <key>Minute</key><integer>0</integer>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/Users/apple/Desktop/nikkei225_data_tools/logs/launchd-weekly-out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/apple/Desktop/nikkei225_data_tools/logs/launchd-weekly-err.log</string>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/apple/Desktop/nikkei225_data_tools</string>
+
+    <key>RunAtLoad</key>
+    <false/>
+    <key>KeepAlive</key>
+    <false/>
+</dict>
+</plist>

@@ -1,0 +1,5035 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/heatmap"
+  },
+  "response": {
+    "body": {
+      "sectors": {
+        "その他製品": [
+          {
+            "code": "7832",
+            "filingDate": "2025-11-06",
+            "metrics": [
+              {
+                "change": "+5.3%",
+                "name": "売上高",
+                "value": "6,438億円"
+              },
+              {
+                "change": "-7.2%",
+                "name": "営業利益",
+                "value": "1,055億円"
+              },
+              {
+                "change": "-2.3%",
+                "name": "最終利益",
+                "value": "789億円"
+              }
+            ],
+            "name": "バンダイナムコホールディングス",
+            "signal": "neutral",
+            "signalScore": -7
+          },
+          {
+            "code": "7911",
+            "filingDate": "2025-11-13",
+            "metrics": [
+              {
+                "change": "+4.3%",
+                "name": "売上高",
+                "value": "8,636億円"
+              },
+              {
+                "change": "-12.8%",
+                "name": "営業利益",
+                "value": "248億円"
+              },
+              {
+                "change": "-9.2%",
+                "name": "最終利益",
+                "value": "299億円"
+              }
+            ],
+            "name": "凸版印刷",
+            "signal": "neutral",
+            "signalScore": -12
+          },
+          {
+            "code": "7912",
+            "filingDate": "2025-11-14",
+            "metrics": [
+              {
+                "change": "+4.3%",
+                "name": "売上高",
+                "value": "7,387億円"
+              },
+              {
+                "change": "+22.2%",
+                "name": "営業利益",
+                "value": "466億円"
+              },
+              {
+                "change": "+2.1%",
+                "name": "最終利益",
+                "value": "7,084億円"
+              }
+            ],
+            "name": "大日本印刷",
+            "signal": "neutral",
+            "signalScore": 22
+          },
+          {
+            "code": "7951",
+            "filingDate": "2025-11-04",
+            "metrics": [
+              {
+                "change": "-5.2%",
+                "name": "収益",
+                "value": "2,164億円"
+              },
+              {
+                "change": "+9804.0%",
+                "name": "税引前利益",
+                "value": "56,600,000百万円"
+              },
+              {
+                "change": "+228134.0%",
+                "name": "最終利益",
+                "value": "85,400,000百万円"
+              }
+            ],
+            "name": "ヤマハ",
+            "signal": "very_positive",
+            "signalScore": 100
+          },
+          {
+            "code": "7974",
+            "filingDate": "2025-11-04",
+            "metrics": [
+              {
+                "change": "+110.1%",
+                "name": "売上高",
+                "value": "1.10兆円"
+              },
+              {
+                "change": "+19.5%",
+                "name": "営業利益",
+                "value": "1,452億円"
+              },
+              {
+                "change": "+83.1%",
+                "name": "最終利益",
+                "value": "1,989億円"
+              }
+            ],
+            "name": "任天堂",
+            "signal": "very_positive",
+            "signalScore": 19
+          }
+        ],
+        "その他金融業": [
+          {
+            "code": "8253",
+            "filingDate": "2025-11-14",
+            "metrics": [
+              {
+                "change": "+16.2%",
+                "name": "収益",
+                "value": "2,282億円"
+              },
+              {
+                "change": "+12.5%",
+                "name": "税引前利益",
+                "value": "450億円"
+              },
+              {
+                "change": "-5.3%",
+                "name": "最終利益",
+                "value": "274億円"
+              }
+            ],
+            "name": "クレディセゾン",
+            "signal": "neutral",
+            "signalScore": -5
+          },
+          {
+            "code": "8591",
+            "filingDate": "2025-11-12",
+            "metrics": [
+              {
+                "change": "+11.5%",
+                "name": "売上高",
+                "value": "1.56兆円"
+              },
+              {
+                "change": "+23.3%",
+                "name": "営業利益",
+                "value": "2,429億円"
+              },
+              {
+                "change": "+48.2%",
+                "name": "最終利益",
+                "value": "2,711億円"
+              }
+            ],
+            "name": "オリックス",
+            "signal": "very_positive",
+            "signalScore": 23
+          },
+          {
+            "code": "8697",
+            "filingDate": "2025-10-29",
+            "metrics": [
+              {
+                "change": "+9.2%",
+                "name": "収益",
+                "value": "893億円"
+              },
+              {
+                "change": "+7.5%",
+                "name": "税引前利益",
+                "value": "513億円"
+              },
+              {
+                "change": "+7.9%",
+                "name": "最終利益",
+                "value": "357億円"
+              }
+            ],
+            "name": "日本取引所グループ",
+            "signal": "neutral",
+            "signalScore": 7
+          }
+        ],
+        "ガラス・土石製品": [
+          {
+            "code": "5201",
+            "filingDate": "2025-08-01",
+            "metrics": [
+              {
+                "change": "-1.9%",
+                "name": "収益",
+                "value": "9,955億円"
+              },
+              {
+                "change": "-4.7%",
+                "name": "税引前利益",
+                "value": "540億円"
+              },
+              {
+                "change": "N/A",
+                "name": "最終利益",
+                "value": "184億円"
+              }
+            ],
+            "name": "AGC",
+            "signal": "neutral",
+            "signalScore": null
+          },
+          {
+            "code": "5214",
+            "filingDate": "2025-07-30",
+            "metrics": [
+              {
+                "change": "-0.6%",
+                "name": "売上高",
+                "value": "1,538億円"
+              },
+              {
+                "change": "+479.6%",
+                "name": "営業利益",
+                "value": "167億円"
+              },
+              {
+                "change": "-66.6%",
+                "name": "最終利益",
+                "value": "101億円"
+              }
+            ],
+            "name": "日本電気硝子",
+            "signal": "very_negative",
+            "signalScore": 100
+          },
+          {
+            "code": "5233",
+            "filingDate": "2025-11-11",
+            "metrics": [
+              {
+                "change": "-1.2%",
+                "name": "売上高",
+                "value": "4,381億円"
+              },
+              {
+                "change": "-9.7%",
+                "name": "営業利益",
+                "value": "329億円"
+              },
+              {
+                "change": "-18.9%",
+                "name": "最終利益",
+                "value": "245億円"
+              }
+            ],
+            "name": "太平洋セメント",
+            "signal": "negative",
+            "signalScore": -9
+          },
+          {
+            "code": "5301",
+            "filingDate": "2025-08-07",
+            "metrics": [
+              {
+                "change": "-7.5%",
+                "name": "売上高",
+                "value": "1,581億円"
+              },
+              {
+                "change": "+65.7%",
+                "name": "営業利益",
+                "value": "140億円"
+              },
+              {
+                "change": "+133.2%",
+                "name": "最終利益",
+                "value": "85億円"
+              }
+            ],
+            "name": "東海カーボン",
+            "signal": "very_positive",
+            "signalScore": 65
+          },
+          {
+            "code": "5332",
+            "filingDate": "2025-10-31",
+            "metrics": [
+              {
+                "change": "-1.8%",
+                "name": "売上高",
+                "value": "3,494億円"
+              },
+              {
+                "change": "-13.9%",
+                "name": "営業利益",
+                "value": "208億円"
+              },
+              {
+                "change": "-48.1%",
+                "name": "最終利益",
+                "value": "88億円"
+              }
+            ],
+            "name": "TOTO",
+            "signal": "very_negative",
+            "signalScore": -13
+          },
+          {
+            "code": "5333",
+            "filingDate": "2025-10-31",
+            "metrics": [
+              {
+                "change": "+9.3%",
+                "name": "売上高",
+                "value": "3,262億円"
+              },
+              {
+                "change": "+22.7%",
+                "name": "営業利益",
+                "value": "487億円"
+              },
+              {
+                "change": "-7.7%",
+                "name": "最終利益",
+                "value": "239億円"
+              }
+            ],
+            "name": "日本ガイシ",
+            "signal": "neutral",
+            "signalScore": 22
+          }
+        ],
+        "ゴム製品": [
+          {
+            "code": "5101",
+            "filingDate": "2025-08-12",
+            "metrics": [
+              {
+                "change": "+10.3%",
+                "name": "収益",
+                "value": "5,792億円"
+              },
+              {
+                "change": "+13.8%",
+                "name": "税引前利益",
+                "value": "621億円"
+              },
+              {
+                "change": "N/A",
+                "name": "最終利益",
+                "value": "-84億円"
+              }
+            ],
+            "name": "横浜ゴム",
+            "signal": "neutral",
+            "signalScore": null
+          },
+          {
+            "code": "5108",
+            "filingDate": "2025-08-08",
+            "metrics": [
+              {
+                "change": "-2.8%",
+                "name": "収益",
+                "value": "2.12兆円"
+              },
+              {
+                "change": "+2.4%",
+                "name": "税引前利益",
+                "value": "2,346億円"
+              },
+              {
+                "change": "-42.2%",
+                "name": "最終利益",
+                "value": "1,152億円"
+              }
+            ],
+            "name": "ブリヂストン",
+            "signal": "very_negative",
+            "signalScore": -42
+          }
+        ],
+        "サービス業": [
+          {
+            "code": "2413",
+            "filingDate": "2025-11-12",
+            "metrics": [
+              {
+                "change": "+36.9%",
+                "name": "収益",
+                "value": "1,709億円"
+              },
+              {
+                "change": "+24.2%",
+                "name": "税引前利益",
+                "value": "360億円"
+              },
+              {
+                "change": "+29.3%",
+                "name": "最終利益",
+                "value": "253億円"
+              }
+            ],
+            "name": "エムスリー",
+            "signal": "positive",
+            "signalScore": 29
+          },
+          {
+            "code": "2432",
+            "filingDate": "2025-11-10",
+            "metrics": [
+              {
+                "change": "+354.1%",
+                "name": "収益",
+                "value": "832億円"
+              },
+              {
+                "change": "+805.8%",
+                "name": "税引前利益",
+                "value": "297億円"
+              },
+              {
+                "change": "+14.4%",
+                "name": "最終利益",
+                "value": "55億円"
+              }
+            ],
+            "name": "ディー・エヌ・エー",
+            "signal": "positive",
+            "signalScore": 14
+          },
+          {
+            "code": "4661",
+            "filingDate": "2025-10-30",
+            "metrics": [
+              {
+                "change": "+6.4%",
+                "name": "売上高",
+                "value": "3,162億円"
+              },
+              {
+                "change": "+8.0%",
+                "name": "営業利益",
+                "value": "682億円"
+              },
+              {
+                "change": "+6.1%",
+                "name": "最終利益",
+                "value": "483億円"
+              }
+            ],
+            "name": "オリエンタルランド",
+            "signal": "neutral",
+            "signalScore": 8
+          },
+          {
+            "code": "4751",
+            "filingDate": "2025-05-15",
+            "metrics": [
+              {
+                "change": "+3.4%",
+                "name": "売上高",
+                "value": "4,212億円"
+              },
+              {
+                "change": "+9.7%",
+                "name": "営業利益",
+                "value": "292億円"
+              },
+              {
+                "change": "+74.2%",
+                "name": "最終利益",
+                "value": "159億円"
+              }
+            ],
+            "name": "サイバーエージェント",
+            "signal": "very_positive",
+            "signalScore": 9
+          },
+          {
+            "code": "6098",
+            "filingDate": "2025-11-06",
+            "metrics": [
+              {
+                "change": "-0.3%",
+                "name": "収益",
+                "value": "1.79兆円"
+              },
+              {
+                "change": "+16.2%",
+                "name": "税引前利益",
+                "value": "3,135億円"
+              },
+              {
+                "change": "+11.7%",
+                "name": "最終利益",
+                "value": "2,483億円"
+              }
+            ],
+            "name": "リクルートホールディングス",
+            "signal": "positive",
+            "signalScore": 11
+          },
+          {
+            "code": "6178",
+            "filingDate": "2025-11-14",
+            "metrics": [
+              {
+                "change": "+3.1%",
+                "name": "売上高",
+                "value": "5.68兆円"
+              },
+              {
+                "change": "+12.6%",
+                "name": "営業利益",
+                "value": "5,216億円"
+              },
+              {
+                "change": "-1.9%",
+                "name": "最終利益",
+                "value": "5.51兆円"
+              }
+            ],
+            "name": "日本郵政",
+            "signal": "neutral",
+            "signalScore": 12
+          },
+          {
+            "code": "6532",
+            "filingDate": "2025-10-15",
+            "metrics": [
+              {
+                "change": "+26.6%",
+                "name": "収益",
+                "value": "685億円"
+              },
+              {
+                "change": "+27.7%",
+                "name": "税引前利益",
+                "value": "238億円"
+              },
+              {
+                "change": "+28.8%",
+                "name": "最終利益",
+                "value": "233億円"
+              }
+            ],
+            "name": "ベイカレント",
+            "signal": "positive",
+            "signalScore": 28
+          },
+          {
+            "code": "9602",
+            "filingDate": "2025-10-15",
+            "metrics": [
+              {
+                "change": "+17.1%",
+                "name": "売上高",
+                "value": "1,917億円"
+              },
+              {
+                "change": "+0.6%",
+                "name": "営業利益",
+                "value": "411億円"
+              },
+              {
+                "change": "+26.3%",
+                "name": "最終利益",
+                "value": "334億円"
+              }
+            ],
+            "name": "東宝",
+            "signal": "positive",
+            "signalScore": 0
+          },
+          {
+            "code": "9735",
+            "filingDate": "2025-11-11",
+            "metrics": [
+              {
+                "change": "+6.0%",
+                "name": "売上高",
+                "value": "5,935億円"
+              },
+              {
+                "change": "+14.2%",
+                "name": "営業利益",
+                "value": "675億円"
+              },
+              {
+                "change": "-2.6%",
+                "name": "最終利益",
+                "value": "491億円"
+              }
+            ],
+            "name": "セコム",
+            "signal": "neutral",
+            "signalScore": 14
+          },
+          {
+            "code": "9766",
+            "filingDate": "2025-10-30",
+            "metrics": [
+              {
+                "change": "+22.1%",
+                "name": "収益",
+                "value": "2,248億円"
+              },
+              {
+                "change": "+29.6%",
+                "name": "税引前利益",
+                "value": "651億円"
+              },
+              {
+                "change": "+28.3%",
+                "name": "最終利益",
+                "value": "652億円"
+              }
+            ],
+            "name": "コナミグループ",
+            "signal": "positive",
+            "signalScore": 28
+          }
+        ],
+        "パルプ・紙": [
+          {
+            "code": "3861",
+            "filingDate": "2025-11-07",
+            "metrics": [
+              {
+                "change": "-0.9%",
+                "name": "売上高",
+                "value": "9,150億円"
+              },
+              {
+                "change": "-55.0%",
+                "name": "営業利益",
+                "value": "167億円"
+              },
+              {
+                "change": "-55.0%",
+                "name": "最終利益",
+                "value": "109億円"
+              }
+            ],
+            "name": "王子ホールディングス",
+            "signal": "very_negative",
+            "signalScore": -55
+          }
+        ],
+        "不動産業": [
+          {
+            "code": "3289",
+            "filingDate": "2025-11-07",
+            "metrics": [
+              {
+                "change": "+17.5%",
+                "name": "売上高",
+                "value": "5,913億円"
+              },
+              {
+                "change": "+55.3%",
+                "name": "営業利益",
+                "value": "785億円"
+              },
+              {
+                "change": "+108.1%",
+                "name": "最終利益",
+                "value": "522億円"
+              }
+            ],
+            "name": "東急不動産ホールディングス",
+            "signal": "very_positive",
+            "signalScore": 55
+          },
+          {
+            "code": "8801",
+            "filingDate": "2025-11-07",
+            "metrics": [
+              {
+                "change": "+16.4%",
+                "name": "売上高",
+                "value": "1.35兆円"
+              },
+              {
+                "change": "+29.1%",
+                "name": "営業利益",
+                "value": "2,188億円"
+              },
+              {
+                "change": "+33.7%",
+                "name": "最終利益",
+                "value": "1,836億円"
+              }
+            ],
+            "name": "三井不動産",
+            "signal": "positive",
+            "signalScore": 29
+          },
+          {
+            "code": "8802",
+            "filingDate": "2025-11-10",
+            "metrics": [
+              {
+                "change": "+47.0%",
+                "name": "売上高",
+                "value": "47,030,000百万円"
+              },
+              {
+                "change": "+39.7%",
+                "name": "営業利益",
+                "value": "39,700,000百万円"
+              },
+              {
+                "change": "+7996591.0%",
+                "name": "最終利益",
+                "value": "31,100,000百万円"
+              }
+            ],
+            "name": "三菱地所",
+            "signal": "very_positive",
+            "signalScore": 39
+          },
+          {
+            "code": "8804",
+            "filingDate": "2025-08-08",
+            "metrics": [
+              {
+                "change": "-24.8%",
+                "name": "売上高",
+                "value": "2,088億円"
+              },
+              {
+                "change": "-33.6%",
+                "name": "営業利益",
+                "value": "340億円"
+              },
+              {
+                "change": "-35.2%",
+                "name": "最終利益",
+                "value": "205億円"
+              }
+            ],
+            "name": "東京建物",
+            "signal": "negative",
+            "signalScore": -33
+          },
+          {
+            "code": "8830",
+            "filingDate": "2025-11-11",
+            "metrics": [
+              {
+                "change": "-1.4%",
+                "name": "売上高",
+                "value": "5,322億円"
+              },
+              {
+                "change": "+7.4%",
+                "name": "営業利益",
+                "value": "1,675億円"
+              },
+              {
+                "change": "+8.1%",
+                "name": "最終利益",
+                "value": "1,183億円"
+              }
+            ],
+            "name": "住友不動産",
+            "signal": "neutral",
+            "signalScore": 7
+          }
+        ],
+        "保険業": [
+          {
+            "code": "8630",
+            "filingDate": "2025-11-19",
+            "metrics": [
+              {
+                "change": "+2.5%",
+                "name": "収益",
+                "value": "2.64兆円"
+              },
+              {
+                "change": "+109.4%",
+                "name": "税引前利益",
+                "value": "4,654億円"
+              },
+              {
+                "change": "+97.4%",
+                "name": "最終利益",
+                "value": "3,604億円"
+              }
+            ],
+            "name": "SOMPOホールディングス",
+            "signal": "very_positive",
+            "signalScore": 97
+          },
+          {
+            "code": "8725",
+            "filingDate": "2025-11-19",
+            "metrics": [
+              {
+                "change": "+19.3%",
+                "name": "売上高",
+                "value": "4.11兆円"
+              },
+              {
+                "change": "+3.6%",
+                "name": "営業利益",
+                "value": "6,534億円"
+              },
+              {
+                "change": "-5.0%",
+                "name": "最終利益",
+                "value": "3.45兆円"
+              }
+            ],
+            "name": "MS&ADインシュアランスグループホールディングス",
+            "signal": "neutral",
+            "signalScore": 3
+          },
+          {
+            "code": "8750",
+            "filingDate": "2025-11-14",
+            "metrics": [
+              {
+                "change": "-1.4%",
+                "name": "売上高",
+                "value": "5.12兆円"
+              },
+              {
+                "change": "-7.7%",
+                "name": "営業利益",
+                "value": "3,434億円"
+              },
+              {
+                "change": "-6.2%",
+                "name": "最終利益",
+                "value": "5.19兆円"
+              }
+            ],
+            "name": "第一生命ホールディングス",
+            "signal": "neutral",
+            "signalScore": -7
+          },
+          {
+            "code": "8766",
+            "filingDate": "2025-11-19",
+            "metrics": [
+              {
+                "change": "N/A",
+                "name": "売上高",
+                "value": "4億円"
+              },
+              {
+                "change": "N/A",
+                "name": "営業利益",
+                "value": "4億円"
+              },
+              {
+                "change": "+31237340.0%",
+                "name": "最終利益",
+                "value": "16,300,000百万円"
+              }
+            ],
+            "name": "東京海上ホールディングス",
+            "signal": "very_positive",
+            "signalScore": 100
+          },
+          {
+            "code": "8795",
+            "filingDate": "2025-11-14",
+            "metrics": [
+              {
+                "change": "+3.6%",
+                "name": "売上高",
+                "value": "1.72兆円"
+              },
+              {
+                "change": "+5.8%",
+                "name": "営業利益",
+                "value": "1,098億円"
+              },
+              {
+                "change": "+10.6%",
+                "name": "最終利益",
+                "value": "1.66兆円"
+              }
+            ],
+            "name": "T&Dホールディングス",
+            "signal": "positive",
+            "signalScore": 5
+          }
+        ],
+        "化学": [
+          {
+            "code": "3405",
+            "filingDate": "2025-08-08",
+            "metrics": [
+              {
+                "change": "-2.7%",
+                "name": "売上高",
+                "value": "4,000億円"
+              },
+              {
+                "change": "-42.2%",
+                "name": "営業利益",
+                "value": "263億円"
+              },
+              {
+                "change": "-53.9%",
+                "name": "最終利益",
+                "value": "140億円"
+              }
+            ],
+            "name": "クラレ",
+            "signal": "very_negative",
+            "signalScore": -42
+          },
+          {
+            "code": "3407",
+            "filingDate": "2025-11-05",
+            "metrics": [
+              {
+                "change": "-0.3%",
+                "name": "売上高",
+                "value": "1.49兆円"
+              },
+              {
+                "change": "-1.3%",
+                "name": "営業利益",
+                "value": "1,075億円"
+              },
+              {
+                "change": "+10.0%",
+                "name": "最終利益",
+                "value": "663億円"
+              }
+            ],
+            "name": "旭化成",
+            "signal": "positive",
+            "signalScore": -1
+          },
+          {
+            "code": "4004",
+            "filingDate": "2025-08-07",
+            "metrics": [
+              {
+                "change": "-4.1%",
+                "name": "収益",
+                "value": "6,421億円"
+              },
+              {
+                "change": "+4.3%",
+                "name": "税引前利益",
+                "value": "346億円"
+              },
+              {
+                "change": "-56.0%",
+                "name": "最終利益",
+                "value": "199億円"
+              }
+            ],
+            "name": "昭和電工",
+            "signal": "very_negative",
+            "signalScore": -56
+          },
+          {
+            "code": "4005",
+            "filingDate": "2025-11-04",
+            "metrics": [
+              {
+                "change": "+268.8%",
+                "name": "収益",
+                "value": "1,087億円"
+              },
+              {
+                "change": "N/A",
+                "name": "税引前利益",
+                "value": "909億円"
+              },
+              {
+                "change": "N/A",
+                "name": "最終利益",
+                "value": "1,194億円"
+              }
+            ],
+            "name": "住友化学",
+            "signal": "neutral",
+            "signalScore": null
+          },
+          {
+            "code": "4021",
+            "filingDate": "2025-11-10",
+            "metrics": [
+              {
+                "change": "+10.1%",
+                "name": "売上高",
+                "value": "1,301億円"
+              },
+              {
+                "change": "+4.4%",
+                "name": "営業利益",
+                "value": "296億円"
+              },
+              {
+                "change": "+11.2%",
+                "name": "最終利益",
+                "value": "228億円"
+              }
+            ],
+            "name": "日産化学",
+            "signal": "positive",
+            "signalScore": 4
+          },
+          {
+            "code": "4042",
+            "filingDate": "2025-11-04",
+            "metrics": [
+              {
+                "change": "-5.4%",
+                "name": "売上高",
+                "value": "4,991億円"
+              },
+              {
+                "change": "-5.6%",
+                "name": "営業利益",
+                "value": "447億円"
+              },
+              {
+                "change": "-70.4%",
+                "name": "最終利益",
+                "value": "74億円"
+              }
+            ],
+            "name": "東ソー",
+            "signal": "very_negative",
+            "signalScore": -5
+          },
+          {
+            "code": "4043",
+            "filingDate": "2025-10-29",
+            "metrics": [
+              {
+                "change": "-1.1%",
+                "name": "売上高",
+                "value": "1,638億円"
+              },
+              {
+                "change": "+37.2%",
+                "name": "営業利益",
+                "value": "192億円"
+              },
+              {
+                "change": "+4.3%",
+                "name": "最終利益",
+                "value": "121億円"
+              }
+            ],
+            "name": "トクヤマ",
+            "signal": "neutral",
+            "signalScore": 37
+          },
+          {
+            "code": "4061",
+            "filingDate": "2025-11-10",
+            "metrics": [
+              {
+                "change": "-1.2%",
+                "name": "売上高",
+                "value": "1,967億円"
+              },
+              {
+                "change": "+3.8%",
+                "name": "営業利益",
+                "value": "97億円"
+              },
+              {
+                "change": "+15.7%",
+                "name": "最終利益",
+                "value": "39億円"
+              }
+            ],
+            "name": "デンカ",
+            "signal": "positive",
+            "signalScore": 3
+          },
+          {
+            "code": "4063",
+            "filingDate": "2025-10-24",
+            "metrics": [
+              {
+                "change": "+1.4%",
+                "name": "売上高",
+                "value": "1.28兆円"
+              },
+              {
+                "change": "-17.7%",
+                "name": "営業利益",
+                "value": "3,339億円"
+              },
+              {
+                "change": "-12.3%",
+                "name": "最終利益",
+                "value": "2,578億円"
+              }
+            ],
+            "name": "信越化学工業",
+            "signal": "negative",
+            "signalScore": -17
+          },
+          {
+            "code": "4183",
+            "filingDate": "2025-11-11",
+            "metrics": [
+              {
+                "change": "-8.6%",
+                "name": "収益",
+                "value": "8,136億円"
+              },
+              {
+                "change": "-15.8%",
+                "name": "税引前利益",
+                "value": "445億円"
+              },
+              {
+                "change": "-42.7%",
+                "name": "最終利益",
+                "value": "157億円"
+              }
+            ],
+            "name": "三井化学",
+            "signal": "very_negative",
+            "signalScore": -42
+          },
+          {
+            "code": "4188",
+            "filingDate": "2025-10-31",
+            "metrics": [],
+            "name": "三菱ケミカルグループ",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "4208",
+            "filingDate": "2025-11-07",
+            "metrics": [
+              {
+                "change": "-12.5%",
+                "name": "売上高",
+                "value": "2,127億円"
+              },
+              {
+                "change": "+36.4%",
+                "name": "営業利益",
+                "value": "82億円"
+              },
+              {
+                "change": "N/A",
+                "name": "最終利益",
+                "value": "109億円"
+              }
+            ],
+            "name": "UBE",
+            "signal": "neutral",
+            "signalScore": 36
+          },
+          {
+            "code": "4452",
+            "filingDate": "2025-08-06",
+            "metrics": [
+              {
+                "change": "+19.9%",
+                "name": "収益",
+                "value": "8,090億円"
+              },
+              {
+                "change": "+10.4%",
+                "name": "税引前利益",
+                "value": "718億円"
+              },
+              {
+                "change": "+64408.0%",
+                "name": "最終利益",
+                "value": "1億円"
+              }
+            ],
+            "name": "花王",
+            "signal": "very_positive",
+            "signalScore": 100
+          },
+          {
+            "code": "4901",
+            "filingDate": "2025-11-06",
+            "metrics": [
+              {
+                "change": "+3.8%",
+                "name": "売上高",
+                "value": "1.57兆円"
+              },
+              {
+                "change": "+16.9%",
+                "name": "営業利益",
+                "value": "1,585億円"
+              },
+              {
+                "change": "+9.0%",
+                "name": "最終利益",
+                "value": "1,202億円"
+              }
+            ],
+            "name": "富士フイルムHD",
+            "signal": "neutral",
+            "signalScore": 16
+          },
+          {
+            "code": "4911",
+            "filingDate": "2026-02-10",
+            "metrics": [],
+            "name": "資生堂",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "6988",
+            "filingDate": "2025-10-27",
+            "metrics": [
+              {
+                "change": "-1.6%",
+                "name": "収益",
+                "value": "5,136億円"
+              },
+              {
+                "change": "-13.5%",
+                "name": "税引前利益",
+                "value": "945億円"
+              },
+              {
+                "change": "-13.8%",
+                "name": "最終利益",
+                "value": "690億円"
+              }
+            ],
+            "name": "日東電工",
+            "signal": "negative",
+            "signalScore": -13
+          }
+        ],
+        "医薬品": [
+          {
+            "code": "4151",
+            "filingDate": "2025-07-31",
+            "metrics": [
+              {
+                "change": "-1.0%",
+                "name": "収益",
+                "value": "2,307億円"
+              },
+              {
+                "change": "-20.7%",
+                "name": "税引前利益",
+                "value": "350億円"
+              },
+              {
+                "change": "-56.8%",
+                "name": "最終利益",
+                "value": "163億円"
+              }
+            ],
+            "name": "協和キリン",
+            "signal": "very_negative",
+            "signalScore": -56
+          },
+          {
+            "code": "4502",
+            "filingDate": "2025-10-30",
+            "metrics": [
+              {
+                "change": "N/A",
+                "name": "収益",
+                "value": "3,654億円"
+              },
+              {
+                "change": "+117.1%",
+                "name": "最終利益",
+                "value": "1億円"
+              }
+            ],
+            "name": "武田薬品工業",
+            "signal": "very_positive",
+            "signalScore": 100
+          },
+          {
+            "code": "4503",
+            "filingDate": "2025-10-30",
+            "metrics": [],
+            "name": "アステラス製薬",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "4506",
+            "filingDate": "2025-10-31",
+            "metrics": [
+              {
+                "change": "+25.7%",
+                "name": "収益",
+                "value": "2,271億円"
+              },
+              {
+                "change": "N/A",
+                "name": "税引前利益",
+                "value": "961億円"
+              },
+              {
+                "change": "N/A",
+                "name": "最終利益",
+                "value": "989億円"
+              }
+            ],
+            "name": "住友ファーマ",
+            "signal": "neutral",
+            "signalScore": null
+          },
+          {
+            "code": "4507",
+            "filingDate": "2025-10-27",
+            "metrics": [
+              {
+                "change": "-1.4%",
+                "name": "収益",
+                "value": "748億円"
+              },
+              {
+                "change": "+4.9%",
+                "name": "税引前利益",
+                "value": "984億円"
+              },
+              {
+                "change": "+0.5%",
+                "name": "最終利益",
+                "value": "835億円"
+              }
+            ],
+            "name": "塩野義製薬",
+            "signal": "neutral",
+            "signalScore": 0
+          },
+          {
+            "code": "4519",
+            "filingDate": "2025-07-24",
+            "metrics": [
+              {
+                "change": "+4.6%",
+                "name": "収益",
+                "value": "5,785億円"
+              },
+              {
+                "change": "+5.9%",
+                "name": "税引前利益",
+                "value": "2,733億円"
+              },
+              {
+                "change": "+4.4%",
+                "name": "最終利益",
+                "value": "1,944億円"
+              }
+            ],
+            "name": "中外製薬",
+            "signal": "neutral",
+            "signalScore": 4
+          },
+          {
+            "code": "4523",
+            "filingDate": "2025-11-05",
+            "metrics": [
+              {
+                "change": "+3.9%",
+                "name": "収益",
+                "value": "4,000億円"
+              },
+              {
+                "change": "+23.6%",
+                "name": "税引前利益",
+                "value": "344億円"
+              },
+              {
+                "change": "+12.2%",
+                "name": "最終利益",
+                "value": "259億円"
+              }
+            ],
+            "name": "エーザイ",
+            "signal": "positive",
+            "signalScore": 12
+          },
+          {
+            "code": "4568",
+            "filingDate": "2025-10-31",
+            "metrics": [
+              {
+                "change": "+10.5%",
+                "name": "収益",
+                "value": "9,754億円"
+              },
+              {
+                "change": "-4.8%",
+                "name": "税引前利益",
+                "value": "1,586億円"
+              },
+              {
+                "change": "-15.2%",
+                "name": "最終利益",
+                "value": "1,632億円"
+              }
+            ],
+            "name": "第一三共",
+            "signal": "negative",
+            "signalScore": -15
+          },
+          {
+            "code": "4578",
+            "filingDate": "2025-07-31",
+            "metrics": [
+              {
+                "change": "+6.5%",
+                "name": "収益",
+                "value": "1.18兆円"
+              },
+              {
+                "change": "+12.0%",
+                "name": "税引前利益",
+                "value": "2,392億円"
+              },
+              {
+                "change": "+59.0%",
+                "name": "最終利益",
+                "value": "1,759億円"
+              }
+            ],
+            "name": "大塚ホールディングス",
+            "signal": "very_positive",
+            "signalScore": 59
+          }
+        ],
+        "卸売業": [
+          {
+            "code": "2768",
+            "filingDate": "2025-10-30",
+            "metrics": [
+              {
+                "change": "+0.4%",
+                "name": "収益",
+                "value": "1.24兆円"
+              },
+              {
+                "change": "-8.9%",
+                "name": "税引前利益",
+                "value": "538億円"
+              },
+              {
+                "change": "+2.2%",
+                "name": "最終利益",
+                "value": "453億円"
+              }
+            ],
+            "name": "双日",
+            "signal": "neutral",
+            "signalScore": 2
+          },
+          {
+            "code": "8001",
+            "filingDate": "2025-11-05",
+            "metrics": [],
+            "name": "伊藤忠商事",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "8002",
+            "filingDate": "2025-11-04",
+            "metrics": [
+              {
+                "change": "+8.0%",
+                "name": "収益",
+                "value": "4.20兆円"
+              },
+              {
+                "change": "+23.9%",
+                "name": "税引前利益",
+                "value": "3,655億円"
+              },
+              {
+                "change": "+28.3%",
+                "name": "最終利益",
+                "value": "3,055億円"
+              }
+            ],
+            "name": "丸紅",
+            "signal": "positive",
+            "signalScore": 28
+          },
+          {
+            "code": "8015",
+            "filingDate": "2025-10-31",
+            "metrics": [],
+            "name": "豊田通商",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "8031",
+            "filingDate": "2025-11-05",
+            "metrics": [
+              {
+                "change": "-7.8%",
+                "name": "収益",
+                "value": "6.76兆円"
+              },
+              {
+                "change": "+2.3%",
+                "name": "税引前利益",
+                "value": "5,466億円"
+              },
+              {
+                "change": "+2.9%",
+                "name": "最終利益",
+                "value": "4,237億円"
+              }
+            ],
+            "name": "三井物産",
+            "signal": "neutral",
+            "signalScore": 2
+          },
+          {
+            "code": "8053",
+            "filingDate": "2025-10-31",
+            "metrics": [
+              {
+                "change": "+514.0%",
+                "name": "収益",
+                "value": "3.54兆円"
+              },
+              {
+                "change": "-10.9%",
+                "name": "税引前利益",
+                "value": "3.52兆円"
+              },
+              {
+                "change": "+248.9%",
+                "name": "最終利益",
+                "value": "2億円"
+              }
+            ],
+            "name": "住友商事",
+            "signal": "very_positive",
+            "signalScore": 100
+          },
+          {
+            "code": "8058",
+            "filingDate": "2025-11-04",
+            "metrics": [
+              {
+                "change": "-7.7%",
+                "name": "収益",
+                "value": "8.64兆円"
+              },
+              {
+                "change": "-49.3%",
+                "name": "税引前利益",
+                "value": "4,585億円"
+              },
+              {
+                "change": "-42.4%",
+                "name": "最終利益",
+                "value": "3,558億円"
+              }
+            ],
+            "name": "三菱商事",
+            "signal": "very_negative",
+            "signalScore": -42
+          }
+        ],
+        "小売業": [
+          {
+            "code": "3086",
+            "filingDate": "2025-10-14",
+            "metrics": [
+              {
+                "change": "+2.0%",
+                "name": "収益",
+                "value": "6,226億円"
+              },
+              {
+                "change": "+5.0%",
+                "name": "税引前利益",
+                "value": "2,199億円"
+              },
+              {
+                "change": "-23.9%",
+                "name": "最終利益",
+                "value": "300億円"
+              }
+            ],
+            "name": "J.フロント リテイリング",
+            "signal": "negative",
+            "signalScore": -23
+          },
+          {
+            "code": "3092",
+            "filingDate": "2025-10-31",
+            "metrics": [
+              {
+                "change": "+6.5%",
+                "name": "売上高",
+                "value": "1,052億円"
+              },
+              {
+                "change": "+2.0%",
+                "name": "営業利益",
+                "value": "311億円"
+              },
+              {
+                "change": "+1.0%",
+                "name": "最終利益",
+                "value": "308億円"
+              }
+            ],
+            "name": "ZOZO",
+            "signal": "neutral",
+            "signalScore": 2
+          },
+          {
+            "code": "3099",
+            "filingDate": "2025-11-13",
+            "metrics": [
+              {
+                "change": "-3.9%",
+                "name": "売上高",
+                "value": "2,539億円"
+              },
+              {
+                "change": "-9.8%",
+                "name": "営業利益",
+                "value": "315億円"
+              },
+              {
+                "change": "+15.7%",
+                "name": "最終利益",
+                "value": "294億円"
+              }
+            ],
+            "name": "三越伊勢丹ホールディングス",
+            "signal": "positive",
+            "signalScore": -9
+          },
+          {
+            "code": "3382",
+            "filingDate": "2025-10-09",
+            "metrics": [
+              {
+                "change": "-6.9%",
+                "name": "売上高",
+                "value": "5.62兆円"
+              },
+              {
+                "change": "+11.4%",
+                "name": "営業利益",
+                "value": "2,084億円"
+              },
+              {
+                "change": "+133.1%",
+                "name": "最終利益",
+                "value": "1,218億円"
+              }
+            ],
+            "name": "セブン&アイ・ホールディングス",
+            "signal": "very_positive",
+            "signalScore": 11
+          },
+          {
+            "code": "7453",
+            "filingDate": "2026-04-10",
+            "metrics": [
+              {
+                "change": "+14.8%",
+                "name": "売上高",
+                "value": "4,385億円"
+              },
+              {
+                "change": "+24.8%",
+                "name": "営業利益",
+                "value": "450億円"
+              },
+              {
+                "change": "+34.5%",
+                "name": "最終利益",
+                "value": "343億円"
+              }
+            ],
+            "name": "良品計画",
+            "signal": "positive",
+            "signalScore": 24
+          },
+          {
+            "code": "7532",
+            "filingDate": "2026-02-12",
+            "metrics": [
+              {
+                "change": "+7.2%",
+                "name": "売上高",
+                "value": "1.21兆円"
+              },
+              {
+                "change": "+4.7%",
+                "name": "営業利益",
+                "value": "940億円"
+              },
+              {
+                "change": "+18.1%",
+                "name": "最終利益",
+                "value": "637億円"
+              }
+            ],
+            "name": "パン・パシフィック・インターナショナルホールディングス",
+            "signal": "positive",
+            "signalScore": 4
+          },
+          {
+            "code": "8233",
+            "filingDate": "2025-10-14",
+            "metrics": [],
+            "name": "高島屋",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "8252",
+            "filingDate": "2025-11-11",
+            "metrics": [
+              {
+                "change": "+10.1%",
+                "name": "売上高",
+                "value": "1,364億円"
+              },
+              {
+                "change": "+22.7%",
+                "name": "営業利益",
+                "value": "264億円"
+              },
+              {
+                "change": "+22.0%",
+                "name": "最終利益",
+                "value": "148億円"
+              }
+            ],
+            "name": "丸井グループ",
+            "signal": "positive",
+            "signalScore": 22
+          },
+          {
+            "code": "8267",
+            "filingDate": "2025-10-14",
+            "metrics": [
+              {
+                "change": "+3.8%",
+                "name": "売上高",
+                "value": "5.19兆円"
+              },
+              {
+                "change": "+19.8%",
+                "name": "営業利益",
+                "value": "1,181億円"
+              },
+              {
+                "change": "+9.1%",
+                "name": "最終利益",
+                "value": "40億円"
+              }
+            ],
+            "name": "イオン",
+            "signal": "neutral",
+            "signalScore": 19
+          },
+          {
+            "code": "9843",
+            "filingDate": "2025-11-13",
+            "metrics": [
+              {
+                "change": "N/A",
+                "name": "収益",
+                "value": "4,471億円"
+              },
+              {
+                "change": "N/A",
+                "name": "税引前利益",
+                "value": "643億円"
+              },
+              {
+                "change": "N/A",
+                "name": "最終利益",
+                "value": "454億円"
+              }
+            ],
+            "name": "ニトリホールディングス",
+            "signal": "neutral",
+            "signalScore": null
+          },
+          {
+            "code": "9983",
+            "filingDate": "2026-04-09",
+            "metrics": [
+              {
+                "change": "+14.8%",
+                "name": "収益",
+                "value": "2.06兆円"
+              },
+              {
+                "change": "+28.3%",
+                "name": "税引前利益",
+                "value": "3,870億円"
+              },
+              {
+                "change": "+17.9%",
+                "name": "最終利益",
+                "value": "4,288億円"
+              }
+            ],
+            "name": "ファーストリテイリング",
+            "signal": "positive",
+            "signalScore": 17
+          }
+        ],
+        "建設業": [
+          {
+            "code": "1721",
+            "filingDate": "2025-11-07",
+            "metrics": [
+              {
+                "change": "+2.3%",
+                "name": "売上高",
+                "value": "2,704億円"
+              },
+              {
+                "change": "+9.7%",
+                "name": "営業利益",
+                "value": "180億円"
+              },
+              {
+                "change": "+16.7%",
+                "name": "最終利益",
+                "value": "127億円"
+              }
+            ],
+            "name": "コムシスホールディングス",
+            "signal": "positive",
+            "signalScore": 9
+          },
+          {
+            "code": "1801",
+            "filingDate": "2025-11-11",
+            "metrics": [
+              {
+                "change": "-4.7%",
+                "name": "売上高",
+                "value": "9,079億円"
+              },
+              {
+                "change": "+100.5%",
+                "name": "営業利益",
+                "value": "813億円"
+              },
+              {
+                "change": "+41.9%",
+                "name": "最終利益",
+                "value": "636億円"
+              }
+            ],
+            "name": "大成建設",
+            "signal": "very_positive",
+            "signalScore": 100
+          },
+          {
+            "code": "1802",
+            "filingDate": "2025-11-05",
+            "metrics": [
+              {
+                "change": "-5.0%",
+                "name": "売上高",
+                "value": "1.16兆円"
+              },
+              {
+                "change": "+78.0%",
+                "name": "営業利益",
+                "value": "801億円"
+              },
+              {
+                "change": "+42.9%",
+                "name": "最終利益",
+                "value": "780億円"
+              }
+            ],
+            "name": "大林組",
+            "signal": "very_positive",
+            "signalScore": 78
+          },
+          {
+            "code": "1803",
+            "filingDate": "2025-11-07",
+            "metrics": [
+              {
+                "change": "+7.1%",
+                "name": "売上高",
+                "value": "8,970億円"
+              },
+              {
+                "change": "+119.9%",
+                "name": "営業利益",
+                "value": "389億円"
+              },
+              {
+                "change": "+332.3%",
+                "name": "最終利益",
+                "value": "462億円"
+              }
+            ],
+            "name": "清水建設",
+            "signal": "very_positive",
+            "signalScore": 100
+          },
+          {
+            "code": "1808",
+            "filingDate": "2025-11-12",
+            "metrics": [
+              {
+                "change": "+6.6%",
+                "name": "売上高",
+                "value": "5,955億円"
+              },
+              {
+                "change": "+16.7%",
+                "name": "営業利益",
+                "value": "413億円"
+              },
+              {
+                "change": "+25.0%",
+                "name": "最終利益",
+                "value": "242億円"
+              }
+            ],
+            "name": "長谷工コーポレーション",
+            "signal": "positive",
+            "signalScore": 16
+          },
+          {
+            "code": "1812",
+            "filingDate": "2025-11-11",
+            "metrics": [
+              {
+                "change": "+3.9%",
+                "name": "売上高",
+                "value": "1.37兆円"
+              },
+              {
+                "change": "+126.0%",
+                "name": "営業利益",
+                "value": "1,087億円"
+              },
+              {
+                "change": "+120.0%",
+                "name": "最終利益",
+                "value": "773億円"
+              }
+            ],
+            "name": "鹿島建設",
+            "signal": "very_positive",
+            "signalScore": 100
+          },
+          {
+            "code": "1925",
+            "filingDate": "2025-11-13",
+            "metrics": [
+              {
+                "change": "-0.8%",
+                "name": "売上高",
+                "value": "2.63兆円"
+              },
+              {
+                "change": "-5.6%",
+                "name": "営業利益",
+                "value": "2,214億円"
+              },
+              {
+                "change": "-11.9%",
+                "name": "最終利益",
+                "value": "1,377億円"
+              }
+            ],
+            "name": "大和ハウス工業",
+            "signal": "negative",
+            "signalScore": -5
+          },
+          {
+            "code": "1928",
+            "filingDate": "2025-09-04",
+            "metrics": [
+              {
+                "change": "+8.4%",
+                "name": "売上高",
+                "value": "2.02兆円"
+              },
+              {
+                "change": "-1.1%",
+                "name": "営業利益",
+                "value": "1,555億円"
+              },
+              {
+                "change": "-17.4%",
+                "name": "最終利益",
+                "value": "1,016億円"
+              }
+            ],
+            "name": "積水ハウス",
+            "signal": "negative",
+            "signalScore": -1
+          },
+          {
+            "code": "1963",
+            "filingDate": "2025-11-11",
+            "metrics": [
+              {
+                "change": "-6.3%",
+                "name": "売上高",
+                "value": "3,813億円"
+              },
+              {
+                "change": "+26.9%",
+                "name": "営業利益",
+                "value": "158億円"
+              },
+              {
+                "change": "-8.7%",
+                "name": "最終利益",
+                "value": "117億円"
+              }
+            ],
+            "name": "日揮HD",
+            "signal": "neutral",
+            "signalScore": 26
+          }
+        ],
+        "情報・通信業": [
+          {
+            "code": "3659",
+            "filingDate": "2025-08-13",
+            "metrics": [
+              {
+                "change": "+0.8%",
+                "name": "収益",
+                "value": "2,328億円"
+              },
+              {
+                "change": "+6.6%",
+                "name": "税引前利益",
+                "value": "793億円"
+              },
+              {
+                "change": "-44.0%",
+                "name": "最終利益",
+                "value": "422億円"
+              }
+            ],
+            "name": "ネクソン",
+            "signal": "very_negative",
+            "signalScore": -44
+          },
+          {
+            "code": "3697",
+            "filingDate": "2026-04-14",
+            "metrics": [
+              {
+                "change": "+16.8%",
+                "name": "売上高",
+                "value": "720億円"
+              },
+              {
+                "change": "-14.3%",
+                "name": "営業利益",
+                "value": "69億円"
+              },
+              {
+                "change": "-10.7%",
+                "name": "最終利益",
+                "value": "40億円"
+              }
+            ],
+            "name": "SHIFT",
+            "signal": "negative",
+            "signalScore": -14
+          },
+          {
+            "code": "4307",
+            "filingDate": "2025-10-30",
+            "metrics": [
+              {
+                "change": "+5.4%",
+                "name": "収益",
+                "value": "3,971億円"
+              },
+              {
+                "change": "+20.1%",
+                "name": "税引前利益",
+                "value": "788億円"
+              },
+              {
+                "change": "+17.2%",
+                "name": "最終利益",
+                "value": "538億円"
+              }
+            ],
+            "name": "野村総合研究所",
+            "signal": "positive",
+            "signalScore": 17
+          },
+          {
+            "code": "4324",
+            "filingDate": "2025-08-14",
+            "metrics": [
+              {
+                "change": "+0.4%",
+                "name": "収益",
+                "value": "6,839億円"
+              },
+              {
+                "change": "-3.4%",
+                "name": "税引前利益",
+                "value": "5,620億円"
+              }
+            ],
+            "name": "電通グループ",
+            "signal": "very_positive",
+            "signalScore": null
+          },
+          {
+            "code": "4385",
+            "filingDate": "2026-02-09",
+            "metrics": [
+              {
+                "change": "+12.8%",
+                "name": "収益",
+                "value": "1,063億円"
+              },
+              {
+                "change": "+80.9%",
+                "name": "税引前利益",
+                "value": "202億円"
+              },
+              {
+                "change": "+42.9%",
+                "name": "最終利益",
+                "value": "106億円"
+              }
+            ],
+            "name": "メルカリ",
+            "signal": "very_positive",
+            "signalScore": 42
+          },
+          {
+            "code": "4689",
+            "filingDate": "2025-11-04",
+            "metrics": [
+              {
+                "change": "+7.6%",
+                "name": "収益",
+                "value": "9,954億円"
+              },
+              {
+                "change": "+24.2%",
+                "name": "税引前利益",
+                "value": "2,145億円"
+              },
+              {
+                "change": "+88.1%",
+                "name": "最終利益",
+                "value": "2,030億円"
+              }
+            ],
+            "name": "Zホールディングス",
+            "signal": "very_positive",
+            "signalScore": 88
+          },
+          {
+            "code": "4704",
+            "filingDate": "2025-08-07",
+            "metrics": [
+              {
+                "change": "-0.5%",
+                "name": "売上高",
+                "value": "1,339億円"
+              },
+              {
+                "change": "+16.5%",
+                "name": "営業利益",
+                "value": "285億円"
+              },
+              {
+                "change": "-19.9%",
+                "name": "最終利益",
+                "value": "143億円"
+              }
+            ],
+            "name": "トレンドマイクロ",
+            "signal": "negative",
+            "signalScore": 16
+          },
+          {
+            "code": "4755",
+            "filingDate": "2025-08-08",
+            "metrics": [
+              {
+                "change": "N/A",
+                "name": "収益",
+                "value": "-66億円"
+              },
+              {
+                "change": "N/A",
+                "name": "税引前利益",
+                "value": "-662億円"
+              },
+              {
+                "change": "+8.0%",
+                "name": "最終利益",
+                "value": "1.05兆円"
+              }
+            ],
+            "name": "楽天グループ",
+            "signal": "neutral",
+            "signalScore": 8
+          },
+          {
+            "code": "543A",
+            "filingDate": null,
+            "metrics": [],
+            "name": "ARCHION",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "9432",
+            "filingDate": "2025-11-04",
+            "metrics": [],
+            "name": "日本電信電話",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "9433",
+            "filingDate": "2025-11-06",
+            "metrics": [
+              {
+                "change": "+3.8%",
+                "name": "収益",
+                "value": "2.96兆円"
+              },
+              {
+                "change": "+0.7%",
+                "name": "税引前利益",
+                "value": "5,772億円"
+              },
+              {
+                "change": "+6.7%",
+                "name": "最終利益",
+                "value": "4,153億円"
+              }
+            ],
+            "name": "KDDI",
+            "signal": "neutral",
+            "signalScore": 6
+          },
+          {
+            "code": "9434",
+            "filingDate": "2025-11-05",
+            "metrics": [],
+            "name": "ソフトバンク",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "9984",
+            "filingDate": "2025-11-11",
+            "metrics": [
+              {
+                "change": "+7.7%",
+                "name": "収益",
+                "value": "3.74兆円"
+              },
+              {
+                "change": "+152.3%",
+                "name": "税引前利益",
+                "value": "3.69兆円"
+              },
+              {
+                "change": "+190.9%",
+                "name": "最終利益",
+                "value": "2.92兆円"
+              }
+            ],
+            "name": "ソフトバンクグループ",
+            "signal": "very_positive",
+            "signalScore": 100
+          }
+        ],
+        "機械": [
+          {
+            "code": "5631",
+            "filingDate": "2025-11-10",
+            "metrics": [
+              {
+                "change": "+25.3%",
+                "name": "売上高",
+                "value": "1,357億円"
+              },
+              {
+                "change": "+47.1%",
+                "name": "営業利益",
+                "value": "122億円"
+              },
+              {
+                "change": "+67.9%",
+                "name": "最終利益",
+                "value": "101億円"
+              }
+            ],
+            "name": "日本製鋼所",
+            "signal": "very_positive",
+            "signalScore": 47
+          },
+          {
+            "code": "6103",
+            "filingDate": "2025-11-06",
+            "metrics": [
+              {
+                "change": "+10.5%",
+                "name": "売上高",
+                "value": "1,052億円"
+              },
+              {
+                "change": "+7.7%",
+                "name": "営業利益",
+                "value": "61億円"
+              },
+              {
+                "change": "+27.2%",
+                "name": "最終利益",
+                "value": "46億円"
+              }
+            ],
+            "name": "オークマ",
+            "signal": "positive",
+            "signalScore": 7
+          },
+          {
+            "code": "6113",
+            "filingDate": "2025-11-13",
+            "metrics": [
+              {
+                "change": "-0.1%",
+                "name": "収益",
+                "value": "1,843億円"
+              },
+              {
+                "change": "-33.9%",
+                "name": "税引前利益",
+                "value": "153億円"
+              },
+              {
+                "change": "-31.4%",
+                "name": "最終利益",
+                "value": "105億円"
+              }
+            ],
+            "name": "アマダ",
+            "signal": "negative",
+            "signalScore": -31
+          },
+          {
+            "code": "6146",
+            "filingDate": "2025-10-29",
+            "metrics": [],
+            "name": "ディスコ",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "6273",
+            "filingDate": "2025-11-13",
+            "metrics": [
+              {
+                "change": "+1.3%",
+                "name": "売上高",
+                "value": "4,003億円"
+              },
+              {
+                "change": "-8.8%",
+                "name": "営業利益",
+                "value": "908億円"
+              },
+              {
+                "change": "+1.3%",
+                "name": "最終利益",
+                "value": "792億円"
+              }
+            ],
+            "name": "SMC",
+            "signal": "neutral",
+            "signalScore": -8
+          },
+          {
+            "code": "6301",
+            "filingDate": "2026-04-28",
+            "metrics": [],
+            "name": "小松製作所",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "6302",
+            "filingDate": "2025-08-05",
+            "metrics": [
+              {
+                "change": "-4.9%",
+                "name": "売上高",
+                "value": "4,946億円"
+              },
+              {
+                "change": "-35.0%",
+                "name": "営業利益",
+                "value": "217億円"
+              },
+              {
+                "change": "-47.3%",
+                "name": "最終利益",
+                "value": "124億円"
+              }
+            ],
+            "name": "住友重機械工業",
+            "signal": "very_negative",
+            "signalScore": -35
+          },
+          {
+            "code": "6305",
+            "filingDate": "2025-10-28",
+            "metrics": [
+              {
+                "change": "-1.8%",
+                "name": "収益",
+                "value": "6,541億円"
+              },
+              {
+                "change": "-15.7%",
+                "name": "税引前利益",
+                "value": "601億円"
+              },
+              {
+                "change": "+16.7%",
+                "name": "最終利益",
+                "value": "422億円"
+              }
+            ],
+            "name": "日立建機",
+            "signal": "positive",
+            "signalScore": 16
+          },
+          {
+            "code": "6326",
+            "filingDate": "2025-08-05",
+            "metrics": [
+              {
+                "change": "-7.9%",
+                "name": "収益",
+                "value": "1.45兆円"
+              },
+              {
+                "change": "-31.0%",
+                "name": "税引前利益",
+                "value": "1,430億円"
+              },
+              {
+                "change": "-28.5%",
+                "name": "最終利益",
+                "value": "1,174億円"
+              }
+            ],
+            "name": "クボタ",
+            "signal": "negative",
+            "signalScore": -28
+          },
+          {
+            "code": "6361",
+            "filingDate": "2025-08-14",
+            "metrics": [],
+            "name": "荏原製作所",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "6367",
+            "filingDate": "2025-11-05",
+            "metrics": [
+              {
+                "change": "-0.6%",
+                "name": "売上高",
+                "value": "2.48兆円"
+              },
+              {
+                "change": "0.0%",
+                "name": "営業利益",
+                "value": "2,466億円"
+              },
+              {
+                "change": "+6.1%",
+                "name": "最終利益",
+                "value": "1,609億円"
+              }
+            ],
+            "name": "ダイキン工業",
+            "signal": "neutral",
+            "signalScore": 0
+          },
+          {
+            "code": "6471",
+            "filingDate": "2025-11-04",
+            "metrics": [],
+            "name": "日本精工",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "6472",
+            "filingDate": "2025-10-31",
+            "metrics": [
+              {
+                "change": "-2.8%",
+                "name": "売上高",
+                "value": "4,023億円"
+              },
+              {
+                "change": "+29.3%",
+                "name": "営業利益",
+                "value": "129億円"
+              },
+              {
+                "change": "N/A",
+                "name": "最終利益",
+                "value": "31億円"
+              }
+            ],
+            "name": "NTN",
+            "signal": "neutral",
+            "signalScore": 29
+          },
+          {
+            "code": "6473",
+            "filingDate": "2025-10-31",
+            "metrics": [
+              {
+                "change": "+1.3%",
+                "name": "収益",
+                "value": "9,302億円"
+              },
+              {
+                "change": "+72.0%",
+                "name": "税引前利益",
+                "value": "332億円"
+              },
+              {
+                "change": "+357.2%",
+                "name": "最終利益",
+                "value": "129億円"
+              }
+            ],
+            "name": "ジェイテクト",
+            "signal": "very_positive",
+            "signalScore": 100
+          },
+          {
+            "code": "7004",
+            "filingDate": "2025-11-06",
+            "metrics": [
+              {
+                "change": "-0.8%",
+                "name": "売上高",
+                "value": "2,677億円"
+              },
+              {
+                "change": "N/A",
+                "name": "営業利益",
+                "value": "-78億円"
+              },
+              {
+                "change": "N/A",
+                "name": "最終利益",
+                "value": "-55億円"
+              }
+            ],
+            "name": "日立造船",
+            "signal": "neutral",
+            "signalScore": null
+          }
+        ],
+        "水産・農林業": [
+          {
+            "code": "1332",
+            "filingDate": "2025-11-06",
+            "metrics": [
+              {
+                "change": "+2.8%",
+                "name": "売上高",
+                "value": "4,529億円"
+              },
+              {
+                "change": "+14.6%",
+                "name": "営業利益",
+                "value": "198億円"
+              },
+              {
+                "change": "+13.7%",
+                "name": "最終利益",
+                "value": "143億円"
+              }
+            ],
+            "name": "日本水産",
+            "signal": "positive",
+            "signalScore": 14
+          }
+        ],
+        "海運業": [
+          {
+            "code": "9101",
+            "filingDate": "2025-11-06",
+            "metrics": [
+              {
+                "change": "-10.2%",
+                "name": "売上高",
+                "value": "1.18兆円"
+              },
+              {
+                "change": "-41.2%",
+                "name": "営業利益",
+                "value": "680億円"
+              },
+              {
+                "change": "-61.5%",
+                "name": "最終利益",
+                "value": "1,023億円"
+              }
+            ],
+            "name": "日本郵船",
+            "signal": "very_negative",
+            "signalScore": -41
+          },
+          {
+            "code": "9104",
+            "filingDate": "2025-11-04",
+            "metrics": [],
+            "name": "商船三井",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "9107",
+            "filingDate": "2025-11-05",
+            "metrics": [
+              {
+                "change": "-7.0%",
+                "name": "売上高",
+                "value": "5,006億円"
+              },
+              {
+                "change": "-29.7%",
+                "name": "営業利益",
+                "value": "430億円"
+              },
+              {
+                "change": "-62.5%",
+                "name": "最終利益",
+                "value": "686億円"
+              }
+            ],
+            "name": "川崎汽船",
+            "signal": "very_negative",
+            "signalScore": -29
+          }
+        ],
+        "石油・石炭製品": [
+          {
+            "code": "5019",
+            "filingDate": "2025-11-11",
+            "metrics": [
+              {
+                "change": "-15.5%",
+                "name": "売上高",
+                "value": "3.81兆円"
+              },
+              {
+                "change": "-73.4%",
+                "name": "営業利益",
+                "value": "258億円"
+              },
+              {
+                "change": "-63.7%",
+                "name": "最終利益",
+                "value": "361億円"
+              }
+            ],
+            "name": "出光興産",
+            "signal": "very_negative",
+            "signalScore": -73
+          },
+          {
+            "code": "5020",
+            "filingDate": "2025-11-12",
+            "metrics": [
+              {
+                "change": "-5.3%",
+                "name": "収益",
+                "value": "5.69兆円"
+              },
+              {
+                "change": "+115.6%",
+                "name": "税引前利益",
+                "value": "1,667億円"
+              },
+              {
+                "change": "-5.0%",
+                "name": "最終利益",
+                "value": "648億円"
+              }
+            ],
+            "name": "ENEOSホールディングス",
+            "signal": "neutral",
+            "signalScore": -5
+          }
+        ],
+        "空運業": [
+          {
+            "code": "9201",
+            "filingDate": "2025-10-30",
+            "metrics": [
+              {
+                "change": "+9.1%",
+                "name": "収益",
+                "value": "9,839億円"
+              },
+              {
+                "change": "+28.0%",
+                "name": "税引前利益",
+                "value": "1,097億円"
+              },
+              {
+                "change": "+35.6%",
+                "name": "最終利益",
+                "value": "676億円"
+              }
+            ],
+            "name": "日本航空",
+            "signal": "positive",
+            "signalScore": 35
+          },
+          {
+            "code": "9202",
+            "filingDate": "2025-10-30",
+            "metrics": [
+              {
+                "change": "+8.3%",
+                "name": "売上高",
+                "value": "1.19兆円"
+              },
+              {
+                "change": "-9.9%",
+                "name": "営業利益",
+                "value": "976億円"
+              },
+              {
+                "change": "-5.8%",
+                "name": "最終利益",
+                "value": "761億円"
+              }
+            ],
+            "name": "ANAホールディングス",
+            "signal": "neutral",
+            "signalScore": -9
+          }
+        ],
+        "精密機器": [
+          {
+            "code": "4543",
+            "filingDate": "2025-11-12",
+            "metrics": [
+              {
+                "change": "+18.9%",
+                "name": "収益",
+                "value": "5,349億円"
+              },
+              {
+                "change": "+21.7%",
+                "name": "税引前利益",
+                "value": "769億円"
+              },
+              {
+                "change": "N/A",
+                "name": "最終利益",
+                "value": "880億円"
+              }
+            ],
+            "name": "テルモ",
+            "signal": "neutral",
+            "signalScore": null
+          },
+          {
+            "code": "7731",
+            "filingDate": "2025-11-06",
+            "metrics": [
+              {
+                "change": "-6.0%",
+                "name": "収益",
+                "value": "3,129億円"
+              },
+              {
+                "change": "N/A",
+                "name": "税引前利益",
+                "value": "-48億円"
+              },
+              {
+                "change": "+80.7%",
+                "name": "最終利益",
+                "value": "54億円"
+              }
+            ],
+            "name": "ニコン",
+            "signal": "very_positive",
+            "signalScore": 80
+          },
+          {
+            "code": "7733",
+            "filingDate": "2025-11-07",
+            "metrics": [
+              {
+                "change": "-4.2%",
+                "name": "収益",
+                "value": "4,544億円"
+              },
+              {
+                "change": "-34.6%",
+                "name": "税引前利益",
+                "value": "461億円"
+              },
+              {
+                "change": "-34.9%",
+                "name": "最終利益",
+                "value": "448億円"
+              }
+            ],
+            "name": "オリンパス",
+            "signal": "negative",
+            "signalScore": -34
+          },
+          {
+            "code": "7741",
+            "filingDate": "2025-10-31",
+            "metrics": [
+              {
+                "change": "+6.2%",
+                "name": "収益",
+                "value": "4,549億円"
+              },
+              {
+                "change": "+9.7%",
+                "name": "税引前利益",
+                "value": "1,393億円"
+              },
+              {
+                "change": "+7.2%",
+                "name": "最終利益",
+                "value": "1,073億円"
+              }
+            ],
+            "name": "HOYA",
+            "signal": "neutral",
+            "signalScore": 7
+          }
+        ],
+        "繊維製品": [
+          {
+            "code": "3401",
+            "filingDate": "2025-11-05",
+            "metrics": [],
+            "name": "帝人",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "3402",
+            "filingDate": "2025-11-14",
+            "metrics": [
+              {
+                "change": "-4.6%",
+                "name": "収益",
+                "value": "1.23兆円"
+              },
+              {
+                "change": "+7.9%",
+                "name": "税引前利益",
+                "value": "1.29兆円"
+              },
+              {
+                "change": "+78.9%",
+                "name": "最終利益",
+                "value": "795億円"
+              }
+            ],
+            "name": "東レ",
+            "signal": "very_positive",
+            "signalScore": 78
+          }
+        ],
+        "証券・商品先物取引業": [
+          {
+            "code": "8601",
+            "filingDate": "2025-11-04",
+            "metrics": [
+              {
+                "change": "+1.7%",
+                "name": "売上高",
+                "value": "7,018億円"
+              },
+              {
+                "change": "+5.7%",
+                "name": "営業利益",
+                "value": "3,279億円"
+              },
+              {
+                "change": "-11.5%",
+                "name": "最終利益",
+                "value": "979億円"
+              }
+            ],
+            "name": "大和証券グループ本社",
+            "signal": "negative",
+            "signalScore": 5
+          },
+          {
+            "code": "8604",
+            "filingDate": "2025-10-28",
+            "metrics": [],
+            "name": "野村ホールディングス",
+            "signal": "not_reported",
+            "signalScore": null
+          }
+        ],
+        "輸送用機器": [
+          {
+            "code": "7011",
+            "filingDate": "2025-11-07",
+            "metrics": [
+              {
+                "change": "+7.3%",
+                "name": "収益",
+                "value": "2.11兆円"
+              },
+              {
+                "change": "+2.1%",
+                "name": "税引前利益",
+                "value": "1,716億円"
+              },
+              {
+                "change": "+0.1%",
+                "name": "最終利益",
+                "value": "1,160億円"
+              }
+            ],
+            "name": "三菱重工業",
+            "signal": "neutral",
+            "signalScore": 0
+          },
+          {
+            "code": "7012",
+            "filingDate": "2025-11-11",
+            "metrics": [
+              {
+                "change": "+12.7%",
+                "name": "収益",
+                "value": "9,963億円"
+              },
+              {
+                "change": "-25.2%",
+                "name": "税引前利益",
+                "value": "357億円"
+              },
+              {
+                "change": "+65.5%",
+                "name": "最終利益",
+                "value": "247億円"
+              }
+            ],
+            "name": "川崎重工業",
+            "signal": "very_positive",
+            "signalScore": 65
+          },
+          {
+            "code": "7013",
+            "filingDate": "2025-11-06",
+            "metrics": [
+              {
+                "change": "-5.8%",
+                "name": "収益",
+                "value": "7,137億円"
+              },
+              {
+                "change": "-10.1%",
+                "name": "税引前利益",
+                "value": "694億円"
+              },
+              {
+                "change": "+39.3%",
+                "name": "最終利益",
+                "value": "570億円"
+              }
+            ],
+            "name": "IHI",
+            "signal": "positive",
+            "signalScore": 39
+          },
+          {
+            "code": "7201",
+            "filingDate": "2025-11-06",
+            "metrics": [
+              {
+                "change": "-6.8%",
+                "name": "売上高",
+                "value": "5.58兆円"
+              },
+              {
+                "change": "N/A",
+                "name": "営業利益",
+                "value": "-277億円"
+              },
+              {
+                "change": "N/A",
+                "name": "最終利益",
+                "value": "-2,219億円"
+              }
+            ],
+            "name": "日産自動車",
+            "signal": "neutral",
+            "signalScore": null
+          },
+          {
+            "code": "7202",
+            "filingDate": "2025-11-12",
+            "metrics": [
+              {
+                "change": "+5.4%",
+                "name": "収益",
+                "value": "1.64兆円"
+              },
+              {
+                "change": "-21.1%",
+                "name": "税引前利益",
+                "value": "1,046億円"
+              },
+              {
+                "change": "-10.5%",
+                "name": "最終利益",
+                "value": "881億円"
+              }
+            ],
+            "name": "いすゞ自動車",
+            "signal": "negative",
+            "signalScore": -10
+          },
+          {
+            "code": "7203",
+            "filingDate": "2025-11-05",
+            "metrics": [],
+            "name": "トヨタ自動車",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "7211",
+            "filingDate": "2025-11-05",
+            "metrics": [
+              {
+                "change": "-3.5%",
+                "name": "売上高",
+                "value": "1.26兆円"
+              },
+              {
+                "change": "-81.0%",
+                "name": "営業利益",
+                "value": "173億円"
+              },
+              {
+                "change": "N/A",
+                "name": "最終利益",
+                "value": "-92億円"
+              }
+            ],
+            "name": "三菱自動車",
+            "signal": "neutral",
+            "signalScore": -81
+          },
+          {
+            "code": "7261",
+            "filingDate": "2025-11-07",
+            "metrics": [
+              {
+                "change": "-6.5%",
+                "name": "売上高",
+                "value": "2.24兆円"
+              },
+              {
+                "change": "N/A",
+                "name": "営業利益",
+                "value": "-539億円"
+              },
+              {
+                "change": "N/A",
+                "name": "最終利益",
+                "value": "-453億円"
+              }
+            ],
+            "name": "マツダ",
+            "signal": "neutral",
+            "signalScore": null
+          },
+          {
+            "code": "7267",
+            "filingDate": "2025-11-07",
+            "metrics": [
+              {
+                "change": "+244.3%",
+                "name": "収益",
+                "value": "4,887億円"
+              },
+              {
+                "change": "+12.4%",
+                "name": "税引前利益",
+                "value": "10.80兆円"
+              },
+              {
+                "change": "+76.3%",
+                "name": "最終利益",
+                "value": "76,300,000百万円"
+              }
+            ],
+            "name": "本田技研工業",
+            "signal": "very_positive",
+            "signalScore": 76
+          },
+          {
+            "code": "7269",
+            "filingDate": "2025-11-06",
+            "metrics": [],
+            "name": "スズキ",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "7270",
+            "filingDate": "2025-11-10",
+            "metrics": [],
+            "name": "SUBARU",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "7272",
+            "filingDate": "2025-08-05",
+            "metrics": [],
+            "name": "ヤマハ発動機",
+            "signal": "not_reported",
+            "signalScore": null
+          }
+        ],
+        "鉄鋼": [
+          {
+            "code": "5401",
+            "filingDate": "2025-11-05",
+            "metrics": [],
+            "name": "日本製鉄",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "5406",
+            "filingDate": "2025-11-10",
+            "metrics": [
+              {
+                "change": "-5.4%",
+                "name": "売上高",
+                "value": "1.18兆円"
+              },
+              {
+                "change": "-19.5%",
+                "name": "営業利益",
+                "value": "626億円"
+              },
+              {
+                "change": "+11.0%",
+                "name": "最終利益",
+                "value": "628億円"
+              }
+            ],
+            "name": "神戸製鋼所",
+            "signal": "positive",
+            "signalScore": -19
+          },
+          {
+            "code": "5411",
+            "filingDate": "2025-11-06",
+            "metrics": [],
+            "name": "JFEホールディングス",
+            "signal": "not_reported",
+            "signalScore": null
+          }
+        ],
+        "鉱業": [
+          {
+            "code": "1605",
+            "filingDate": "2025-08-08",
+            "metrics": [
+              {
+                "change": "-11.9%",
+                "name": "収益",
+                "value": "1.05兆円"
+              },
+              {
+                "change": "-11.9%",
+                "name": "税引前利益",
+                "value": "6,169億円"
+              },
+              {
+                "change": "+14.9%",
+                "name": "最終利益",
+                "value": "2,423億円"
+              }
+            ],
+            "name": "INPEX",
+            "signal": "positive",
+            "signalScore": 14
+          }
+        ],
+        "銀行業": [
+          {
+            "code": "5831",
+            "filingDate": "2025-11-07",
+            "metrics": [
+              {
+                "change": "+18.4%",
+                "name": "売上高",
+                "value": "1,921億円"
+              },
+              {
+                "change": "+32.2%",
+                "name": "営業利益",
+                "value": "659億円"
+              },
+              {
+                "change": "-9.6%",
+                "name": "最終利益",
+                "value": "1,623億円"
+              }
+            ],
+            "name": "しずおかフィナンシャルグループ",
+            "signal": "neutral",
+            "signalScore": 32
+          },
+          {
+            "code": "7186",
+            "filingDate": "2025-11-13",
+            "metrics": [
+              {
+                "change": "+48.2%",
+                "name": "売上高",
+                "value": "48,240,000百万円"
+              },
+              {
+                "change": "+38.0%",
+                "name": "営業利益",
+                "value": "38,050,000百万円"
+              },
+              {
+                "change": "+24793138.0%",
+                "name": "最終利益",
+                "value": "5,500,000百万円"
+              }
+            ],
+            "name": "コンコルディア・フィナンシャルグループ",
+            "signal": "very_positive",
+            "signalScore": 38
+          },
+          {
+            "code": "8304",
+            "filingDate": "2025-11-13",
+            "metrics": [
+              {
+                "change": "+1.8%",
+                "name": "売上高",
+                "value": "1,171億円"
+              },
+              {
+                "change": "+53.9%",
+                "name": "営業利益",
+                "value": "154億円"
+              },
+              {
+                "change": "-15.1%",
+                "name": "最終利益",
+                "value": "1,151億円"
+              }
+            ],
+            "name": "あおぞら銀行",
+            "signal": "negative",
+            "signalScore": 53
+          },
+          {
+            "code": "8306",
+            "filingDate": "2025-11-14",
+            "metrics": [
+              {
+                "change": "+0.5%",
+                "name": "売上高",
+                "value": "6.89兆円"
+              },
+              {
+                "change": "-0.6%",
+                "name": "営業利益",
+                "value": "1.75兆円"
+              },
+              {
+                "change": "+21.1%",
+                "name": "最終利益",
+                "value": "6.86兆円"
+              }
+            ],
+            "name": "三菱UFJフィナンシャル・グループ",
+            "signal": "positive",
+            "signalScore": 0
+          },
+          {
+            "code": "8308",
+            "filingDate": "2025-11-11",
+            "metrics": [
+              {
+                "change": "+16.2%",
+                "name": "売上高",
+                "value": "6,208億円"
+              },
+              {
+                "change": "+23.6%",
+                "name": "営業利益",
+                "value": "1,997億円"
+              },
+              {
+                "change": "+20.5%",
+                "name": "最終利益",
+                "value": "5,344億円"
+              }
+            ],
+            "name": "りそなホールディングス",
+            "signal": "positive",
+            "signalScore": 23
+          },
+          {
+            "code": "8309",
+            "filingDate": "2025-11-12",
+            "metrics": [
+              {
+                "change": "+3.0%",
+                "name": "売上高",
+                "value": "1.37兆円"
+              },
+              {
+                "change": "+7.3%",
+                "name": "営業利益",
+                "value": "1,965億円"
+              },
+              {
+                "change": "+12.0%",
+                "name": "最終利益",
+                "value": "1.33兆円"
+              }
+            ],
+            "name": "三井住友トラスト・ホールディングス",
+            "signal": "positive",
+            "signalScore": 7
+          },
+          {
+            "code": "8316",
+            "filingDate": "2025-11-14",
+            "metrics": [
+              {
+                "change": "-1.3%",
+                "name": "売上高",
+                "value": "5.21兆円"
+              },
+              {
+                "change": "+24.0%",
+                "name": "営業利益",
+                "value": "1.28兆円"
+              },
+              {
+                "change": "+17.7%",
+                "name": "最終利益",
+                "value": "5.28兆円"
+              }
+            ],
+            "name": "三井住友フィナンシャルグループ",
+            "signal": "positive",
+            "signalScore": 24
+          },
+          {
+            "code": "8331",
+            "filingDate": "2025-11-07",
+            "metrics": [
+              {
+                "change": "N/A",
+                "name": "売上高",
+                "value": "62,500,000百万円"
+              },
+              {
+                "change": "N/A",
+                "name": "営業利益",
+                "value": "52,790,000百万円"
+              },
+              {
+                "change": "+21631292.0%",
+                "name": "最終利益",
+                "value": "5,800,000百万円"
+              }
+            ],
+            "name": "千葉銀行",
+            "signal": "very_positive",
+            "signalScore": 100
+          },
+          {
+            "code": "8354",
+            "filingDate": "2025-11-10",
+            "metrics": [
+              {
+                "change": "+15.1%",
+                "name": "売上高",
+                "value": "2,588億円"
+              },
+              {
+                "change": "+12.9%",
+                "name": "営業利益",
+                "value": "628億円"
+              },
+              {
+                "change": "+15.6%",
+                "name": "最終利益",
+                "value": "2,249億円"
+              }
+            ],
+            "name": "ふくおかフィナンシャルグループ",
+            "signal": "positive",
+            "signalScore": 12
+          },
+          {
+            "code": "8411",
+            "filingDate": "2025-11-14",
+            "metrics": [
+              {
+                "change": "-5.4%",
+                "name": "売上高",
+                "value": "4.34兆円"
+              },
+              {
+                "change": "+13.7%",
+                "name": "営業利益",
+                "value": "8,496億円"
+              },
+              {
+                "change": "+8.0%",
+                "name": "最終利益",
+                "value": "4.59兆円"
+              }
+            ],
+            "name": "みずほフィナンシャルグループ",
+            "signal": "neutral",
+            "signalScore": 13
+          }
+        ],
+        "陸運業": [
+          {
+            "code": "9001",
+            "filingDate": "2025-11-05",
+            "metrics": [
+              {
+                "change": "+2.9%",
+                "name": "売上高",
+                "value": "3,108億円"
+              },
+              {
+                "change": "-7.5%",
+                "name": "営業利益",
+                "value": "356億円"
+              },
+              {
+                "change": "-5.2%",
+                "name": "最終利益",
+                "value": "240億円"
+              }
+            ],
+            "name": "東武鉄道",
+            "signal": "neutral",
+            "signalScore": -7
+          },
+          {
+            "code": "9005",
+            "filingDate": "2025-11-11",
+            "metrics": [
+              {
+                "change": "-1.2%",
+                "name": "売上高",
+                "value": "5,190億円"
+              },
+              {
+                "change": "-9.9%",
+                "name": "営業利益",
+                "value": "589億円"
+              },
+              {
+                "change": "+13.7%",
+                "name": "最終利益",
+                "value": "562億円"
+              }
+            ],
+            "name": "東急",
+            "signal": "positive",
+            "signalScore": -9
+          },
+          {
+            "code": "9007",
+            "filingDate": "2025-11-13",
+            "metrics": [
+              {
+                "change": "-5.4%",
+                "name": "売上高",
+                "value": "1,984億円"
+              },
+              {
+                "change": "-3.5%",
+                "name": "営業利益",
+                "value": "280億円"
+              },
+              {
+                "change": "-30.1%",
+                "name": "最終利益",
+                "value": "231億円"
+              }
+            ],
+            "name": "小田急電鉄",
+            "signal": "negative",
+            "signalScore": -3
+          },
+          {
+            "code": "9008",
+            "filingDate": "2025-11-10",
+            "metrics": [
+              {
+                "change": "+7.7%",
+                "name": "売上高",
+                "value": "2,307億円"
+              },
+              {
+                "change": "-0.8%",
+                "name": "営業利益",
+                "value": "315億円"
+              },
+              {
+                "change": "-13.5%",
+                "name": "最終利益",
+                "value": "217億円"
+              }
+            ],
+            "name": "京王電鉄",
+            "signal": "negative",
+            "signalScore": 0
+          },
+          {
+            "code": "9009",
+            "filingDate": "2025-10-31",
+            "metrics": [
+              {
+                "change": "+4.2%",
+                "name": "売上高",
+                "value": "1,646億円"
+              },
+              {
+                "change": "-5.8%",
+                "name": "営業利益",
+                "value": "208億円"
+              },
+              {
+                "change": "+10.4%",
+                "name": "最終利益",
+                "value": "237億円"
+              }
+            ],
+            "name": "京成電鉄",
+            "signal": "positive",
+            "signalScore": -5
+          },
+          {
+            "code": "9020",
+            "filingDate": "2025-10-30",
+            "metrics": [
+              {
+                "change": "+4.9%",
+                "name": "売上高",
+                "value": "1.46兆円"
+              },
+              {
+                "change": "-1.8%",
+                "name": "営業利益",
+                "value": "2,315億円"
+              },
+              {
+                "change": "+5.3%",
+                "name": "最終利益",
+                "value": "1,472億円"
+              }
+            ],
+            "name": "東日本旅客鉄道",
+            "signal": "neutral",
+            "signalScore": -1
+          },
+          {
+            "code": "9021",
+            "filingDate": "2025-11-04",
+            "metrics": [
+              {
+                "change": "+7.4%",
+                "name": "売上高",
+                "value": "8,718億円"
+              },
+              {
+                "change": "+17.3%",
+                "name": "営業利益",
+                "value": "1,229億円"
+              },
+              {
+                "change": "+24.4%",
+                "name": "最終利益",
+                "value": "867億円"
+              }
+            ],
+            "name": "西日本旅客鉄道",
+            "signal": "positive",
+            "signalScore": 17
+          },
+          {
+            "code": "9022",
+            "filingDate": "2025-10-29",
+            "metrics": [
+              {
+                "change": "+12.4%",
+                "name": "売上高",
+                "value": "9,822億円"
+              },
+              {
+                "change": "+24.3%",
+                "name": "営業利益",
+                "value": "4,541億円"
+              },
+              {
+                "change": "+27.6%",
+                "name": "最終利益",
+                "value": "2,981億円"
+              }
+            ],
+            "name": "東海旅客鉄道",
+            "signal": "positive",
+            "signalScore": 24
+          },
+          {
+            "code": "9064",
+            "filingDate": "2025-10-30",
+            "metrics": [
+              {
+                "change": "+7.9%",
+                "name": "売上高",
+                "value": "9,068億円"
+              },
+              {
+                "change": "N/A",
+                "name": "営業利益",
+                "value": "-38億円"
+              },
+              {
+                "change": "N/A",
+                "name": "最終利益",
+                "value": "-49億円"
+              }
+            ],
+            "name": "ヤマトホールディングス",
+            "signal": "neutral",
+            "signalScore": null
+          },
+          {
+            "code": "9147",
+            "filingDate": "2025-08-08",
+            "metrics": [
+              {
+                "change": "+1.8%",
+                "name": "収益",
+                "value": "1.27兆円"
+              },
+              {
+                "change": "+50.7%",
+                "name": "税引前利益",
+                "value": "288億円"
+              },
+              {
+                "change": "N/A",
+                "name": "最終利益",
+                "value": "-52億円"
+              }
+            ],
+            "name": "NIPPON EXPRESSホールディングス",
+            "signal": "neutral",
+            "signalScore": null
+          }
+        ],
+        "電気・ガス業": [
+          {
+            "code": "9501",
+            "filingDate": "2025-10-30",
+            "metrics": [
+              {
+                "change": "-6.1%",
+                "name": "売上高",
+                "value": "3.15兆円"
+              },
+              {
+                "change": "+9.1%",
+                "name": "営業利益",
+                "value": "2,171億円"
+              },
+              {
+                "change": "N/A",
+                "name": "最終利益",
+                "value": "-7,124億円"
+              }
+            ],
+            "name": "東京電力ホールディングス",
+            "signal": "neutral",
+            "signalScore": 9
+          },
+          {
+            "code": "9502",
+            "filingDate": "2025-10-28",
+            "metrics": [
+              {
+                "change": "-1.1%",
+                "name": "売上高",
+                "value": "1.75兆円"
+              },
+              {
+                "change": "+2.0%",
+                "name": "営業利益",
+                "value": "1,455億円"
+              },
+              {
+                "change": "+13.2%",
+                "name": "最終利益",
+                "value": "1,664億円"
+              }
+            ],
+            "name": "中部電力",
+            "signal": "positive",
+            "signalScore": 2
+          },
+          {
+            "code": "9503",
+            "filingDate": "2025-10-30",
+            "metrics": [
+              {
+                "change": "-6.0%",
+                "name": "売上高",
+                "value": "2.01兆円"
+              },
+              {
+                "change": "-7.0%",
+                "name": "営業利益",
+                "value": "2,766億円"
+              },
+              {
+                "change": "+1.8%",
+                "name": "最終利益",
+                "value": "2,329億円"
+              }
+            ],
+            "name": "関西電力",
+            "signal": "neutral",
+            "signalScore": -7
+          },
+          {
+            "code": "9531",
+            "filingDate": "2025-10-29",
+            "metrics": [
+              {
+                "change": "+10.3%",
+                "name": "売上高",
+                "value": "1.35兆円"
+              },
+              {
+                "change": "+141.8%",
+                "name": "営業利益",
+                "value": "953億円"
+              },
+              {
+                "change": "+708.8%",
+                "name": "最終利益",
+                "value": "1,297億円"
+              }
+            ],
+            "name": "東京ガス",
+            "signal": "very_positive",
+            "signalScore": 100
+          },
+          {
+            "code": "9532",
+            "filingDate": "2025-10-30",
+            "metrics": [
+              {
+                "change": "+1.0%",
+                "name": "売上高",
+                "value": "9,592億円"
+              },
+              {
+                "change": "+63.2%",
+                "name": "営業利益",
+                "value": "897億円"
+              },
+              {
+                "change": "+86.7%",
+                "name": "最終利益",
+                "value": "949億円"
+              }
+            ],
+            "name": "大阪ガス",
+            "signal": "very_positive",
+            "signalScore": 63
+          }
+        ],
+        "電気機器": [
+          {
+            "code": "285A",
+            "filingDate": "2025-11-13",
+            "metrics": [
+              {
+                "change": "-13.0%",
+                "name": "収益",
+                "value": "7,911億円"
+              },
+              {
+                "change": "-54.7%",
+                "name": "税引前利益",
+                "value": "1,324億円"
+              },
+              {
+                "change": "-66.3%",
+                "name": "最終利益",
+                "value": "840億円"
+              }
+            ],
+            "name": "キオクシアホールディングス",
+            "signal": "very_negative",
+            "signalScore": -66
+          },
+          {
+            "code": "4062",
+            "filingDate": "2025-10-30",
+            "metrics": [
+              {
+                "change": "+7.7%",
+                "name": "売上高",
+                "value": "1,955億円"
+              },
+              {
+                "change": "+14.2%",
+                "name": "営業利益",
+                "value": "326億円"
+              },
+              {
+                "change": "+7.5%",
+                "name": "最終利益",
+                "value": "221億円"
+              }
+            ],
+            "name": "イビデン",
+            "signal": "neutral",
+            "signalScore": 14
+          },
+          {
+            "code": "4902",
+            "filingDate": "2025-11-05",
+            "metrics": [
+              {
+                "change": "-8.0%",
+                "name": "収益",
+                "value": "5,132億円"
+              },
+              {
+                "change": "+45.9%",
+                "name": "税引前利益",
+                "value": "238億円"
+              },
+              {
+                "change": "N/A",
+                "name": "最終利益",
+                "value": "200億円"
+              }
+            ],
+            "name": "コニカミノルタ",
+            "signal": "neutral",
+            "signalScore": null
+          },
+          {
+            "code": "6479",
+            "filingDate": "2025-11-06",
+            "metrics": [],
+            "name": "ミネベアミツミ",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "6501",
+            "filingDate": "2025-10-30",
+            "metrics": [
+              {
+                "change": "+5.3%",
+                "name": "売上高",
+                "value": "4.79兆円"
+              },
+              {
+                "change": "+25.5%",
+                "name": "営業利益",
+                "value": "5,080億円"
+              },
+              {
+                "change": "+54.8%",
+                "name": "最終利益",
+                "value": "6,802億円"
+              }
+            ],
+            "name": "日立製作所",
+            "signal": "very_positive",
+            "signalScore": 25
+          },
+          {
+            "code": "6503",
+            "filingDate": "2025-10-31",
+            "metrics": [
+              {
+                "change": "+3.4%",
+                "name": "収益",
+                "value": "2.73兆円"
+              },
+              {
+                "change": "+27.0%",
+                "name": "税引前利益",
+                "value": "2,244億円"
+              },
+              {
+                "change": "+59.6%",
+                "name": "最終利益",
+                "value": "1,894億円"
+              }
+            ],
+            "name": "三菱電機",
+            "signal": "very_positive",
+            "signalScore": 59
+          },
+          {
+            "code": "6504",
+            "filingDate": "2025-10-30",
+            "metrics": [
+              {
+                "change": "+9.2%",
+                "name": "売上高",
+                "value": "5,432億円"
+              },
+              {
+                "change": "+6.0%",
+                "name": "営業利益",
+                "value": "428億円"
+              },
+              {
+                "change": "-25.1%",
+                "name": "最終利益",
+                "value": "266億円"
+              }
+            ],
+            "name": "富士電機",
+            "signal": "negative",
+            "signalScore": 6
+          },
+          {
+            "code": "6506",
+            "filingDate": "2025-10-03",
+            "metrics": [
+              {
+                "change": "-0.5%",
+                "name": "収益",
+                "value": "2,602億円"
+              },
+              {
+                "change": "+1.8%",
+                "name": "税引前利益",
+                "value": "233億円"
+              },
+              {
+                "change": "+4.4%",
+                "name": "最終利益",
+                "value": "188億円"
+              }
+            ],
+            "name": "安川電機",
+            "signal": "neutral",
+            "signalScore": 4
+          },
+          {
+            "code": "6526",
+            "filingDate": "2025-10-31",
+            "metrics": [
+              {
+                "change": "-12.1%",
+                "name": "売上高",
+                "value": "872億円"
+              },
+              {
+                "change": "-75.8%",
+                "name": "営業利益",
+                "value": "38億円"
+              },
+              {
+                "change": "-82.2%",
+                "name": "最終利益",
+                "value": "21億円"
+              }
+            ],
+            "name": "ソシオネクスト",
+            "signal": "very_negative",
+            "signalScore": -75
+          },
+          {
+            "code": "6645",
+            "filingDate": "2025-11-07",
+            "metrics": [
+              {
+                "change": "+5.0%",
+                "name": "売上高",
+                "value": "3,934億円"
+              },
+              {
+                "change": "-7.8%",
+                "name": "営業利益",
+                "value": "177億円"
+              },
+              {
+                "change": "N/A",
+                "name": "最終利益",
+                "value": "90億円"
+              }
+            ],
+            "name": "オムロン",
+            "signal": "neutral",
+            "signalScore": -7
+          },
+          {
+            "code": "6701",
+            "filingDate": "2025-10-29",
+            "metrics": [
+              {
+                "change": "+5.6%",
+                "name": "収益",
+                "value": "1.57兆円"
+              },
+              {
+                "change": "+165.3%",
+                "name": "税引前利益",
+                "value": "1,186億円"
+              },
+              {
+                "change": "+395.8%",
+                "name": "最終利益",
+                "value": "736億円"
+              }
+            ],
+            "name": "NEC",
+            "signal": "very_positive",
+            "signalScore": 100
+          },
+          {
+            "code": "6702",
+            "filingDate": "2025-10-30",
+            "metrics": [],
+            "name": "富士通",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "6723",
+            "filingDate": "2025-07-25",
+            "metrics": [],
+            "name": "ルネサスエレクトロニクス",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "6724",
+            "filingDate": "2025-11-05",
+            "metrics": [
+              {
+                "change": "-1.0%",
+                "name": "収益",
+                "value": "6,674億円"
+              },
+              {
+                "change": "-6.3%",
+                "name": "税引前利益",
+                "value": "308億円"
+              },
+              {
+                "change": "+108.9%",
+                "name": "最終利益",
+                "value": "510億円"
+              }
+            ],
+            "name": "セイコーエプソン",
+            "signal": "very_positive",
+            "signalScore": 100
+          },
+          {
+            "code": "6752",
+            "filingDate": "2025-10-30",
+            "metrics": [
+              {
+                "change": "-10.1%",
+                "name": "収益",
+                "value": "3.82兆円"
+              },
+              {
+                "change": "-23.6%",
+                "name": "税引前利益",
+                "value": "1,650億円"
+              },
+              {
+                "change": "-23.4%",
+                "name": "最終利益",
+                "value": "1,525億円"
+              }
+            ],
+            "name": "パナソニックホールディングス",
+            "signal": "negative",
+            "signalScore": -23
+          },
+          {
+            "code": "6753",
+            "filingDate": "2025-11-10",
+            "metrics": [
+              {
+                "change": "-13.3%",
+                "name": "売上高",
+                "value": "9,503億円"
+              },
+              {
+                "change": "N/A",
+                "name": "営業利益",
+                "value": "290億円"
+              },
+              {
+                "change": "+98.1%",
+                "name": "最終利益",
+                "value": "455億円"
+              }
+            ],
+            "name": "シャープ",
+            "signal": "very_positive",
+            "signalScore": 98
+          },
+          {
+            "code": "6758",
+            "filingDate": "2025-11-11",
+            "metrics": [
+              {
+                "change": "+3.5%",
+                "name": "収益",
+                "value": "5.73兆円"
+              },
+              {
+                "change": "+20.4%",
+                "name": "税引前利益",
+                "value": "7,689億円"
+              },
+              {
+                "change": "+14.5%",
+                "name": "最終利益",
+                "value": "5,812億円"
+              }
+            ],
+            "name": "ソニーグループ",
+            "signal": "positive",
+            "signalScore": 14
+          },
+          {
+            "code": "6762",
+            "filingDate": "2025-10-31",
+            "metrics": [
+              {
+                "change": "+8.6%",
+                "name": "収益",
+                "value": "1.18兆円"
+              },
+              {
+                "change": "+10.7%",
+                "name": "税引前利益",
+                "value": "1,476億円"
+              },
+              {
+                "change": "+5.5%",
+                "name": "最終利益",
+                "value": "1,134億円"
+              }
+            ],
+            "name": "TDK",
+            "signal": "neutral",
+            "signalScore": 5
+          },
+          {
+            "code": "6770",
+            "filingDate": "2025-10-31",
+            "metrics": [
+              {
+                "change": "+3.1%",
+                "name": "売上高",
+                "value": "5,057億円"
+              },
+              {
+                "change": "+89.2%",
+                "name": "営業利益",
+                "value": "212億円"
+              },
+              {
+                "change": "N/A",
+                "name": "最終利益",
+                "value": "133億円"
+              }
+            ],
+            "name": "アルプスアルパイン",
+            "signal": "neutral",
+            "signalScore": 89
+          },
+          {
+            "code": "6841",
+            "filingDate": "2025-11-04",
+            "metrics": [
+              {
+                "change": "+5.8%",
+                "name": "売上高",
+                "value": "2,820億円"
+              },
+              {
+                "change": "+7.4%",
+                "name": "営業利益",
+                "value": "390億円"
+              },
+              {
+                "change": "+19.5%",
+                "name": "最終利益",
+                "value": "294億円"
+              }
+            ],
+            "name": "横河電機",
+            "signal": "positive",
+            "signalScore": 7
+          },
+          {
+            "code": "6857",
+            "filingDate": "2026-04-27",
+            "metrics": [],
+            "name": "アドバンテスト",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "6861",
+            "filingDate": "2025-10-29",
+            "metrics": [
+              {
+                "change": "+5.8%",
+                "name": "売上高",
+                "value": "5,453億円"
+              },
+              {
+                "change": "+3.1%",
+                "name": "営業利益",
+                "value": "2,722億円"
+              },
+              {
+                "change": "+5.4%",
+                "name": "最終利益",
+                "value": "2,000億円"
+              }
+            ],
+            "name": "キーエンス",
+            "signal": "neutral",
+            "signalScore": 3
+          },
+          {
+            "code": "6902",
+            "filingDate": "2025-10-31",
+            "metrics": [
+              {
+                "change": "+3.3%",
+                "name": "収益",
+                "value": "3.59兆円"
+              },
+              {
+                "change": "-15.8%",
+                "name": "税引前利益",
+                "value": "2,114億円"
+              },
+              {
+                "change": "-26.5%",
+                "name": "最終利益",
+                "value": "1,512億円"
+              }
+            ],
+            "name": "デンソー",
+            "signal": "negative",
+            "signalScore": -26
+          },
+          {
+            "code": "6920",
+            "filingDate": "2026-01-30",
+            "metrics": [
+              {
+                "change": "-0.6%",
+                "name": "売上高",
+                "value": "1,283億円"
+              },
+              {
+                "change": "-1.1%",
+                "name": "営業利益",
+                "value": "630億円"
+              },
+              {
+                "change": "+5.6%",
+                "name": "最終利益",
+                "value": "457億円"
+              }
+            ],
+            "name": "レーザーテック",
+            "signal": "neutral",
+            "signalScore": -1
+          },
+          {
+            "code": "6954",
+            "filingDate": "2025-10-31",
+            "metrics": [
+              {
+                "change": "+5.1%",
+                "name": "売上高",
+                "value": "4,076億円"
+              },
+              {
+                "change": "+13.7%",
+                "name": "営業利益",
+                "value": "860億円"
+              },
+              {
+                "change": "+14.2%",
+                "name": "最終利益",
+                "value": "798億円"
+              }
+            ],
+            "name": "ファナック",
+            "signal": "positive",
+            "signalScore": 13
+          },
+          {
+            "code": "6963",
+            "filingDate": "2025-11-06",
+            "metrics": [
+              {
+                "change": "+5.3%",
+                "name": "売上高",
+                "value": "2,442億円"
+              },
+              {
+                "change": "N/A",
+                "name": "営業利益",
+                "value": "77億円"
+              },
+              {
+                "change": "+398.9%",
+                "name": "最終利益",
+                "value": "103億円"
+              }
+            ],
+            "name": "ローム",
+            "signal": "very_positive",
+            "signalScore": 100
+          },
+          {
+            "code": "6971",
+            "filingDate": "2025-10-30",
+            "metrics": [
+              {
+                "change": "-0.7%",
+                "name": "収益",
+                "value": "9,914億円"
+              },
+              {
+                "change": "+10.7%",
+                "name": "税引前利益",
+                "value": "419億円"
+              },
+              {
+                "change": "+53.9%",
+                "name": "最終利益",
+                "value": "555億円"
+              }
+            ],
+            "name": "京セラ",
+            "signal": "very_positive",
+            "signalScore": 53
+          },
+          {
+            "code": "6976",
+            "filingDate": "2025-11-06",
+            "metrics": [
+              {
+                "change": "+5.8%",
+                "name": "売上高",
+                "value": "1,776億円"
+              },
+              {
+                "change": "+19.1%",
+                "name": "営業利益",
+                "value": "90億円"
+              },
+              {
+                "change": "+55.3%",
+                "name": "最終利益",
+                "value": "55億円"
+              }
+            ],
+            "name": "太陽誘電",
+            "signal": "very_positive",
+            "signalScore": 19
+          },
+          {
+            "code": "6981",
+            "filingDate": "2025-10-31",
+            "metrics": [
+              {
+                "change": "+2.2%",
+                "name": "収益",
+                "value": "9,028億円"
+              },
+              {
+                "change": "+4.4%",
+                "name": "税引前利益",
+                "value": "1,651億円"
+              },
+              {
+                "change": "+1.6%",
+                "name": "最終利益",
+                "value": "1,324億円"
+              }
+            ],
+            "name": "村田製作所",
+            "signal": "neutral",
+            "signalScore": 1
+          },
+          {
+            "code": "7735",
+            "filingDate": "2025-10-31",
+            "metrics": [
+              {
+                "change": "-1.1%",
+                "name": "売上高",
+                "value": "2,743億円"
+              },
+              {
+                "change": "-20.2%",
+                "name": "営業利益",
+                "value": "465億円"
+              },
+              {
+                "change": "-18.0%",
+                "name": "最終利益",
+                "value": "319億円"
+              }
+            ],
+            "name": "SCREENホールディングス",
+            "signal": "negative",
+            "signalScore": -20
+          },
+          {
+            "code": "7751",
+            "filingDate": "2025-07-24",
+            "metrics": [
+              {
+                "change": "+2.0%",
+                "name": "売上高",
+                "value": "2.20兆円"
+              },
+              {
+                "change": "+8.0%",
+                "name": "営業利益",
+                "value": "2,143億円"
+              },
+              {
+                "change": "+4.1%",
+                "name": "最終利益",
+                "value": "1,559億円"
+              }
+            ],
+            "name": "キヤノン",
+            "signal": "neutral",
+            "signalScore": 8
+          },
+          {
+            "code": "7752",
+            "filingDate": "2025-11-07",
+            "metrics": [
+              {
+                "change": "+1.7%",
+                "name": "収益",
+                "value": "1.22兆円"
+              },
+              {
+                "change": "+420.6%",
+                "name": "税引前利益",
+                "value": "354億円"
+              },
+              {
+                "change": "+175.3%",
+                "name": "最終利益",
+                "value": "257億円"
+              }
+            ],
+            "name": "リコー",
+            "signal": "very_positive",
+            "signalScore": 100
+          },
+          {
+            "code": "8035",
+            "filingDate": "2025-10-31",
+            "metrics": [
+              {
+                "change": "+5.2%",
+                "name": "売上高",
+                "value": "1.18兆円"
+              },
+              {
+                "change": "-3.4%",
+                "name": "営業利益",
+                "value": "3,032億円"
+              },
+              {
+                "change": "-0.9%",
+                "name": "最終利益",
+                "value": "2,416億円"
+              }
+            ],
+            "name": "東京エレクトロン",
+            "signal": "neutral",
+            "signalScore": -3
+          }
+        ],
+        "非鉄金属": [
+          {
+            "code": "3436",
+            "filingDate": "2025-08-07",
+            "metrics": [
+              {
+                "change": "+3.6%",
+                "name": "売上高",
+                "value": "2,054億円"
+              },
+              {
+                "change": "-64.2%",
+                "name": "営業利益",
+                "value": "75億円"
+              },
+              {
+                "change": "-75.6%",
+                "name": "最終利益",
+                "value": "31億円"
+              }
+            ],
+            "name": "SUMCO",
+            "signal": "very_negative",
+            "signalScore": -64
+          },
+          {
+            "code": "5706",
+            "filingDate": "2025-11-11",
+            "metrics": [
+              {
+                "change": "+4.6%",
+                "name": "売上高",
+                "value": "3,643億円"
+              },
+              {
+                "change": "+2.4%",
+                "name": "営業利益",
+                "value": "398億円"
+              },
+              {
+                "change": "-48.6%",
+                "name": "最終利益",
+                "value": "190億円"
+              }
+            ],
+            "name": "三井金属鉱業",
+            "signal": "very_negative",
+            "signalScore": 2
+          },
+          {
+            "code": "5711",
+            "filingDate": "2025-11-11",
+            "metrics": [
+              {
+                "change": "-16.1%",
+                "name": "売上高",
+                "value": "8,299億円"
+              },
+              {
+                "change": "-60.3%",
+                "name": "営業利益",
+                "value": "109億円"
+              },
+              {
+                "change": "-77.8%",
+                "name": "最終利益",
+                "value": "55億円"
+              }
+            ],
+            "name": "三菱マテリアル",
+            "signal": "very_negative",
+            "signalScore": -60
+          },
+          {
+            "code": "5713",
+            "filingDate": "2025-11-10",
+            "metrics": [
+              {
+                "change": "-2.1%",
+                "name": "収益",
+                "value": "7,834億円"
+              },
+              {
+                "change": "+6.6%",
+                "name": "税引前利益",
+                "value": "778億円"
+              },
+              {
+                "change": "+16.0%",
+                "name": "最終利益",
+                "value": "539億円"
+              }
+            ],
+            "name": "住友金属鉱山",
+            "signal": "positive",
+            "signalScore": 16
+          },
+          {
+            "code": "5714",
+            "filingDate": "2025-11-12",
+            "metrics": [
+              {
+                "change": "-10.0%",
+                "name": "売上高",
+                "value": "3,172億円"
+              },
+              {
+                "change": "-45.3%",
+                "name": "営業利益",
+                "value": "118億円"
+              },
+              {
+                "change": "-33.6%",
+                "name": "最終利益",
+                "value": "136億円"
+              }
+            ],
+            "name": "DOWAホールディングス",
+            "signal": "negative",
+            "signalScore": -45
+          },
+          {
+            "code": "5801",
+            "filingDate": "2025-11-10",
+            "metrics": [
+              {
+                "change": "+7.1%",
+                "name": "売上高",
+                "value": "6,107億円"
+              },
+              {
+                "change": "+10.3%",
+                "name": "営業利益",
+                "value": "194億円"
+              },
+              {
+                "change": "+15.7%",
+                "name": "最終利益",
+                "value": "129億円"
+              }
+            ],
+            "name": "古河電気工業",
+            "signal": "positive",
+            "signalScore": 10
+          },
+          {
+            "code": "5802",
+            "filingDate": "2025-10-31",
+            "metrics": [
+              {
+                "change": "+5.6%",
+                "name": "売上高",
+                "value": "2.37兆円"
+              },
+              {
+                "change": "+28.2%",
+                "name": "営業利益",
+                "value": "1,530億円"
+              },
+              {
+                "change": "+29.3%",
+                "name": "最終利益",
+                "value": "979億円"
+              }
+            ],
+            "name": "住友電気工業",
+            "signal": "positive",
+            "signalScore": 28
+          },
+          {
+            "code": "5803",
+            "filingDate": "2025-11-07",
+            "metrics": [
+              {
+                "change": "+24.9%",
+                "name": "売上高",
+                "value": "5,590億円"
+              },
+              {
+                "change": "+63.5%",
+                "name": "営業利益",
+                "value": "902億円"
+              },
+              {
+                "change": "+133.7%",
+                "name": "最終利益",
+                "value": "671億円"
+              }
+            ],
+            "name": "フジクラ",
+            "signal": "very_positive",
+            "signalScore": 63
+          }
+        ],
+        "食料品": [
+          {
+            "code": "2002",
+            "filingDate": "2025-10-30",
+            "metrics": [
+              {
+                "change": "+0.4%",
+                "name": "売上高",
+                "value": "4,313億円"
+              },
+              {
+                "change": "-13.0%",
+                "name": "営業利益",
+                "value": "226億円"
+              },
+              {
+                "change": "-49.3%",
+                "name": "最終利益",
+                "value": "103億円"
+              }
+            ],
+            "name": "日清製粉グループ本社",
+            "signal": "very_negative",
+            "signalScore": -13
+          },
+          {
+            "code": "2269",
+            "filingDate": "2025-11-13",
+            "metrics": [
+              {
+                "change": "+1.0%",
+                "name": "売上高",
+                "value": "5,749億円"
+              },
+              {
+                "change": "-7.8%",
+                "name": "営業利益",
+                "value": "409億円"
+              },
+              {
+                "change": "-20.1%",
+                "name": "最終利益",
+                "value": "215億円"
+              }
+            ],
+            "name": "明治ホールディングス",
+            "signal": "negative",
+            "signalScore": -7
+          },
+          {
+            "code": "2282",
+            "filingDate": "2025-11-04",
+            "metrics": [
+              {
+                "change": "+5.7%",
+                "name": "収益",
+                "value": "7,226億円"
+              },
+              {
+                "change": "+34.1%",
+                "name": "税引前利益",
+                "value": "363億円"
+              },
+              {
+                "change": "+30.0%",
+                "name": "最終利益",
+                "value": "257億円"
+              }
+            ],
+            "name": "日本ハム",
+            "signal": "positive",
+            "signalScore": 30
+          },
+          {
+            "code": "2501",
+            "filingDate": "2025-08-07",
+            "metrics": [
+              {
+                "change": "-1.2%",
+                "name": "収益",
+                "value": "2,447億円"
+              },
+              {
+                "change": "+96.2%",
+                "name": "税引前利益",
+                "value": "70億円"
+              },
+              {
+                "change": "-71.2%",
+                "name": "最終利益",
+                "value": "18億円"
+              }
+            ],
+            "name": "サッポロホールディングス",
+            "signal": "very_negative",
+            "signalScore": -71
+          },
+          {
+            "code": "2502",
+            "filingDate": "2025-08-07",
+            "metrics": [
+              {
+                "change": "-1.4%",
+                "name": "収益",
+                "value": "1.36兆円"
+              },
+              {
+                "change": "-5.4%",
+                "name": "税引前利益",
+                "value": "1,097億円"
+              },
+              {
+                "change": "-23.2%",
+                "name": "最終利益",
+                "value": "593億円"
+              }
+            ],
+            "name": "アサヒグループホールディングス",
+            "signal": "negative",
+            "signalScore": -23
+          },
+          {
+            "code": "2503",
+            "filingDate": "2025-08-07",
+            "metrics": [],
+            "name": "キリンホールディングス",
+            "signal": "not_reported",
+            "signalScore": null
+          },
+          {
+            "code": "2801",
+            "filingDate": "2025-11-07",
+            "metrics": [
+              {
+                "change": "+0.9%",
+                "name": "収益",
+                "value": "3,586億円"
+              },
+              {
+                "change": "-3.2%",
+                "name": "税引前利益",
+                "value": "412億円"
+              },
+              {
+                "change": "-9.1%",
+                "name": "最終利益",
+                "value": "430億円"
+              }
+            ],
+            "name": "キッコーマン",
+            "signal": "neutral",
+            "signalScore": -9
+          },
+          {
+            "code": "2802",
+            "filingDate": "2025-11-06",
+            "metrics": [
+              {
+                "change": "-0.7%",
+                "name": "収益",
+                "value": "7,389億円"
+              },
+              {
+                "change": "-0.2%",
+                "name": "税引前利益",
+                "value": "868億円"
+              },
+              {
+                "change": "+1.6%",
+                "name": "最終利益",
+                "value": "567億円"
+              }
+            ],
+            "name": "味の素",
+            "signal": "neutral",
+            "signalScore": 1
+          },
+          {
+            "code": "2871",
+            "filingDate": "2025-11-11",
+            "metrics": [
+              {
+                "change": "+0.1%",
+                "name": "売上高",
+                "value": "3,477億円"
+              },
+              {
+                "change": "-7.0%",
+                "name": "営業利益",
+                "value": "183億円"
+              },
+              {
+                "change": "+9.9%",
+                "name": "最終利益",
+                "value": "141億円"
+              }
+            ],
+            "name": "ニチレイ",
+            "signal": "neutral",
+            "signalScore": -7
+          },
+          {
+            "code": "2914",
+            "filingDate": "2025-07-31",
+            "metrics": [
+              {
+                "change": "+10.5%",
+                "name": "収益",
+                "value": "1.73兆円"
+              },
+              {
+                "change": "+10.9%",
+                "name": "税引前利益",
+                "value": "4,799億円"
+              },
+              {
+                "change": "+4.8%",
+                "name": "最終利益",
+                "value": "3,220億円"
+              }
+            ],
+            "name": "日本たばこ産業",
+            "signal": "neutral",
+            "signalScore": 4
+          }
+        ]
+      }
+    },
+    "elapsed_ms": 22.4,
+    "status": 200
+  }
+}

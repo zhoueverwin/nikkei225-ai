@@ -1,0 +1,12 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/premium"
+  },
+  "response": {
+    "body": [],
+    "elapsed_ms": 76.5,
+    "status": 200
+  }
+}

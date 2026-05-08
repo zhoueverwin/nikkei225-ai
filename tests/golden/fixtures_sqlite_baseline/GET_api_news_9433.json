@@ -1,0 +1,133 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/news/9433"
+  },
+  "response": {
+    "body": [
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPc1BZRlltR1E1NmlyZEdnM3NWWG05ajJkcGVBN0VMa01NSjJJOFZJTWRfVDR5MDJxUS1DenNzTkVGeG05ajdpMDFmNlFEcXlQWlFvQ0dPODlkNTJudDNPazVCR3Fod2pFLVdfc3hDTTQtbTZBSFlKV3VjbjBOYi1YY19XU3B0RDQ?oc=5",
+        "publishedAt": "Thu, 07 May 2026 06:47:00 GMT",
+        "snippet": "日経平均は急伸、半導体関連中心に指数を大きく押し上げ／相場概況(フィスコ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "日経平均は急伸、半導体関連中心に指数を大きく押し上げ／相場概況(フィスコ)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOWjVTc0Y5R0ZUTlVBLVp4eGdZUzUtcnM2RVl3aUxnaFV4a2NkQ3BQMDBiU05yblBpRURfSFNPUTdEX0FvaExTQXF5ODFjbmlqNVAtU1AyT29IbkFYdUppU084a3pnUnR5czh4MU0tYW4tQ0JSRTBJejRZbWZjcVNtUVFfMEVSQk0?oc=5",
+        "publishedAt": "Thu, 07 May 2026 06:33:00 GMT",
+        "snippet": "日経平均7日大引け＝続伸、3320円高の6万2833円(株探ニュース) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "日経平均7日大引け＝続伸、3320円高の6万2833円(株探ニュース)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPVzY4N0g3aEhSdDRZMWNaZ2ZoZk1hcnA5YnV6aVFYeEJNZFJtSlZsSkZOZ2JnU2tHcEpnLW1qbFZhU1ZOS1dkOHF2eG5LZm96LWhvR0pGMUlxREdBNjZlY1dOSmtHLWRJTGVrSEI0Q2tCNVRZUGVRYWZEN3VUVmg4TEVfaFlvcTg?oc=5",
+        "publishedAt": "Thu, 07 May 2026 05:55:00 GMT",
+        "snippet": "【アナリスト評価】ヤマハ、レーティング中立を据置き、目標株価1,050円に引下げ（米系大手証券）(アイフィス株予報) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "【アナリスト評価】ヤマハ、レーティング中立を据置き、目標株価1,050円に引下げ（米系大手証券）(アイフィス株予報)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQWFRLd3VJZy1ma3NvX0VMLUl2WUY5Q0ZrMlpYb0ZSRk5vNW5KLTU3ZUZQaVRaUW1ibWFBWGRpYWJlczZhSGRXQkpHRHFHZHM0U1Vfa25wekYzc044UlAwNWM4Z0tOQUxoM0YxNFZCTzhDeVRDbjZZVTRnWWlOWFF0U3dQRWJ3OWM?oc=5",
+        "publishedAt": "Thu, 07 May 2026 04:01:00 GMT",
+        "snippet": "13時の日経平均は3323円高の6万2836円、ＳＢＧが799.70円押し上げ(株探ニュース) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "13時の日経平均は3323円高の6万2836円、ＳＢＧが799.70円押し上げ(株探ニュース)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNUFFoQ1Y2UElPaDc0dmlsa0VqRDZTWUJ1ZktnckpkVWkweER4ZWFzNjUwOVdzT3VPQXhqTERPb05BQTlzN290aGdudGswUnlXOXBqTHFDcWFnNVdwbUtFN0RFNHlfZXBzWHdTSjdVMFg0Nk5iLUFTazRoVW1zdWFxSHpqWFpiTjA?oc=5",
+        "publishedAt": "Thu, 07 May 2026 03:57:00 GMT",
+        "snippet": "日経平均は大幅続伸、ソフトバンクGが1銘柄で約717円分押し上げ(フィスコ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "日経平均は大幅続伸、ソフトバンクGが1銘柄で約717円分押し上げ(フィスコ)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQNkc3cHUxR01wNV8tWF9jRWMwYlY5QUxoYkdyTEVZY01GczlmcFgtdWhmLUkwaUZBd1VqS0F4aFJFUkJkOGtyMkZOOXZxcTJCbmJPejRYTnkwYkh0T1laY2hfRUx0anAxV0NKQnpOcEEtT0FpNTFGZEE2WjNMYkhSdGRPZjVRQXM?oc=5",
+        "publishedAt": "Thu, 07 May 2026 03:39:00 GMT",
+        "snippet": "後場に注目すべき3つのポイント～中東情勢の収束期待で買い優勢の展開(フィスコ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "後場に注目すべき3つのポイント～中東情勢の収束期待で買い優勢の展開(フィスコ)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxORmk3OFVTNHFrcVZJTm5XR0diOWg3VGRscGZNRXlyRFJ5bTVLdXA2RVItOVB5aXdtLVczQUUtdkJKWi12Rzd6eXF3dGxadUEzQjcwSy1sWnY4SlhhTTdHQlFpTmZjQmlpaEZGNHo1eVJ0QWwxaEd4R05GSWpLWlVRY21DUVA2T28?oc=5",
+        "publishedAt": "Thu, 07 May 2026 03:19:00 GMT",
+        "snippet": "日経平均は急伸、中東情勢の収束期待で買い優勢の展開／ランチタイムコメント(フィスコ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "日経平均は急伸、中東情勢の収束期待で買い優勢の展開／ランチタイムコメント(フィスコ)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPVURVX1ZzdlFRcm0xRHFaSWVBWjdhVjdoWUNydmRvM1ZWX2E1OHJoQ2JPNF9wZks0cjViWElDYkstUzlSSHF5djc4Yi1ZRWRNREMyM05nVHFFbkVqUi1lZWhKQ0hNRzQ2cHRERHRONVVEbnBDUE1aM2YyMUlFWkdtTEtHWWNEVlE?oc=5",
+        "publishedAt": "Thu, 07 May 2026 02:32:00 GMT",
+        "snippet": "日経平均7日前引け＝続伸、3402円高の6万2915円(株探ニュース) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "日経平均7日前引け＝続伸、3402円高の6万2915円(株探ニュース)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNTFZUd0I3WWRBWFk1cjhtYk12ZDZybTRrUU0tcXpmaXJZZi1acS1jdTlxNTllQ2lhRFJORXBGVUF6dUtjTUJEb1k4emxDWkFEWFNWenlQUkl2UjJkd2VJaklSLW81RDdodjh4cHZqM0hsN09BNVhyemYxZng3bklVME9JbVg5RDQ?oc=5",
+        "publishedAt": "Thu, 07 May 2026 00:48:00 GMT",
+        "snippet": "日経平均は728円高でスタート、東ソーや三井金属などが上昇／寄り付き概況(フィスコ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "日経平均は728円高でスタート、東ソーや三井金属などが上昇／寄り付き概況(フィスコ)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNYUZnekNnRU5MZm9GS1V2Y2NMZXlpYy1qc0VNVzRFMTh4VjBFRGkxSVVkRU1pdDJMTWtETEJ3SXNwUnB4dGptdnJtckVMLTU0UlhENGY5aFlRQXhYZkpRelRsMXJwTVhUVjlzRkl4dFFPYzFjQXlBYjIwV2dJV2Nlc3oyMXlCNXc?oc=5",
+        "publishedAt": "Thu, 07 May 2026 00:08:00 GMT",
+        "snippet": "寄前【板状況】注文ランキング 【買いトップ】キオクシア 【売りトップ】ＨＯＹＡ [08:53](株探ニュース) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "寄前【板状況】注文ランキング 【買いトップ】キオクシア 【売りトップ】ＨＯＹＡ [08:53](株探ニュース)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOMlEydWh1NHdsdEpQNVJrMU42NlRtNlpwcjZ4WGJQWDJMemFkZzdSOWJKTFdGUVVIODVJN1lUNlhxOW1EM0c1ZmFLenVSRWRvemZIU0JnazAzTFFReV9RLXZXN0VJSS0xMjFlYzVhemVwYVRtQWp1bngzeDV0Q2diQlRjYWdTSzQ?oc=5",
+        "publishedAt": "Thu, 07 May 2026 00:07:00 GMT",
+        "snippet": "寄前【板状況】＜業種＞動向 【上昇トップ】電気機器 【下落トップ】鉱業 [08:52](株探ニュース) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "寄前【板状況】＜業種＞動向 【上昇トップ】電気機器 【下落トップ】鉱業 [08:52](株探ニュース)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNdXZld0FieVBicGlqRkZiLWs5aXFYT2hYeHBranR6VjZYUWNTekdkV2dNaTRuMzFGcTlxMmFZNVgzWFpCYTdPT1Y3MkQyUjBYaDBBaFBuU3NNMHFpbkpGbDlZQTR1M1JxQXFVbFZDMno0eUdyeURMeUxRS0prM252V0tsaXBCUjQ?oc=5",
+        "publishedAt": "Thu, 07 May 2026 00:04:00 GMT",
+        "snippet": "「株式」ADR日本株ランキング～全般買い優勢、シカゴは大阪日中比2690円高の62110円(フィスコ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "「株式」ADR日本株ランキング～全般買い優勢、シカゴは大阪日中比2690円高の62110円(フィスコ)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNOFRzWndldHBXVGh4Y0lwa2RxUDFSOWl5b0kyZFdCXzdwbGctdFZmdFotT1RET3VGWnUxX1A1QVJHX2hzYm1GTnZHNkZBcl9yU2lmSmppYVBLX1NyY0gyaXZxQTNNNU05bmhBbS1kTXFSVXN4UW9sTzVrT0R3cXBMbnZmWldEZEU?oc=5",
+        "publishedAt": "Wed, 06 May 2026 23:51:00 GMT",
+        "snippet": "寄前【成行注文】買い越しランキング キオクシア、ＳＢＧ、アドテスト [08:36](株探ニュース) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "寄前【成行注文】買い越しランキング キオクシア、ＳＢＧ、アドテスト [08:36](株探ニュース)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQRU1HZHY4dENzMEhwYWlBU0Fzd0tsX0NhN3lYc1liTHowVm5QR3U2aXZNc3ItQ0kzc3NnT0Ywa2VEc2NvRnNUMWR1Z0FtX210SUpwdnVGSldvUmhlUUJha3VpeGEwNXhKQXoycV9lcHo0cGpoR2lycUpPVTN1dElTZXZBQUVSMHM?oc=5",
+        "publishedAt": "Wed, 06 May 2026 23:48:00 GMT",
+        "snippet": "寄前【板状況】注文ランキング 【買いトップ】キオクシア 【売りトップ】住友商 [08:33](株探ニュース) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "寄前【板状況】注文ランキング 【買いトップ】キオクシア 【売りトップ】住友商 [08:33](株探ニュース)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPcW9XdkI1Ulp0QjNISVpCMzA4WG9rVGJ3Rmx4Sm5nazdUV0t4SXNtNlg5SVNRMkpJZ21QNHVvdTNtRnJDdF8tUC1VM1F0VXByYW5ndTBnQ1p0MmlmWERIdmNkSlhLUm45d0JLbFBvd3g4UG1GZi1IMHRBWFRxazhRZGR3eUZuY0E?oc=5",
+        "publishedAt": "Wed, 06 May 2026 23:04:00 GMT",
+        "snippet": "米国株式市場は続伸、ハイテクやイラン和平合意期待が主導／海外市場動向(フィスコ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "米国株式市場は続伸、ハイテクやイラン和平合意期待が主導／海外市場動向(フィスコ)"
+      }
+    ],
+    "elapsed_ms": 1885.1,
+    "status": 200
+  }
+}

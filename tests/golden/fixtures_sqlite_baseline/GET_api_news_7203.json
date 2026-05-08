@@ -1,0 +1,133 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/news/7203"
+  },
+  "response": {
+    "body": [
+      {
+        "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE56Q0dHbmJ2dFItU1pMRExWZ1FEU19HUUZSVWpRTWdGUjlPZUNlTjNlam92NlJuODlwakRSZkprZ0lwYUhsMy1kRE9aVnZCRjdXd3ljbQ?oc=5",
+        "publishedAt": "Thu, 07 May 2026 05:28:58 GMT",
+        "snippet": "トヨタ、ＬＥＸＵＳ新型「ＴＺ」発表、ＢＥＶ３列シートＳＵＶを２０２６年冬頃に日本発売へ &nbsp;&nbsp; kabu-ir.com",
+        "source": "kabu-ir.com",
+        "sourceType": "google",
+        "title": "トヨタ、ＬＥＸＵＳ新型「ＴＺ」発表、ＢＥＶ３列シートＳＵＶを２０２６年冬頃に日本発売へ - kabu-ir.com"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQVlhuQnhsNHhKUkRPRk1yUFd2eWlJcFBLQVRNMHJYb1RCN2VvbFlKV2tORHRaQXV0dFVwd2xJNnM2c3p5WHNDTWpyVE1MTVM3ZHp2eU9ESG5uclZORUl5Z0M4MFUwWkljRzNMZENmQjE3THc0MmlDYXVPYlhFMWxpb3ZYbU9QUFVwREtLX3FabURTUmJXQ2N3aEkyVjRORkNiYUdEbEZVQ3A?oc=5",
+        "publishedAt": "Thu, 07 May 2026 02:04:00 GMT",
+        "snippet": "トヨタ、新型レクサスで狙う「EV全方位」 高級3列SUVで米中照準 &nbsp;&nbsp; 日本経済新聞",
+        "source": "日本経済新聞",
+        "sourceType": "google",
+        "title": "トヨタ、新型レクサスで狙う「EV全方位」 高級3列SUVで米中照準 - 日本経済新聞"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQa3B5VE5FRmZLVTNIUFFoVzEtNW85d1hYRzMxTU5lRVprS3owenFBS0RhZmR3WWd1ZkxoQnJlRm9fYk0tTmZMSndpb2tZN2MzM1RTbjR6WmtYcmpTTHBWMzEyTXZ1R3ZuaEpFZ2oxcnQtS0NUYW9KWVUtRjZ0MmdqOEpIelFXQUdzaFFhSXdfUVRncHdUNFdhaDlnbVBxcERnMUNZ0gGjAUFVX3lxTFBrcHlUTkVGZktVM0hQUWhXMS01bzl3WFhHMzFNTmVFWmtLejB6cUFLRGFmZHdZZ3VmTGhCcmVGb19iTS1OZkxKd2lva1k3YzMzVFNuNHpaa1hyalNMcFYzMTJNdnVHdm5oSkVnajFydC1LQ1Rhb0pZVS1GNnQyZ2o4Skh6UVdBR3NoUWFJd19RVGdwd1Q0V2FoOWdtUHFwRGcxQ1k?oc=5",
+        "publishedAt": "Wed, 06 May 2026 03:19:18 GMT",
+        "snippet": "トヨタ自動車（東証:7203）の最近の株価引き下げ後を再評価する時か &nbsp;&nbsp; simplywall.st",
+        "source": "simplywall.st",
+        "sourceType": "google",
+        "title": "トヨタ自動車（東証:7203）の最近の株価引き下げ後を再評価する時か - simplywall.st"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPSDQ5eEhqSFI5MWVDUDllR05uN1pFSmU3ZXlUX1VVbVhscTRsZGJ0SUMxbVZ5RVlQQ0RXU0tyNHVVSDZuNEloQ3hxazQ0dlJEX0tUVnE4RS1wRHlzekJEQU8zUERoWVREZWVVU0VwT2prYW90ck1ONzZjTURBbENySUhSTVJwR3NKWWRHUkF3T0FJN1hLYjNoZDFwbUthQ1hlUllr0gGjAUFVX3lxTE9INDl4SGpIUjkxZUNQOWVHTm43WkVKZTdleVRfVVVtWGxxNGxkYnRJQzFtVnlFWVBDRFdTS3I0dVVINm40SWhDeHFrNDR2UkRfS1RWcThFLXBEeXN6QkRBTzNQRGhZVERlZVVTRXBPamthb3RyTU43NmNNREFsQ3JJSFJNUnBHc0pZZEdSQXdPQUk3WEtiM2hkMXBtS2FDWGVSWWs?oc=5",
+        "publishedAt": "Sun, 03 May 2026 03:03:13 GMT",
+        "snippet": "トヨタ（東証：7203）のインド工場拡張と燃料電池トラック・パートナーシップに対する投資家の反応 &nbsp;&nbsp; simplywall.st",
+        "source": "simplywall.st",
+        "sourceType": "google",
+        "title": "トヨタ（東証：7203）のインド工場拡張と燃料電池トラック・パートナーシップに対する投資家の反応 - simplywall.st"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBtNDZQRDZaNFNFOS1QX2dzRFBDdWtDeUpjQ1p3QUJuMXVsOXViNHJxUzh3NjFsNEdLQkJpSmRsQk53djRZTUtpT2g2SEM0VlBXZDFybEJMd1ZzY1prYm5fMEgxUHpVcS1DdkJBVG4tQ3NrdW53VFNaUDFWTk84dw?oc=5",
+        "publishedAt": "Fri, 01 May 2026 20:00:00 GMT",
+        "snippet": "中東情勢悪化でどうなるトヨタ決算 市場は減産リスクを警戒 &nbsp;&nbsp; 日本経済新聞",
+        "source": "日本経済新聞",
+        "sourceType": "google",
+        "title": "中東情勢悪化でどうなるトヨタ決算 市場は減産リスクを警戒 - 日本経済新聞"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBpZ2J2S1l0VUNRdTQxb1BsNlRoTnVVR0JTUXhXZ2hodFlUdnJ2M1RpRld4MHNvV3lfa1piNWFZRDh0dE9wNHlhd3pKOFlSZktETXh1WWQyVG4zUQ?oc=5",
+        "publishedAt": "Fri, 01 May 2026 10:32:26 GMT",
+        "snippet": "トヨタ自動車(株)【7203】：株価チャート &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "google",
+        "title": "トヨタ自動車(株)【7203】：株価チャート - Yahoo!ファイナンス"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5HN0FfRUkwaDBoM1BTTk1QZFM2QzVvTHJyTDMyVWI3eEFyUXpQY3EwNUdmZ1RmOWNDUC01UkQ5OE9CZ1ZaY0lJMWtneWlUbWtyeGluSTEzbDA2WndkNkdN?oc=5",
+        "publishedAt": "Fri, 01 May 2026 06:53:11 GMT",
+        "snippet": "トヨタ自動車(株)【7203】：今の株価の理由は？値動きの背景をAIが解説 &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "google",
+        "title": "トヨタ自動車(株)【7203】：今の株価の理由は？値動きの背景をAIが解説 - Yahoo!ファイナンス"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5XaWZPaDQ1RTVkaXlrYVJWYXVwVmlTTTFmX2EzeGJNXzBWQ1pZV3BJWHpoZUZqRURsRjA0aXdHcmhfbjBJSkhHN2dXbDF6TzZPQzB6R3Vadw?oc=5",
+        "publishedAt": "Fri, 01 May 2026 01:15:19 GMT",
+        "snippet": "トヨタなど自動車株が下落､円相場急騰を売り材料視 &nbsp;&nbsp; 四季報オンライン",
+        "source": "四季報オンライン",
+        "sourceType": "google",
+        "title": "トヨタなど自動車株が下落､円相場急騰を売り材料視 - 四季報オンライン"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE0tcktCby1FM3d3bDZzWWNKVlpzcmZLa1pnNU1jOEM4NGNHeTV2bmtzUXhxMFI5REl5VEFBSVBBWmVXS2FKN09yTjZGcVRNdUtWZW1xeA?oc=5",
+        "publishedAt": "Fri, 01 May 2026 00:27:00 GMT",
+        "snippet": "トヨタ自動車、インドに3工場新設 アフリカ・中東に輸出する拠点に &nbsp;&nbsp; 日経CNBC online",
+        "source": "日経CNBC online",
+        "sourceType": "google",
+        "title": "トヨタ自動車、インドに3工場新設 アフリカ・中東に輸出する拠点に - 日経CNBC online"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1fcFNGeDh5NWZCUDk5Z0J2Z290N1VVaEZmVDF6Zng0dmNtQ19fTXJ6VkJCUVc2ci1PV3RVZ0lEaFY3YzA4ZWc3UWxJclZoUGo3RDRuUW5VbnhpZGw0TVhTYVpTMnpTZDBRTjFMLQ?oc=5",
+        "publishedAt": "Tue, 28 Apr 2026 07:51:29 GMT",
+        "snippet": "トヨタ自動車[7203]：公開買付報告書 (有価証券報告書) ：日経会社情報DIGITAL &nbsp;&nbsp; 日本経済新聞",
+        "source": "日本経済新聞",
+        "sourceType": "google",
+        "title": "トヨタ自動車[7203]：公開買付報告書 (有価証券報告書) ：日経会社情報DIGITAL - 日本経済新聞"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQNzZKNE10dUNhT2lkc3phTE5xUlNGYmJRYTdadkRneHNnUTA0bkJwTGY1Z3F5VGpRaDRNd0dHZk9MUHBPa3Y2QXE3MHBVWFB6aXItZkxvcVJmZ25KOGZRYk96ekh0NEVFY2JSZTEwN2dxczZGb19HM0JyOUVEY3hNQnhXXzM4a2lPM2g4cVBZczg0TnZPUThsQTJud0p2TlFPWFFZ0gGjAUFVX3lxTFA3Nko0TXR1Q2FPaWRzemFMTnFSU0ZiYlFhN1p2RGd4c2dRMDRuQnBMZjVncXlUalFoNE13R0dmT0xQcE9rdjZBcTcwcFVYUHppci1mTG9xUmZnbko4ZlFiT3p6SHQ0RUVjYlJlMTA3Z3FzNkZvX0czQnI5RURjeE1CeFdfMzhraU8zaDhxUFlzODROdk9ROGxBMm53SnZOUU9YUVk?oc=5",
+        "publishedAt": "Tue, 28 Apr 2026 00:58:26 GMT",
+        "snippet": "トヨタ自動車（東証:7203）は、最近の株価の引き下げ後、今魅力的ですか？ &nbsp;&nbsp; simplywall.st",
+        "source": "simplywall.st",
+        "sourceType": "google",
+        "title": "トヨタ自動車（東証:7203）は、最近の株価の引き下げ後、今魅力的ですか？ - simplywall.st"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9xWTgzV191M2FaMGU2LUp6aWdfNks4bzRiay1KemE4QTdEVW5iSnNjWWZ0TDRmeElGczkwVDZ0OWNsXzA4WmJtTUNseHZuWmdKRU9YNlpYNA?oc=5",
+        "publishedAt": "Mon, 27 Apr 2026 07:00:00 GMT",
+        "snippet": "トヨタ自動車（7203）2025年度 販売･生産･輸出実績 &nbsp;&nbsp; 四季報オンライン",
+        "source": "四季報オンライン",
+        "sourceType": "google",
+        "title": "トヨタ自動車（7203）2025年度 販売･生産･輸出実績 - 四季報オンライン"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5NRllqV1ZMa3p1eEtpSkFuR01kVUhkTzhOejBFa0JaeExyZ0UyY3RXSkVrb0RYazZxMHEwalpzVzc1YlNrUGMtR0VtM096cXUwMWUwZW5nUjZCd3VHY01Xc28taFgtbWNkVGtQUjdDLWlreEhHOWtiaUt5emFMSWc?oc=5",
+        "publishedAt": "Mon, 27 Apr 2026 07:00:00 GMT",
+        "snippet": "東京海上、トヨタへの出向者が16～24年に情報持ち出し（時事通信） &nbsp;&nbsp; Yahoo!ニュース",
+        "source": "Yahoo!ニュース",
+        "sourceType": "google",
+        "title": "東京海上、トヨタへの出向者が16～24年に情報持ち出し（時事通信） - Yahoo!ニュース"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9nNFBYbDlLWXBNNFB2eW1IUGZOSFhjRGtkWXMyRE1wTFRIc1lsMTBqelc4dS1uM3VxOFJxby16ZVkxVlFELVB0Z0doTUFyRVlxeHhGVUhTWnJ1V2xtUWtkTHBmSGpWUTIyVndWQXNlRmdXYnU3aHpXay1hTndLT0k?oc=5",
+        "publishedAt": "Thu, 23 Apr 2026 07:00:00 GMT",
+        "snippet": "トヨタ、保険会社の出向者が16～25年に情報持ち出し（時事通信） &nbsp;&nbsp; Yahoo!ニュース",
+        "source": "Yahoo!ニュース",
+        "sourceType": "google",
+        "title": "トヨタ、保険会社の出向者が16～25年に情報持ち出し（時事通信） - Yahoo!ニュース"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9zQ2c2U2w3bjVxd1ZPdHZoT2UwNTI4M3BPYVRaaEpRNmY2YXhyZXRtTXNNTEF1OXVEZ0pVQzVkcmF5Yk9TR01LQkVieHFHUTg0SUJqQ0x4b09NWEd3Q1d4SUF1RmlJdF9wa0ZodlV2TzNhNV8zTHh0R2h2aWoyXzQ?oc=5",
+        "publishedAt": "Thu, 23 Apr 2026 07:00:00 GMT",
+        "snippet": "損保大手の複数出向者、16年からトヨタの情報持ち出し（時事通信） &nbsp;&nbsp; Yahoo!ニュース",
+        "source": "Yahoo!ニュース",
+        "sourceType": "google",
+        "title": "損保大手の複数出向者、16年からトヨタの情報持ち出し（時事通信） - Yahoo!ニュース"
+      }
+    ],
+    "elapsed_ms": 1579.1,
+    "status": 200
+  }
+}

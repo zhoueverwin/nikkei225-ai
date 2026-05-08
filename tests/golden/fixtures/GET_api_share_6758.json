@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/share/6758"
+  },
+  "response": {
+    "body": {
+      "code": "6758",
+      "metrics": [
+        {
+          "change": "+3.5%",
+          "name": "収益",
+          "value": "5.73兆円"
+        },
+        {
+          "change": "+20.4%",
+          "name": "税引前利益",
+          "value": "7,689億円"
+        },
+        {
+          "change": "+14.5%",
+          "name": "最終利益",
+          "value": "5,812億円"
+        }
+      ],
+      "name": "ソニーグループ",
+      "ogp": {
+        "description": "ソニーグループの最新決算をAIが分析",
+        "title": "ソニーグループ(6758) — AI決算分析 | Nikkei225 AI"
+      },
+      "sector": "電気機器",
+      "signal": "positive",
+      "signalLabel": "positive",
+      "signalScore": 14,
+      "summary": ""
+    },
+    "elapsed_ms": 89.3,
+    "status": 200
+  }
+}

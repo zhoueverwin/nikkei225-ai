@@ -1,0 +1,25 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/agents/rapid-rating/7203"
+  },
+  "response": {
+    "body": {
+      "code": "7203",
+      "content": {
+        "executive_summary": "Rating: MIXED. Not logged in · Please run /login",
+        "key_findings": [],
+        "raw_text": "Not logged in · Please run /login",
+        "themes": [
+          "full_analysis"
+        ]
+      },
+      "fiscal_period": "2026年3月期 Q2",
+      "generated_at": "<masked>",
+      "memo_id": "<uuid>"
+    },
+    "elapsed_ms": 14.1,
+    "status": 200
+  }
+}

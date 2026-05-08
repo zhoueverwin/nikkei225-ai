@@ -1,0 +1,67 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/company/9984/business-overview"
+  },
+  "response": {
+    "body": {
+      "code": "9984",
+      "description": "当期末において、ソフトバンクグループ㈱および関係会社において営まれている事業の内容は以下の通りです。当期末現在、「持株会社投資事業」、「ソフトバンク・ビジョン・ファンド事業」、「ソフトバンク事業」、「アーム事業」の４つを報告セグメントとしています。 セグメント名称主な事業の内容主な会社報告セグメント   持株会社投資事業・ソフトバンクグループ㈱およびその子会社による投資事業 ソフトバンクグループ㈱SoftBank Group Capital Limitedソフトバンクグループジャパン㈱ソフトバンクグループオーバーシーズ合同会社SB Northstar LP  ソフトバンク・ビジョン・ファンド事業・SVF１、SVF２およびLatAmファンドによる投資事業SB Investment Advisers (UK) LimitedSoftBank Vision Fund L.P.SB Global Advisers LimitedSoftBank Vision Fund II-2 L.P.SBLA Latin America Fund LLC  ソフトバンク事業・コンシューマ事業：個人顧客を対象とした日本国内でのモバイルサービスの提供、携帯端末の販売、ブロードバンドサービスの提供・エンタープライズ事業：法人顧客を対象とした日本国内でのモバイルサービスやソリューションサービスの提供・ディストリビューション事業：法人顧客を対象としたICTサービス商材の提供、個人顧客を対象とした通信端末関連商品・IoT機器の提供・メディア・EC事業：メディア・広告やコマースサービスの提供・ファイナンス事業：決済、金融サービスの提供 ソフトバンク㈱LINEヤフー㈱PayPay㈱ アーム事業・半導体のIPおよび関連テクノロジーのデザイン・ソフトウエアツールの販売および関連サービスの提供 Arm",
+      "has_segment_financials": false,
+      "name": "ソフトバンクグループ",
+      "profit_history": [
+        {
+          "value": 4987962000000.0,
+          "years_ago": 4
+        },
+        {
+          "value": -1708029000000.0,
+          "years_ago": 3
+        },
+        {
+          "value": -970144000000.0,
+          "years_ago": 2
+        },
+        {
+          "value": -227646000000.0,
+          "years_ago": 1
+        },
+        {
+          "value": 1153332000000.0,
+          "years_ago": 0
+        }
+      ],
+      "revenue_history": [
+        {
+          "value": 5628167000000.0,
+          "years_ago": 4
+        },
+        {
+          "value": 6221534000000.0,
+          "years_ago": 3
+        },
+        {
+          "value": 6570439000000.0,
+          "years_ago": 2
+        },
+        {
+          "value": 6756500000000.0,
+          "years_ago": 1
+        },
+        {
+          "value": 7243752000000.0,
+          "years_ago": 0
+        }
+      ],
+      "sector": "情報・通信業",
+      "segments": [],
+      "source": {
+        "filing_date": "2025-06-26",
+        "title": "有価証券報告書－第45期(2024/04/01－2025/03/31)"
+      }
+    },
+    "elapsed_ms": 196.6,
+    "status": 200
+  }
+}

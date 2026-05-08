@@ -1,0 +1,133 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/news/8306"
+  },
+  "response": {
+    "body": [
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxORF9tYUQ5a1lENU1TSmEtZkR0OWNXamh2QXpGNU5XUDlBQzRDcUY5QzFlOW5pTlZ2SDhXOEhFQ2JaWUxxV2RlcnJKcG5aNjdINlFBd1JKcUdkSU9ndm5MY2xKSlI3VnFFX0tSMWYwNndMeG9CT1k3TkR4cDd0c0xyQUJzSFd5Nk0?oc=5",
+        "publishedAt": "Thu, 07 May 2026 07:38:00 GMT",
+        "snippet": "三菱UFJ、米グーグルと提携＝AIエージェントで個人金融強化(時事通信) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "google",
+        "title": "三菱UFJ、米グーグルと提携＝AIエージェントで個人金融強化(時事通信) - Yahoo!ファイナンス"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxORF9tYUQ5a1lENU1TSmEtZkR0OWNXamh2QXpGNU5XUDlBQzRDcUY5QzFlOW5pTlZ2SDhXOEhFQ2JaWUxxV2RlcnJKcG5aNjdINlFBd1JKcUdkSU9ndm5MY2xKSlI3VnFFX0tSMWYwNndMeG9CT1k3TkR4cDd0c0xyQUJzSFd5Nk0?oc=5",
+        "publishedAt": "Thu, 07 May 2026 07:38:00 GMT",
+        "snippet": "三菱UFJ、米グーグルと提携＝AIエージェントで個人金融強化(時事通信) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "三菱UFJ、米グーグルと提携＝AIエージェントで個人金融強化(時事通信)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPUGx4MW5iaGtGNmVienBjc2V3ZzVQN0xJd2w3OXkxNkFzV09FYjU5WVNXZjZ0UkUzU0FKX3lKOXJnZ3puRWhhZ1N3YWd0aWpmcGJuRDhMWHdOelc2ZEdVYmlCaFN3djJXVVdLTHR5dS1vUTFQRmxZWHpFNnprZzVmUUg0RkIwS2lDNmNYbXdwS3ZDZHF4dGFtWFFGNXR6NnBUcFhlSVFkVWM?oc=5",
+        "publishedAt": "Thu, 07 May 2026 06:02:00 GMT",
+        "snippet": "三菱UFJ、GoogleとAI利用で戦略提携 個人向け金融で顧客囲い込み &nbsp;&nbsp; 日本経済新聞",
+        "source": "日本経済新聞",
+        "sourceType": "google",
+        "title": "三菱UFJ、GoogleとAI利用で戦略提携 個人向け金融で顧客囲い込み - 日本経済新聞"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOaUdQbDFKZmRCWndMbHlUeEh4ckwzUUE4Nk10NkExZTVublNxT2dnV3pzS1FOelBBSXphc1VVNzB1RWh0aHo0bDdwdzB1ZlVxSW1UQTVQdnlpc2hFZVkyX2hHVWpyQUszTmV3VmVXcDlqeDZpZDBvbFh5S3M5WXJ0eDk0TjVNYjNOeUJFMVhrUUNCWFdEaHFUcTBUUlFuZjlpT0l0amxwUEg?oc=5",
+        "publishedAt": "Thu, 07 May 2026 06:00:00 GMT",
+        "snippet": "今夜のNEXT 日経平均初の一時6万3000円台、持続力は？ &nbsp;&nbsp; 日本経済新聞",
+        "source": "日本経済新聞",
+        "sourceType": "google",
+        "title": "今夜のNEXT 日経平均初の一時6万3000円台、持続力は？ - 日本経済新聞"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9oczNqeE1lMzlMeGFTaXN6bDl2aU5iajB3TVk0eU1rSWdFbEROM0Mxd3pZa1F2RU00QkJ5NGk2ZWdsT29oS3prTktvSk1MMFN5UXZNdXM4YVFfVkUx?oc=5",
+        "publishedAt": "Thu, 07 May 2026 05:36:36 GMT",
+        "snippet": "Ｆｉｎａｔｅｘｔ－大幅に4日続伸 三菱ＵＦＪ銀行に同社ツールを提供開始 | 個別記事 | ニュース &nbsp;&nbsp; トレーダーズ・ウェブ",
+        "source": "トレーダーズ・ウェブ",
+        "sourceType": "google",
+        "title": "Ｆｉｎａｔｅｘｔ－大幅に4日続伸 三菱ＵＦＪ銀行に同社ツールを提供開始 | 個別記事 | ニュース - トレーダーズ・ウェブ"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQc2sxNlZBTmZacUdlWGVaSHZKbVdKTUlJSW9pX0Zkd0VXT2FzV0RnN0t0UHFQV2lPNnVNaUl6T0FLUjMxa0sxbFNKOUk4TFpVZFF4ZENEdERzWjBjYlRUS3JwaWotM05CVkxmY2xLVTdsMV9TdVRmVGdTaHYtLWgtRUl0SDdDbGs?oc=5",
+        "publishedAt": "Thu, 07 May 2026 05:26:00 GMT",
+        "snippet": "Ｆｉｎａｔｅｘｔ－大幅に4日続伸 三菱ＵＦＪ銀行に同社ツールを提供開始(トレーダーズ・ウェブ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "Ｆｉｎａｔｅｘｔ－大幅に4日続伸 三菱ＵＦＪ銀行に同社ツールを提供開始(トレーダーズ・ウェブ)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQTXpvRGJxTVZsMHl6SXc3cXBjX3ktT2ZNOEFYSkxyVnpwRmtRVFBqRDlZSlpyN1BRTk1XRlRYTTVxRHN3RXRPSDJ0NG9HcU1pVjRoamNaWmdoQjBkZEZsT3pUb3Zudl8ybnVuSTIwbE9aYkZFT0R4QjUxdEU1UGFrV1BGb0dWUWs?oc=5",
+        "publishedAt": "Thu, 07 May 2026 03:23:00 GMT",
+        "snippet": "マーケット早耳情報＝主な後場寄り前成り行き注文状況（１）トヨタ、ＥＮＥＯＳ、ソフバンＧなど(ウエルスアドバイザー) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "マーケット早耳情報＝主な後場寄り前成り行き注文状況（１）トヨタ、ＥＮＥＯＳ、ソフバンＧなど(ウエルスアドバイザー)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxObFUxWXVnVUNCTDFCYzdPNTRIUEFXbUhIUVhyanpoWjU4VGUtcm5kZnZ3RFF0eUowS3lKaVpoS2NRZDl2eVlPbEpJSTN2aGJqeThwRVhSSDRQOGFzdEgtc1hEV1BnSDlWLWo5SC1LNl9TbXZYX3NKUnNsRGdfS0FILXpwT3VYTG8?oc=5",
+        "publishedAt": "Thu, 07 May 2026 02:45:00 GMT",
+        "snippet": "本日の【25日線｜上抜き／下抜き】前場 上抜け＝ 492 銘柄 下抜け＝ 121 銘柄 (5月7日)(株探ニュース) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "本日の【25日線｜上抜き／下抜き】前場 上抜け＝ 492 銘柄 下抜け＝ 121 銘柄 (5月7日)(株探ニュース)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOR2tYWEpnR1gtUldzVF9XVFBuLThFVEsxOVNrM3ZBajNmeE5aQzZfOGx1TEhEbHEyWW9lY1NzOVRPQlB3aVFiSGY5RUs0R05oNnZGWXJHSW1jSjI2ci0teFRSNElfTEZjWFZUaFM2U1BPb2k2NXMtc1U2OFdtcEZxejFBMVRrWDg?oc=5",
+        "publishedAt": "Thu, 07 May 2026 02:45:00 GMT",
+        "snippet": "本日の【均衡表 《雲》｜上抜け／下抜け】前場 上抜け＝ 201 銘柄 下抜け＝ 73 銘柄 (5月7日)(株探ニュース) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "本日の【均衡表 《雲》｜上抜け／下抜け】前場 上抜け＝ 201 銘柄 下抜け＝ 73 銘柄 (5月7日)(株探ニュース)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdlBES3JqYkpmUFdReThUVUVKMXgyLVN2SmU0WEs1TXNQX2JaQzFISzduMHJCdkJzMTY0YjVRcFA2MU0xanMyWWM1RFgyNHVtRV9LcElOTHBSY2RMZHhMaWRVMUY4TEhwVjFKbGNFcXBtWGNtWFE2Ymxtd1o0NlZlS1hfMmE1VUE?oc=5",
+        "publishedAt": "Thu, 07 May 2026 02:45:00 GMT",
+        "snippet": "本日の【均衡表｜3役好転／逆転】前場 好転＝ 144 銘柄 逆転＝ 70 銘柄 (5月7日)(株探ニュース) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "本日の【均衡表｜3役好転／逆転】前場 好転＝ 144 銘柄 逆転＝ 70 銘柄 (5月7日)(株探ニュース)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOM1RlTFZGZU5LRVNCci1tdXFBT2NZOXpjeHppYVZjMlFJZUhnSUtyVHZObmlvT05fTDk0TkdWUjlmdVV0aTNHQ2t6b2hfRFhJRkE4QmZScDY5U05zLVhKTVJJR2Fvdk1oaDZBajdNY1d4TFN4ZjRodUg4RlpvNU5oOHlSSmRNRWM?oc=5",
+        "publishedAt": "Wed, 06 May 2026 23:55:00 GMT",
+        "snippet": "マーケット早耳情報＝主な前場寄り前成り行き注文状況（１）トヨタ、三菱ＵＦＪ、ソフバンＧなど(ウエルスアドバイザー) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "マーケット早耳情報＝主な前場寄り前成り行き注文状況（１）トヨタ、三菱ＵＦＪ、ソフバンＧなど(ウエルスアドバイザー)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPcW9XdkI1Ulp0QjNISVpCMzA4WG9rVGJ3Rmx4Sm5nazdUV0t4SXNtNlg5SVNRMkpJZ21QNHVvdTNtRnJDdF8tUC1VM1F0VXByYW5ndTBnQ1p0MmlmWERIdmNkSlhLUm45d0JLbFBvd3g4UG1GZi1IMHRBWFRxazhRZGR3eUZuY0E?oc=5",
+        "publishedAt": "Wed, 06 May 2026 23:04:00 GMT",
+        "snippet": "米国株式市場は続伸、ハイテクやイラン和平合意期待が主導／海外市場動向(フィスコ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "米国株式市場は続伸、ハイテクやイラン和平合意期待が主導／海外市場動向(フィスコ)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5oOEVfei15WUY2QWtjMVMxVUVEQVl6UmVSVWI5bnRiZ1RLYkp2eTFCTU8zeGZralNSd2JiLXJSZzE0MkRBcTBEUnpTcnMxcnozSnhJeEdmdlo?oc=5",
+        "publishedAt": "Wed, 06 May 2026 03:42:57 GMT",
+        "snippet": "(株)三菱ＵＦＪフィナンシャル・グループ【8306】：株つぶやき &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "google",
+        "title": "(株)三菱ＵＦＪフィナンシャル・グループ【8306】：株つぶやき - Yahoo!ファイナンス"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdjhrcFN0MFY0R1F6Ukc0SnlUOHV4SUNxTl9zaVhIaWx1NEVOZ3pOZHJ2UFZXTW5lRTBTdTY3ZlR4aHRIem5SZmkwRl9ybEZiVFROLWMxdmZDamliNWVEV082cnpYTEJFdzlucExaZG94WW9OSG04WFVIMVBTd3VuWVJJazJWdXc?oc=5",
+        "publishedAt": "Tue, 05 May 2026 22:52:00 GMT",
+        "snippet": "米国株式市場は反発、イラン停戦維持を好感／海外市場動向(フィスコ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "米国株式市場は反発、イラン停戦維持を好感／海外市場動向(フィスコ)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNdEV5Mzllai1reUJyb3c3MDNCSHRTRFhnTXVQenZaTVU1bXpadTIyUzlNeTFkei1SbmlwcDh2dENES1R6M0l0ekUzY3dZSU9Ycy0zZFFoVXZyRHl6Q0pkdzRkZHJDU1l4UEI0M1E1dlZUMGI3ZkN0azFuYlNtYjdXdmptcjFqMzQ?oc=5",
+        "publishedAt": "Mon, 04 May 2026 22:54:00 GMT",
+        "snippet": "米国株式市場は下落、イラン情勢の悪化を警戒／海外市場動向(フィスコ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "米国株式市場は下落、イラン情勢の悪化を警戒／海外市場動向(フィスコ)"
+      }
+    ],
+    "elapsed_ms": 1937.3,
+    "status": 200
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/share/9984"
+  },
+  "response": {
+    "body": {
+      "code": "9984",
+      "metrics": [
+        {
+          "change": "+7.7%",
+          "name": "収益",
+          "value": "3.74兆円"
+        },
+        {
+          "change": "+152.3%",
+          "name": "税引前利益",
+          "value": "3.69兆円"
+        },
+        {
+          "change": "+190.9%",
+          "name": "最終利益",
+          "value": "2.92兆円"
+        }
+      ],
+      "name": "ソフトバンクグループ",
+      "ogp": {
+        "description": "ソフトバンクグループの最新決算をAIが分析",
+        "title": "ソフトバンクグループ(9984) — AI決算分析 | Nikkei225 AI"
+      },
+      "sector": "情報・通信業",
+      "signal": "very_positive",
+      "signalLabel": "very_positive",
+      "signalScore": 100,
+      "summary": ""
+    },
+    "elapsed_ms": 2.4,
+    "status": 200
+  }
+}

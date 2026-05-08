@@ -1,0 +1,20 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {
+      "q": "トヨタ"
+    },
+    "path": "/api/search"
+  },
+  "response": {
+    "body": [
+      {
+        "code": "7203",
+        "name": "トヨタ自動車",
+        "sector": "輸送用機器"
+      }
+    ],
+    "elapsed_ms": 79.0,
+    "status": 200
+  }
+}

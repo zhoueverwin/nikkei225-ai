@@ -121,7 +121,7 @@ app.add_middleware(
 from auth.routes import router as auth_router  # noqa: E402
 from auth.billing import router as billing_router  # noqa: E402
 from auth.deps import (  # noqa: E402
-    require_admin, get_current_user, require_tier, enforce_quota, record_usage,
+    require_admin, require_user, get_current_user, require_tier, enforce_quota, record_usage,
 )
 from auth.audit import log_delivery  # noqa: E402
 from auth.tiers import TIER_LIMITS, CHAT_TOOL_ITERATIONS  # noqa: E402
@@ -202,7 +202,11 @@ _INDEX_CONFIG = [
 
 
 def _fetch_index_cached(symbol: str, period: str = "3mo") -> dict | None:
-    """Fetch yfinance data for an index symbol with in-memory caching."""
+    """Fetch yfinance data for an index symbol with in-memory caching.
+
+    Negative results (delisted symbols, network errors) are cached too so we
+    don't retry yfinance every page load — that was a 1-2s tax on /api/market.
+    """
     import time as _time
     key = f"{symbol}:{period}"
     now = _time.time()
@@ -215,6 +219,7 @@ def _fetch_index_cached(symbol: str, period: str = "3mo") -> dict | None:
         t = yf.Ticker(symbol)
         df = t.history(period=period)
         if len(df) < 2:
+            _INDEX_CACHE[key] = (now + _INDEX_CACHE_TTL, None)
             return None
         bars = []
         for dt, row in df.iterrows():
@@ -243,6 +248,7 @@ def _fetch_index_cached(symbol: str, period: str = "3mo") -> dict | None:
         return payload
     except Exception as e:
         print(f"[index fetch] {symbol} failed: {e}")
+        _INDEX_CACHE[key] = (now + _INDEX_CACHE_TTL, None)
         return None
 
 
@@ -364,24 +370,89 @@ _MARKET_CAPS_CACHE: dict[str, int] | None = None
 
 
 def _load_market_caps() -> dict[str, int]:
-    """Load pre-fetched market caps from data/market_caps.json.
+    """Load pre-fetched market caps from the market_caps table.
 
     Populated by a sync script that calls yfinance fast_info nightly.
-    Falls back to {} if the file is missing — treemap then uses turnover
-    as the size proxy for affected companies."""
+    Falls back to {} on error — treemap then uses turnover as the size proxy."""
     global _MARKET_CAPS_CACHE
     if _MARKET_CAPS_CACHE is not None:
         return _MARKET_CAPS_CACHE
     try:
-        p = Path(__file__).parent / "data" / "market_caps.json"
-        if p.exists():
-            blob = json.loads(p.read_text())
-            _MARKET_CAPS_CACHE = {k: int(v) for k, v in (blob.get("caps") or {}).items()}
-        else:
-            _MARKET_CAPS_CACHE = {}
+        conn = get_connection()
+        rows = conn.execute("SELECT company_id, market_cap_jpy FROM market_caps").fetchall()
+        conn.close()
+        _MARKET_CAPS_CACHE = {r["company_id"]: int(r["market_cap_jpy"]) for r in rows}
     except Exception:
         _MARKET_CAPS_CACHE = {}
     return _MARKET_CAPS_CACHE
+
+
+# ---------------------------------------------------------------------------
+# /api/stock/{code}/live — live ticker price for a single stock
+# ---------------------------------------------------------------------------
+# Per-request fetch of yfinance.fast_info, cached 60s in memory. Frontend polls
+# every 30-60s while the stock detail tab is visible.
+#
+# Rate-bound by user activity, not stock count: 50 active users browsing
+# different stocks ≈ 200 calls/hour, well under yfinance's ~2k/hr unofficial cap.
+# Falls back to last DB close on yfinance failure.
+
+_LIVE_PRICE_CACHE: dict[str, tuple[float, dict]] = {}  # code -> (expires_at, data)
+_LIVE_PRICE_CACHE_TTL = 60  # seconds
+
+
+@app.get("/api/stock/{code}/live")
+async def stock_live_price(code: str):
+    import time as _time
+
+    now = _time.time()
+    cached = _LIVE_PRICE_CACHE.get(code)
+    if cached and cached[0] > now:
+        return cached[1]
+
+    try:
+        import yfinance as yf
+        info = yf.Ticker(f"{code}.T").fast_info
+        last = float(info.last_price) if info.last_price is not None else None
+        prev = float(info.previous_close) if info.previous_close is not None else None
+        if last is None or prev is None or prev == 0:
+            raise ValueError("missing price fields")
+        change = last - prev
+        change_pct = (last / prev - 1) * 100
+        data = {
+            "code": code,
+            "price": round(last, 2),
+            "previous_close": round(prev, 2),
+            "change": round(change, 2),
+            "change_pct": round(change_pct, 2),
+            "positive": change >= 0,
+            "as_of": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "stale": False,
+        }
+        _LIVE_PRICE_CACHE[code] = (now + _LIVE_PRICE_CACHE_TTL, data)
+        return data
+    except Exception:
+        # Fall back to most recent DB close — better than 500.
+        conn = get_connection()
+        try:
+            row = conn.execute(
+                "SELECT date, close FROM stock_prices WHERE company_id = ? ORDER BY date DESC LIMIT 1",
+                (code,),
+            ).fetchone()
+        finally:
+            conn.close()
+        if row:
+            return {
+                "code": code,
+                "price": row["close"],
+                "previous_close": None,
+                "change": None,
+                "change_pct": None,
+                "positive": None,
+                "as_of": str(row["date"]),
+                "stale": True,
+            }
+        raise HTTPException(404, f"No price data for {code}")
 
 
 @app.get("/api/market/treemap")
@@ -440,14 +511,28 @@ async def market_treemap():
             except Exception:
                 pass
 
+        # ONE batched query for all 225 companies' last 25 trading days each.
+        # Pre-filter on date to use the (company_id, date) index efficiently —
+        # window function over 1.37M unfiltered rows was 3s on Postgres.
+        prices_rows = conn.execute(
+            """WITH ranked AS (
+                  SELECT company_id, date, close, volume,
+                         ROW_NUMBER() OVER (PARTITION BY company_id ORDER BY date DESC) AS rn
+                  FROM stock_prices
+                  WHERE company_id IN (SELECT id FROM companies WHERE is_nikkei225 = 1)
+                    AND date >= date('now', '-60 days')
+               )
+               SELECT company_id, date, close, volume
+               FROM ranked WHERE rn <= 25
+               ORDER BY company_id, date DESC"""
+        ).fetchall()
+        prices_by_code: dict[str, list] = {}
+        for r in prices_rows:
+            prices_by_code.setdefault(r["company_id"], []).append(r)
+
         for row in base:
             code = row["code"]
-            prices = conn.execute(
-                """SELECT date, close, volume FROM stock_prices
-                   WHERE company_id = ?
-                   ORDER BY date DESC LIMIT 25""",
-                (code,),
-            ).fetchall()
+            prices = prices_by_code.get(code, [])
             if len(prices) < 2:
                 continue
 
@@ -500,20 +585,25 @@ async def index_breadth(symbol: str):
 
     conn = get_connection()
     try:
-        # Nikkei 225 constituents
-        codes = [r["id"] for r in conn.execute(
-            "SELECT id FROM companies WHERE is_nikkei225 = 1",
-        ).fetchall()]
-
-        # Preload last 270 trading days of prices per company (enough for 52w high/low)
+        # ONE batched query: last 270 trading days for all 225 Nikkei companies.
+        # Pre-filter on date so the (company_id, date) index can range-scan instead
+        # of sorting all 1.37M rows.
+        rows = conn.execute(
+            """WITH ranked AS (
+                  SELECT company_id, date, close,
+                         ROW_NUMBER() OVER (PARTITION BY company_id ORDER BY date DESC) AS rn
+                  FROM stock_prices
+                  WHERE company_id IN (SELECT id FROM companies WHERE is_nikkei225 = 1)
+                    AND date >= date('now', '-400 days')
+               )
+               SELECT company_id, date, close
+               FROM ranked WHERE rn <= 270
+               ORDER BY company_id, date DESC"""
+        ).fetchall()
         prices_by_code: dict[str, list] = {}
-        for code in codes:
-            rows = conn.execute(
-                "SELECT date, close FROM stock_prices WHERE company_id=? ORDER BY date DESC LIMIT 270",
-                (code,),
-            ).fetchall()
-            if rows:
-                prices_by_code[code] = rows  # descending by date
+        for r in rows:
+            prices_by_code.setdefault(r["company_id"], []).append(r)
+        codes = list(prices_by_code.keys())
 
         # Today's A/D
         advances = 0; declines = 0; unchanged = 0
@@ -748,27 +838,41 @@ def _fetch_jpx_flows() -> dict:
     if _JPX_FLOWS_CACHE and now < _JPX_FLOWS_CACHE_EXPIRES:
         return _JPX_FLOWS_CACHE
 
-    # Preferred path: read from the sync script's JSON output
-    flows_path = Path(__file__).parent / "data" / "jpx_flows.json"
-    if flows_path.exists():
-        try:
-            blob = json.loads(flows_path.read_text(encoding="utf-8"))
-            by_file = blob.get("by_file", {}) or {}
-            # Sort by file_id desc (filename encodes YYMMWW so alpha sort = chrono)
-            weeks_sorted = [v for _, v in sorted(by_file.items(), key=lambda kv: kv[0], reverse=True)]
-            # Shape each into {week, flows} (drop internal fields)
-            weeks = [{"week": w.get("week", ""), "flows": w.get("flows", {})} for w in weeks_sorted]
+    # Preferred path: read from the jpx_weekly_flows table.
+    try:
+        conn = get_connection()
+        rows = conn.execute(
+            """SELECT file_id, week_label, individual_oku, corporate_oku,
+                      trust_bank_oku, investment_trust_oku, foreign_oku, fetched_at
+               FROM jpx_weekly_flows
+               ORDER BY file_id DESC"""
+        ).fetchall()
+        conn.close()
+        if rows:
+            weeks = [
+                {
+                    "week": r["week_label"],
+                    "flows": {
+                        "individual": r["individual_oku"],
+                        "corporate": r["corporate_oku"],
+                        "trust_bank": r["trust_bank_oku"],
+                        "investment_trust": r["investment_trust_oku"],
+                        "foreign": r["foreign_oku"],
+                    },
+                }
+                for r in rows
+            ]
             result = {
                 "weeks": weeks,
                 "latest": weeks[0] if weeks else None,
-                "generated_at": blob.get("generated_at", ""),
-                "source": "jpx_flows.json",
+                "generated_at": str(rows[0]["fetched_at"]) if rows else "",
+                "source": "jpx_weekly_flows table",
             }
             _JPX_FLOWS_CACHE = result
-            _JPX_FLOWS_CACHE_EXPIRES = now + 600  # 10 min
+            _JPX_FLOWS_CACHE_EXPIRES = now + 600
             return result
-        except Exception as e:
-            print(f"[JPX] reading jpx_flows.json failed: {e}")
+    except Exception as e:
+        print(f"[JPX] reading jpx_weekly_flows failed: {e}")
 
     # Fallback: live scrape (first-time bootstrap, slow)
     print("[JPX] data/jpx_flows.json not found — live-scraping up to 8 weeks")
@@ -808,14 +912,46 @@ async def index_flows(symbol: str):
 
 @app.get("/api/market/gpif")
 async def market_gpif():
-    """GPIF quarterly portfolio allocation data."""
-    gpif_path = Path(__file__).parent / "data" / "gpif_portfolio.json"
-    if not gpif_path.exists():
-        raise HTTPException(503, "GPIF data not available — run fetch_gpif.py")
+    """GPIF quarterly portfolio allocation — latest + multi-quarter history.
+
+    Frontend expects: { latest: {...}, history: [{...}, ...] }.
+    """
+    conn = get_connection()
     try:
-        return json.loads(gpif_path.read_text(encoding="utf-8"))
-    except Exception as e:
-        raise HTTPException(500, f"Failed to read GPIF data: {e}")
+        rows = conn.execute(
+            """SELECT as_of, asset_class, aum_oku, aum_trillion,
+                      actual_pct, target_pct, deviation_pct,
+                      total_aum_trillion, quarterly_return_pct, source, fetched_at
+               FROM gpif_allocations
+               ORDER BY as_of DESC, asset_class"""
+        ).fetchall()
+    finally:
+        conn.close()
+    if not rows:
+        raise HTTPException(503, "GPIF data not available — run fetch_gpif.py")
+
+    # Group by quarter
+    quarters: dict[str, dict] = {}
+    for r in rows:
+        q = quarters.setdefault(r["as_of"], {
+            "as_of": r["as_of"],
+            "fetched_at": str(r["fetched_at"]) if r["fetched_at"] else None,
+            "total_aum_trillion": r["total_aum_trillion"],
+            "quarterly_return_pct": r["quarterly_return_pct"],
+            "source": r["source"],
+            "assets": {},
+        })
+        q["assets"][r["asset_class"]] = {
+            "aum_oku": r["aum_oku"],
+            "aum_trillion": r["aum_trillion"],
+            "actual_pct": r["actual_pct"],
+            "target_pct": r["target_pct"],
+            "deviation_pct": r["deviation_pct"],
+        }
+
+    sorted_quarters = sorted(quarters.values(), key=lambda q: q["as_of"], reverse=True)
+    latest = sorted_quarters[0] if sorted_quarters else None
+    return {"latest": latest, "history": sorted_quarters}
 
 
 @app.get("/api/index/{symbol}/insights")
@@ -925,23 +1061,25 @@ async def earnings_feed(date: str = None):
     if date is None:
         date = datetime.now().strftime("%Y-%m-%d")
 
+    # Latest kessan doc per company; latest free-tier report per company.
+    # ROW_NUMBER() window so we make one pass for each (portable SQLite + Postgres).
     rows = conn.execute(
-        """SELECT d.*, c.name as company_name, c.sector,
-                  r.signal, r.report_data
-           FROM documents d
+        """WITH latest_doc AS (
+              SELECT d.*,
+                     ROW_NUMBER() OVER (PARTITION BY company_id ORDER BY filing_date DESC) rn
+              FROM documents d
+              WHERE d.doc_type = 'kessan_tanshin' AND d.source != 'seed-hist'
+           ), latest_report AS (
+              SELECT company_id, signal, report_data,
+                     ROW_NUMBER() OVER (PARTITION BY company_id ORDER BY generated_at DESC) rn
+              FROM reports WHERE tier = 'free'
+           )
+           SELECT d.*, c.name as company_name, c.sector,
+                  lr.signal, lr.report_data
+           FROM latest_doc d
            JOIN companies c ON d.company_id = c.id
-           LEFT JOIN reports r ON r.company_id = d.company_id AND r.tier = 'free'
-           WHERE d.doc_type = 'kessan_tanshin'
-             AND d.source != 'seed-hist'
-             AND d.id = (
-               SELECT d2.id FROM documents d2
-               WHERE d2.company_id = d.company_id
-                 AND d2.doc_type = 'kessan_tanshin'
-                 AND d2.source != 'seed-hist'
-               ORDER BY d2.filing_date DESC
-               LIMIT 1
-             )
-           GROUP BY d.company_id
+           LEFT JOIN latest_report lr ON lr.company_id = d.company_id AND lr.rn = 1
+           WHERE d.rn = 1
            ORDER BY d.filing_date DESC
            LIMIT 50""",
     ).fetchall()
@@ -1311,8 +1449,13 @@ async def get_report(code: str, request: Request):
         def _fill(target_dict, key, edinet_field, transform=None):
             """Set target_dict[key]["current"] from EDINET if missing."""
             existing = target_dict.get(key)
-            if existing is None:
-                existing = {}
+            # Some legacy financial_data rows store values as raw floats instead of
+            # {current, prior, yoy_pct} dicts. Normalize before .get() access.
+            if not isinstance(existing, dict):
+                if existing is None:
+                    existing = {}
+                else:
+                    existing = {"current": existing}
                 target_dict[key] = existing
             if not existing.get("current"):
                 val = _latest_edinet_val(edinet_field)
@@ -1618,7 +1761,9 @@ class WatchlistAdd(BaseModel):
 
 @app.get("/api/watchlist")
 async def get_watchlist(request: Request):
-    ip = get_remote_address(request)
+    user = get_current_user(request)
+    if user is None:
+        return []  # anon: empty watchlist (frontend prompts login)
     conn = get_connection()
     rows = conn.execute(
         """SELECT w.company_id, c.name, c.sector,
@@ -1626,9 +1771,9 @@ async def get_watchlist(request: Request):
            FROM watchlist w
            JOIN companies c ON w.company_id = c.id
            LEFT JOIN reports r ON r.company_id = c.id AND r.tier = 'free'
-           WHERE w.user_ip = ?
+           WHERE w.user_id = ?
            ORDER BY w.created_at DESC""",
-        (ip,),
+        (user["id"],),
     ).fetchall()
     conn.close()
     results = []
@@ -1642,17 +1787,16 @@ async def get_watchlist(request: Request):
     return results
 
 @app.post("/api/watchlist")
-async def add_to_watchlist(req: WatchlistAdd, request: Request):
-    ip = get_remote_address(request)
+async def add_to_watchlist(req: WatchlistAdd, user: dict = Depends(require_user)):
     conn = get_connection()
-    # Free tier: max 5
-    count = conn.execute("SELECT COUNT(*) as c FROM watchlist WHERE user_ip = ?", (ip,)).fetchone()["c"]
+    count = conn.execute("SELECT COUNT(*) as c FROM watchlist WHERE user_id = ?",
+                         (user["id"],)).fetchone()["c"]
     if count >= 5:
         conn.close()
         return JSONResponse(status_code=400, content={"error": "ウォッチリストは最大5銘柄です（無料プラン）", "code": "watchlist_limit"})
     try:
-        conn.execute("INSERT INTO watchlist (id, user_ip, company_id) VALUES (?, ?, ?)",
-                     (str(__import__('uuid').uuid4()), ip, req.code))
+        conn.execute("INSERT INTO watchlist (id, user_id, company_id) VALUES (?, ?, ?)",
+                     (str(__import__('uuid').uuid4()), user["id"], req.code))
         conn.commit()
     except Exception:
         pass  # duplicate, ignore
@@ -1660,10 +1804,10 @@ async def add_to_watchlist(req: WatchlistAdd, request: Request):
     return {"ok": True}
 
 @app.delete("/api/watchlist/{code}")
-async def remove_from_watchlist(code: str, request: Request):
-    ip = get_remote_address(request)
+async def remove_from_watchlist(code: str, user: dict = Depends(require_user)):
     conn = get_connection()
-    conn.execute("DELETE FROM watchlist WHERE user_ip = ? AND company_id = ?", (ip, code))
+    conn.execute("DELETE FROM watchlist WHERE user_id = ? AND company_id = ?",
+                 (user["id"], code))
     conn.commit()
     conn.close()
     return {"ok": True}
@@ -1715,15 +1859,24 @@ async def earnings_calendar(month: str = None):
 @app.get("/api/heatmap")
 async def sector_heatmap(filter: str = "all"):
     conn = get_connection()
+    # Latest free-tier report + latest kessan_tanshin doc per company,
+    # via ROW_NUMBER() — one pass, portable SQLite + Postgres.
     rows = conn.execute(
-        """SELECT c.id, c.name, c.sector,
-                  r.signal, r.report_data,
-                  d.filing_date
+        """WITH latest_report AS (
+              SELECT company_id, signal, report_data,
+                     ROW_NUMBER() OVER (PARTITION BY company_id ORDER BY generated_at DESC) rn
+              FROM reports WHERE tier = 'free'
+           ), latest_doc AS (
+              SELECT company_id, filing_date,
+                     ROW_NUMBER() OVER (PARTITION BY company_id ORDER BY filing_date DESC) rn
+              FROM documents WHERE doc_type = 'kessan_tanshin'
+           )
+           SELECT c.id, c.name, c.sector,
+                  lr.signal, lr.report_data, ld.filing_date
            FROM companies c
-           LEFT JOIN documents d ON d.company_id = c.id AND d.doc_type = 'kessan_tanshin'
-           LEFT JOIN reports r ON r.company_id = c.id AND r.tier = 'free'
+           LEFT JOIN latest_report lr ON lr.company_id = c.id AND lr.rn = 1
+           LEFT JOIN latest_doc    ld ON ld.company_id = c.id AND ld.rn = 1
            WHERE c.is_nikkei225 = 1
-           GROUP BY c.id
            ORDER BY c.sector, c.id""",
     ).fetchall()
     conn.close()
@@ -1954,11 +2107,18 @@ FREE_AI_SUMMARIES_PER_DAY = 3
 
 
 def _check_summary_quota(ip: str) -> dict:
-    """Returns {used: int, limit: int, remaining: int, allowed: bool}."""
+    """Returns {used: int, limit: int, remaining: int, allowed: bool}.
+
+    Uses the usage_events table (alembic schema). For anon users, IP is stored
+    in metadata.ip so we can window-count without a user row.
+    """
     conn = get_connection()
     used = conn.execute(
-        """SELECT COUNT(*) as c FROM ai_summary_usage
-           WHERE user_ip = ? AND used_at > datetime('now', '-1 day')""",
+        """SELECT COUNT(*) as c FROM usage_events
+           WHERE kind = 'ai_summary'
+             AND created_at > datetime('now', '-1 day')
+             AND user_id IS NULL
+             AND metadata->>'ip' = ?""",
         (ip,),
     ).fetchone()["c"]
     conn.close()
@@ -2110,11 +2270,12 @@ JSON出力:"""
         # Cache the result
         _disclosure_summary_cache[disclosure_id] = analysis
 
-        # Record usage
+        # Record usage in unified usage_events (alembic schema).
         conn = get_connection()
         conn.execute(
-            "INSERT INTO ai_summary_usage (id, user_ip, disclosure_id) VALUES (?, ?, ?)",
-            (str(_uuid.uuid4()), ip, disclosure_id),
+            "INSERT INTO usage_events (id, user_id, kind, resource_id, metadata) "
+            "VALUES (?, NULL, 'ai_summary', ?, ?)",
+            (str(_uuid.uuid4()), disclosure_id, json.dumps({"ip": ip})),
         )
         conn.commit()
         conn.close()
@@ -2153,11 +2314,12 @@ class PremiumReportCreate(BaseModel):
 @app.get("/api/premium")
 async def list_premium_reports(request: Request, type: str = None, sector: str = None):
     """List all premium reports with lock state for current user."""
-    ip = get_remote_address(request)
+    user = get_current_user(request)
+    user_id = user["id"] if user else None
     conn = get_connection()
 
     where = []
-    params = []
+    params: list = []
     if type:
         where.append("p.report_type = ?")
         params.append(type)
@@ -2166,15 +2328,17 @@ async def list_premium_reports(request: Request, type: str = None, sector: str =
         params.append(sector)
     where_sql = "WHERE " + " AND ".join(where) if where else ""
 
+    # For anon users, the LEFT JOIN with user_id IS NULL filter yields no rows,
+    # so purchase_id is always NULL → unlocked=False. Logged-in users see their unlocks.
     rows = conn.execute(
         f"""SELECT p.*, c.name as company_name, c.sector as company_sector,
                    pp.id as purchase_id
             FROM premium_reports p
             LEFT JOIN companies c ON p.company_id = c.id
-            LEFT JOIN premium_purchases pp ON pp.report_id = p.id AND pp.user_ip = ?
+            LEFT JOIN premium_purchases pp ON pp.report_id = p.id AND pp.user_id = ?
             {where_sql}
             ORDER BY p.published_at DESC""",
-        (ip, *params),
+        (user_id, *params),
     ).fetchall()
     conn.close()
 

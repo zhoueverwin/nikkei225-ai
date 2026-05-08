@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {
+      "code": "6758"
+    },
+    "path": "/api/disclosures"
+  },
+  "response": {
+    "body": [],
+    "elapsed_ms": 74.7,
+    "status": 200
+  }
+}

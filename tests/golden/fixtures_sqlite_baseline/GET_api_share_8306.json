@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/share/8306"
+  },
+  "response": {
+    "body": {
+      "code": "8306",
+      "metrics": [
+        {
+          "change": "+0.5%",
+          "name": "売上高",
+          "value": "6.89兆円"
+        },
+        {
+          "change": "-0.6%",
+          "name": "営業利益",
+          "value": "1.75兆円"
+        },
+        {
+          "change": "+21.1%",
+          "name": "最終利益",
+          "value": "6.86兆円"
+        }
+      ],
+      "name": "三菱UFJフィナンシャル・グループ",
+      "ogp": {
+        "description": "三菱UFJフィナンシャル・グループの最新決算をAIが分析",
+        "title": "三菱UFJフィナンシャル・グループ(8306) — AI決算分析 | Nikkei225 AI"
+      },
+      "sector": "銀行業",
+      "signal": "positive",
+      "signalLabel": "neutral",
+      "signalScore": 0,
+      "summary": ""
+    },
+    "elapsed_ms": 2.4,
+    "status": 200
+  }
+}

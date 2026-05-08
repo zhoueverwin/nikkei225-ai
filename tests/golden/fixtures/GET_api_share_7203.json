@@ -1,0 +1,25 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/share/7203"
+  },
+  "response": {
+    "body": {
+      "code": "7203",
+      "metrics": [],
+      "name": "トヨタ自動車",
+      "ogp": {
+        "description": "トヨタ自動車の最新決算をAIが分析",
+        "title": "トヨタ自動車(7203) — AI決算分析 | Nikkei225 AI"
+      },
+      "sector": "輸送用機器",
+      "signal": "neutral",
+      "signalLabel": "not_reported",
+      "signalScore": null,
+      "summary": ""
+    },
+    "elapsed_ms": 172.8,
+    "status": 200
+  }
+}

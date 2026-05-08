@@ -1,0 +1,30 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/index/^N225/breadth"
+  },
+  "response": {
+    "body": {
+      "advance_decline": {
+        "advances": 154,
+        "declines": 71,
+        "ratio_25d": 91.0,
+        "ratio_25d_signal": "中立",
+        "unchanged": 0
+      },
+      "new_highs_lows": {
+        "new_highs_52w": 28,
+        "new_lows_52w": 8
+      },
+      "symbol": "^N225",
+      "top10_contribution": {
+        "top10_cap_share_pct": 26.9,
+        "top10_share_of_move_pct": 44.1
+      },
+      "universe_size": 225
+    },
+    "elapsed_ms": 2753.9,
+    "status": 200
+  }
+}

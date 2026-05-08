@@ -1,0 +1,28 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/index/^N225/correlations"
+  },
+  "response": {
+    "body": {
+      "correlations": [
+        {
+          "bars_available": 53,
+          "correlation_30d": 0.198,
+          "correlation_recent": -0.237,
+          "name": "S&P 500"
+        },
+        {
+          "bars_available": 53,
+          "correlation_30d": 0.237,
+          "correlation_recent": 0.011,
+          "name": "NASDAQ"
+        }
+      ],
+      "symbol": "^N225"
+    },
+    "elapsed_ms": 184.3,
+    "status": 200
+  }
+}

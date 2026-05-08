@@ -1,11 +1,17 @@
 """
-Python SQLite layer — mirrors the Drizzle ORM schema in nikkei225-ai/src/lib/db/schema.ts.
+Database access layer.
 
-Both Python (write) and Next.js (read) share the same SQLite database.
-WAL mode enables concurrent access.
+Backend is selected by the DB_BACKEND env var:
+  - "sqlite"   (default)  → local data/nikkei225ai.db
+  - "postgres"            → Supabase (via DATABASE_URL), through a sqlite3-compatible wrapper
+
+The Postgres wrapper translates SQLite SQL on the fly (?-placeholders, datetime('now'))
+and normalises values back to SQLite-shaped types (timestamps as strings, JSONB as JSON
+text), so the rest of this module's functions work identically on both backends.
 """
 
 import json
+import os
 import sqlite3
 from datetime import datetime
 from pathlib import Path
@@ -13,11 +19,23 @@ from uuid import uuid4
 
 from config import DB_PATH
 
+DB_BACKEND = os.environ.get("DB_BACKEND", "sqlite").lower()
+
+
 # ---------------------------------------------------------------------------
 # Connection
 # ---------------------------------------------------------------------------
 
-def get_connection(db_path: Path = None) -> sqlite3.Connection:
+def get_connection(db_path: Path = None):
+    if DB_BACKEND == "postgres":
+        from config import DATABASE_URL  # local import: only needed when on Postgres
+        from pipeline._compat_pg import connect
+
+        # psycopg accepts the raw DSN; SQLAlchemy's `+psycopg` driver hint must be stripped.
+        dsn = DATABASE_URL.replace("postgresql+psycopg://", "postgresql://", 1)
+        return connect(dsn)
+
+    # Default: SQLite
     path = str(db_path or DB_PATH)
     conn = sqlite3.connect(path)
     conn.execute("PRAGMA journal_mode=WAL")
@@ -213,7 +231,12 @@ CREATE INDEX IF NOT EXISTS idx_financial_data_company
 
 
 def init_db(db_path: Path = None):
-    """Create all tables if they don't exist."""
+    """Create all tables if they don't exist.
+
+    No-op on Postgres — schema is managed by alembic (`alembic upgrade head`).
+    """
+    if DB_BACKEND == "postgres":
+        return
     conn = get_connection(db_path)
     conn.executescript(SCHEMA_SQL)
     conn.close()

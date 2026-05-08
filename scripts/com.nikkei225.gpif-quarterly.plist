@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.nikkei225.gpif-quarterly</string>
+
+    <!-- GPIF publishes new portfolio data quarterly (early Feb / May / Aug / Nov,
+         60 days after quarter-end). Run on the 5th of each month at 10:00 JST —
+         monthly cadence is wasteful but harmless (idempotent script). The 5th
+         is chosen so quarterly publications are picked up promptly. -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/zsh</string>
+        <string>-lc</string>
+        <string>cd /Users/apple/Desktop/nikkei225_data_tools &amp;&amp; source .venv/bin/activate &amp;&amp; set -a &amp;&amp; source .env.local &amp;&amp; set +a &amp;&amp; python fetch_gpif.py &amp;&amp; python migrations/load_json_caches.py &gt;&gt; logs/gpif_$(date +%Y-%m-%d).log 2&gt;&amp;1</string>
+    </array>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Day</key><integer>5</integer>
+        <key>Hour</key><integer>10</integer>
+        <key>Minute</key><integer>0</integer>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/Users/apple/Desktop/nikkei225_data_tools/logs/launchd-gpif-out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/apple/Desktop/nikkei225_data_tools/logs/launchd-gpif-err.log</string>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/apple/Desktop/nikkei225_data_tools</string>
+
+    <key>RunAtLoad</key>
+    <false/>
+    <key>KeepAlive</key>
+    <false/>
+</dict>
+</plist>

@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/agents/deep-research/7203/exists"
+  },
+  "response": {
+    "body": {
+      "exists": false
+    },
+    "elapsed_ms": 325.2,
+    "status": 200
+  }
+}

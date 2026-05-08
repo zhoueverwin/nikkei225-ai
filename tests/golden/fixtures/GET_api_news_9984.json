@@ -1,0 +1,133 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/news/9984"
+  },
+  "response": {
+    "body": [
+      {
+        "link": "https://toyokeizai.net/articles/-/942761?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+        "publishedAt": "Thu, 07 May 2026 09:30:00 +0900",
+        "snippet": "アプリ操作を不要にし､AIエージェントがユーザーの意図を汲んで一連の作業を自動化する新世代スマホ｢Natural AI Phone｣。その革新は､スマートフォンという概念を根本から変えつつある。AI…",
+        "source": "東洋経済オンライン",
+        "sourceType": "jp_business",
+        "title": "ソフトバンク｢Natural AI Phone｣は､\"アプリを使わない\"スマホ時代到来の先駆けとなるか | ビジネス | 東洋経済オンライン"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBUWDJPUy1BbThOUWY2d2lzRHdxempfS1IwM0JWYTRUQ0NhWThXSVFEZHY4ZWhGbnFqNjZlU0U5QjFGdmkzSXRaTlhraVUxLXZENlp1UGRjQ1EyaGFTaDl0bDRNeURFOV8xbGFpdg?oc=5",
+        "publishedAt": "Thu, 07 May 2026 05:39:55 GMT",
+        "snippet": "ソフトバンクG株価ストップ高 先物買い「上場来高値更新近い」の声 &nbsp;&nbsp; 日本経済新聞",
+        "source": "日本経済新聞",
+        "sourceType": "google",
+        "title": "ソフトバンクG株価ストップ高 先物買い「上場来高値更新近い」の声 - 日本経済新聞"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPS2FYVF9IRnpEZ2d4S3NuSVB2S0pUWEdmT2NQbnhSQjBzOE9KVGEtbVpEUjYwbGppazlDdzhzdHdzV3dKNW5CZXJNTHRfdEVMaUVsc2x4dkpEdG5ua0V2S3c4QWNFR1BRNkJSVVhjRW5LRWZvSnB1QVFJajdPTEpieUFOQUhldERnXzU4UmVhM21HeG80ckVab21TRlM4NzVh0gGgAUFVX3lxTE9LYVhUX0hGekRnZ3hLc25JUHZLSlRYR2ZPY1BueFJCMHM4T0pUYS1tWkRSNjBsamlrOUN3OHN0d3NXd0o1bkJlck1MdF90RUxpRWxzbHh2SkR0bm5rRXZLdzhBY0VHUFE2QlJVWGNFbktFZm9KcHVBUUlqN09MSmJ5QU5BSGV0RGdfNThSZWEzbUd4bzRyRVpvbVNGUzg3NWE?oc=5",
+        "publishedAt": "Wed, 06 May 2026 14:24:12 GMT",
+        "snippet": "ソフトバンクグループ (東証:9984) の1年後の193%急騰を考慮するには遅すぎるか？ &nbsp;&nbsp; simplywall.st",
+        "source": "simplywall.st",
+        "sourceType": "google",
+        "title": "ソフトバンクグループ (東証:9984) の1年後の193%急騰を考慮するには遅すぎるか？ - simplywall.st"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFB0OGEwbmdfelJDM3RTSndOejdoNDAySnFMYWRoaUVkOGV0S1Z6ZmwxMW8yN0pqLXllTDl5cjU3X1llNjROVk45QllaTHA?oc=5",
+        "publishedAt": "Sun, 03 May 2026 19:01:00 GMT",
+        "snippet": "【ソフトバンクグループ（9984）の株価】5月1日の終値「5,424円」前日比+205円、急落後の自律反発で5,400円台を回復 &nbsp;&nbsp; LIMO | くらしとお金の経済メディア",
+        "source": "LIMO | くらしとお金の経済メディア",
+        "sourceType": "google",
+        "title": "【ソフトバンクグループ（9984）の株価】5月1日の終値「5,424円」前日比+205円、急落後の自律反発で5,400円台を回復 - LIMO | くらしとお金の経済メディア"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBvRXJfQTFCN3dRQWJ2TGtZbnJtS1Z3OFdzTW1URGJoSWhSOTNydjc3OUlBUXVfZlYzVlBoRkhjcDZJM3E5ZGhBWlRzb2dnSm1pSnNsUHFlU094QQ?oc=5",
+        "publishedAt": "Fri, 01 May 2026 10:32:26 GMT",
+        "snippet": "ソフトバンクグループ(株)【9984】：株価チャート &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "google",
+        "title": "ソフトバンクグループ(株)【9984】：株価チャート - Yahoo!ファイナンス"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5qbVYwcXowYVdWYlc0cFJmajVWbnExY0dnTFMtWXNxY3dlSTNtQTkxdHdXeDVua3lUcklaU2Y1YTFNUTB6R2J6cmp4TnhSMHhNbDNZY29Saw?oc=5",
+        "publishedAt": "Fri, 01 May 2026 07:00:00 GMT",
+        "snippet": "ソフトバンクグループ (9984) の株価・株式 &nbsp;&nbsp; QUICK Money World",
+        "source": "QUICK Money World",
+        "sourceType": "google",
+        "title": "ソフトバンクグループ (9984) の株価・株式 - QUICK Money World"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxObEdQQ0laOEhWU2RaUDBOQzBOWDVLSXBJeUIzbWg0SThORWZYdGpLTWI3dHNXei1yRkQyLVZQM1hqaFFVdC1WOGVzZEx3QUR6dGJsQzFlWG9NdVo4bjVCbTE5V09NUURlUFE2SHpHTzJlRWVUSWliU3dXSUFwMmdmNGlHRGFtTG5VVkc0dVhNckE2cURIN0Znc0U1Y9IBoAFBVV95cUxPdk8wX1BZNlFGekVHaUZ4NHdEazMzTW91Mks3SVpUeDhPdlFHc3VnRjA4U1RzLWdNd2VoSW10aU1NNGZmczZrZUNkQTVBb090V2h1R0lXRFM0X05ENUVLREd5N0FsdWh0aEZCUWxZaDU5QjJqemlZT1o0cUk4bnBRSFpBWGFxbFdhV3NOcWVjVzNyTlQtbnpFc0hyXy1kSVlT?oc=5",
+        "publishedAt": "Wed, 29 Apr 2026 23:00:26 GMT",
+        "snippet": "ソフトバンクグループ（東証：9984）はAI戦略の次の足がかりとして空中ネットワークを活用するのか？ &nbsp;&nbsp; simplywall.st",
+        "source": "simplywall.st",
+        "sourceType": "google",
+        "title": "ソフトバンクグループ（東証：9984）はAI戦略の次の足がかりとして空中ネットワークを活用するのか？ - simplywall.st"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE02bi10aFNWTGs4NlhKUWpOcGNSbFNNMWduQWg5bmZVRG5McXNrS2g5NWJYUlpKQ29WVUZKbHpVT1g4aWtEZzk0UFJHNFJPT0ViZ29ERUJRb1hkUQ?oc=5",
+        "publishedAt": "Tue, 28 Apr 2026 07:00:00 GMT",
+        "snippet": "ソフトバンクグループ「買い」→「中立」に引き下げ、ソフトバンクは「買い」継続（窪田真之） &nbsp;&nbsp; トウシル",
+        "source": "トウシル",
+        "sourceType": "google",
+        "title": "ソフトバンクグループ「買い」→「中立」に引き下げ、ソフトバンクは「買い」継続（窪田真之） - トウシル"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE55TEpiMUpzb1d5aVJ3N2tkZDVaUl9IZHNmeWpVMThoWHBuRmRXMnpLRDRESF9HMl8zTW14NUd0YW1ZSUwwYUdMX0ZLcVNaVDM3Qm9IRnBDZjZhQnVETVE5RUw3V0E5b2VCWWc?oc=5",
+        "publishedAt": "Tue, 28 Apr 2026 07:00:00 GMT",
+        "snippet": "ソフトバンクグループ[9984]：剰余金の配当（期末配当）に関するお知らせ 2026年4月28日(適時開示) ：日経会社情報DIGITAL &nbsp;&nbsp; 日本経済新聞",
+        "source": "日本経済新聞",
+        "sourceType": "google",
+        "title": "ソフトバンクグループ[9984]：剰余金の配当（期末配当）に関するお知らせ 2026年4月28日(適時開示) ：日経会社情報DIGITAL - 日本経済新聞"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOdHNaVk1TVDhxZ0JWS3h5VzBGSFNzWVVRcWJteXdPODB2YnV2S1h5Wnp6b2FvRWJ2VEhSRU9ad3ZlZ29jeGZ0a3llTDc3emVEUC1zN3F0TFFtOEd5NGFhV2N6OGkzNDBSeFd2c29DbEluMmRzeU1KYkU1WVFGZVU5cmd3LUxHN1lJY0NUMVdyTmlYeGVnSWNkQS1HbDYzMHBm0gGgAUFVX3lxTE50c1pWTVNUOHFnQlZLeHlXMEZIU3NZVVFxYm15d084MHZidXZLWHlaenpvYW9FYnZUSFJFT1p3dmVnb2N4ZnRreWVMNzd6ZURQLXM3cXRMUW04R3k0YWFXY3o4aTM0MFJ4V3Zzb0NsSW4yZHN5TUpiRTVZUUZlVTlyZ3ctTEc3WUljQ1QxV3JOaVh4ZWdJY2RBLUdsNjMwcGY?oc=5",
+        "publishedAt": "Mon, 27 Apr 2026 23:14:25 GMT",
+        "snippet": "ソフトバンクグループ（東証：9984）の1年226.9％の急騰を考慮するには遅すぎる？ &nbsp;&nbsp; simplywall.st",
+        "source": "simplywall.st",
+        "sourceType": "google",
+        "title": "ソフトバンクグループ（東証：9984）の1年226.9％の急騰を考慮するには遅すぎる？ - simplywall.st"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE53eWR0ZWsxWmdDREN1QXEwU25oZGtFRGozTWdvRE56RVhESzVDTW5DUWRWdVhvQWl6M0lYcWdDcEZ2X1V5b0pyNHhEQWw?oc=5",
+        "publishedAt": "Wed, 22 Apr 2026 07:00:00 GMT",
+        "snippet": "年初来高値更新【ソフトバンクグループ（9984）の株価】4月21日の終値「5,181円」前日比+407円、大商いで5,000円突破 &nbsp;&nbsp; LIMO | くらしとお金の経済メディア",
+        "source": "LIMO | くらしとお金の経済メディア",
+        "sourceType": "google",
+        "title": "年初来高値更新【ソフトバンクグループ（9984）の株価】4月21日の終値「5,181円」前日比+407円、大商いで5,000円突破 - LIMO | くらしとお金の経済メディア"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE8tM1QwNW9adkNMTFV1SjVxbFBib0dHUk81YWFuaFJLX3NCREhNT0ZzckI4QzZkWHR1MEdfemdrYXV2OTdJSmRJQnhKTnc?oc=5",
+        "publishedAt": "Fri, 17 Apr 2026 07:00:00 GMT",
+        "snippet": "【ソフトバンクグループ（9984）の株価】4月17日の終値は4,527円。1年間の株価チャートは？配当予想も見る &nbsp;&nbsp; LIMO | くらしとお金の経済メディア",
+        "source": "LIMO | くらしとお金の経済メディア",
+        "sourceType": "google",
+        "title": "【ソフトバンクグループ（9984）の株価】4月17日の終値は4,527円。1年間の株価チャートは？配当予想も見る - LIMO | くらしとお金の経済メディア"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOUU5jUFF3X1VRUUZOX0xWdV8xbC1rZk4yZk1wbFgxbHpDb0thZmhoTzk5UGROTU1YeVZVa21yTWZIRjhJUWgtc1VOUTBmOEdUNnJrcHpsclNiM2xZa0xKeDBzN2dKcFdPVm4xTjRYcW1qaE9KV0tkUFRRNFdVVy1RN0RLVW0xZ0VzX2JsVzczYlRTTDBVM05vY3hXMNIBoAFBVV95cUxNVkVEVW84TWVJa3lRcDQ2XzNCTGhZQnV3aDZRcFpHSGxtaHJVX3pRd2VPem13b3VobG5tS2pCYTNvdklROGN1ZUxhN29JWjhaNmx6WHpUWkszTHl5VzFDSFhaekRQT242UjNDcHBwbEVxVmNMMXNlWmV4a0wwZ2Q4cThKSEpzSm83VGNCYU9HODg0amk4VFRZT3lIY0dtQU0x?oc=5",
+        "publishedAt": "Thu, 16 Apr 2026 07:00:00 GMT",
+        "snippet": "ソフトバンクグループ (東証:9984) が23.8%上昇、多通貨社債で新たなAI推進資金を調達 - ブルケースは変わったか？ &nbsp;&nbsp; simplywall.st",
+        "source": "simplywall.st",
+        "sourceType": "google",
+        "title": "ソフトバンクグループ (東証:9984) が23.8%上昇、多通貨社債で新たなAI推進資金を調達 - ブルケースは変わったか？ - simplywall.st"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5nQW8wWGVYdHFCN3RENVpZQ3REMENjUnJtZzFHdDNOeXE1QXJlYTBLTHdHNGRKSWdVLUY3bUpMVGdHVEdoWlpjVnhWVXBBYnBqbXc?oc=5",
+        "publishedAt": "Wed, 15 Apr 2026 21:06:28 GMT",
+        "snippet": "【ソフトバンクグループ（9984）の株価】4月15日の終値「4,444円」前日比+202円、ハイテク株高を追い風に大幅続伸 &nbsp;&nbsp; LIMO | くらしとお金の経済メディア",
+        "source": "LIMO | くらしとお金の経済メディア",
+        "sourceType": "google",
+        "title": "【ソフトバンクグループ（9984）の株価】4月15日の終値「4,444円」前日比+202円、ハイテク株高を追い風に大幅続伸 - LIMO | くらしとお金の経済メディア"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNX2FLOTlDa0k0am40Q0lkN1pLVk9PS3JJVE92X2FkTHZ0TXNIWDI2VUNZMGw4eG1xYVFNcWt0eERZcmRjZTZwcVdXTmczU29DbGcyS2NlYm5TeUd6WW5BbWdNaEw2aHBwdzhYQ29zZVM0YlZ1c1Nza0lLWmVXMGxqSGdkOTlvSG8?oc=5",
+        "publishedAt": "Tue, 14 Apr 2026 07:00:00 GMT",
+        "snippet": "ソフトバンクＧ－急騰 米ハイテク株高を好感 アーム6％近い上昇(トレーダーズ・ウェブ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "google",
+        "title": "ソフトバンクＧ－急騰 米ハイテク株高を好感 アーム6％近い上昇(トレーダーズ・ウェブ) - Yahoo!ファイナンス"
+      }
+    ],
+    "elapsed_ms": 1990.0,
+    "status": 200
+  }
+}

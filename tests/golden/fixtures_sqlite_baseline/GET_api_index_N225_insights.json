@@ -1,0 +1,310 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/index/^N225/insights"
+  },
+  "response": {
+    "body": {
+      "movers": {
+        "gainers": [
+          {
+            "close": 15425.0,
+            "code": "4062",
+            "name": "イビデン",
+            "pct_change": 15.33,
+            "sector": "電気機器"
+          },
+          {
+            "close": 2779.0,
+            "code": "4042",
+            "name": "東ソー",
+            "pct_change": 13.73,
+            "sector": "化学"
+          },
+          {
+            "close": 45820.0,
+            "code": "5706",
+            "name": "三井金属鉱業",
+            "pct_change": 11.59,
+            "sector": "非鉄金属"
+          },
+          {
+            "close": 5817.0,
+            "code": "6361",
+            "name": "荏原製作所",
+            "pct_change": 10.97,
+            "sector": "機械"
+          },
+          {
+            "close": 2313.0,
+            "code": "6724",
+            "name": "セイコーエプソン",
+            "pct_change": 10.41,
+            "sector": "電気機器"
+          }
+        ],
+        "losers": [
+          {
+            "close": 1379.0,
+            "code": "2413",
+            "name": "エムスリー",
+            "pct_change": -7.85,
+            "sector": "サービス業"
+          },
+          {
+            "close": 3870.0,
+            "code": "1605",
+            "name": "INPEX",
+            "pct_change": -6.02,
+            "sector": "鉱業"
+          },
+          {
+            "close": 5410.0,
+            "code": "8002",
+            "name": "丸紅",
+            "pct_change": -5.99,
+            "sector": "卸売業"
+          },
+          {
+            "close": 7811.0,
+            "code": "4519",
+            "name": "中外製薬",
+            "pct_change": -5.26,
+            "sector": "医薬品"
+          },
+          {
+            "close": 2485.5,
+            "code": "4568",
+            "name": "第一三共",
+            "pct_change": -5.01,
+            "sector": "医薬品"
+          }
+        ]
+      },
+      "sector_sentiment": [
+        {
+          "bearish": 0,
+          "bullish": 33,
+          "neutral": 13,
+          "sector": "サービス業",
+          "unreported": 0
+        },
+        {
+          "bearish": 26,
+          "bullish": 49,
+          "neutral": 53,
+          "sector": "電気機器",
+          "unreported": 4
+        },
+        {
+          "bearish": 4,
+          "bullish": 26,
+          "neutral": 8,
+          "sector": "銀行業",
+          "unreported": 0
+        },
+        {
+          "bearish": 5,
+          "bullish": 25,
+          "neutral": 14,
+          "sector": "小売業",
+          "unreported": 1
+        },
+        {
+          "bearish": 9,
+          "bullish": 25,
+          "neutral": 4,
+          "sector": "建設業",
+          "unreported": 0
+        },
+        {
+          "bearish": 0,
+          "bullish": 15,
+          "neutral": 10,
+          "sector": "電気・ガス業",
+          "unreported": 0
+        },
+        {
+          "bearish": 0,
+          "bullish": 12,
+          "neutral": 8,
+          "sector": "保険業",
+          "unreported": 0
+        },
+        {
+          "bearish": 8,
+          "bullish": 19,
+          "neutral": 20,
+          "sector": "陸運業",
+          "unreported": 0
+        },
+        {
+          "bearish": 0,
+          "bullish": 10,
+          "neutral": 10,
+          "sector": "その他製品",
+          "unreported": 0
+        },
+        {
+          "bearish": 14,
+          "bullish": 23,
+          "neutral": 10,
+          "sector": "情報・通信業",
+          "unreported": 3
+        },
+        {
+          "bearish": 4,
+          "bullish": 13,
+          "neutral": 16,
+          "sector": "輸送用機器",
+          "unreported": 4
+        },
+        {
+          "bearish": 5,
+          "bullish": 12,
+          "neutral": 4,
+          "sector": "不動産業",
+          "unreported": 0
+        },
+        {
+          "bearish": 10,
+          "bullish": 15,
+          "neutral": 15,
+          "sector": "医薬品",
+          "unreported": 1
+        },
+        {
+          "bearish": 5,
+          "bullish": 10,
+          "neutral": 10,
+          "sector": "卸売業",
+          "unreported": 2
+        },
+        {
+          "bearish": 14,
+          "bullish": 19,
+          "neutral": 17,
+          "sector": "機械",
+          "unreported": 4
+        },
+        {
+          "bearish": 0,
+          "bullish": 5,
+          "neutral": 0,
+          "sector": "水産・農林業",
+          "unreported": 0
+        },
+        {
+          "bearish": 0,
+          "bullish": 5,
+          "neutral": 5,
+          "sector": "空運業",
+          "unreported": 0
+        },
+        {
+          "bearish": 0,
+          "bullish": 5,
+          "neutral": 0,
+          "sector": "鉱業",
+          "unreported": 0
+        },
+        {
+          "bearish": 0,
+          "bullish": 4,
+          "neutral": 9,
+          "sector": "その他金融業",
+          "unreported": 0
+        },
+        {
+          "bearish": 0,
+          "bullish": 4,
+          "neutral": 0,
+          "sector": "繊維製品",
+          "unreported": 1
+        },
+        {
+          "bearish": 0,
+          "bullish": 4,
+          "neutral": 0,
+          "sector": "鉄鋼",
+          "unreported": 2
+        },
+        {
+          "bearish": 4,
+          "bullish": 5,
+          "neutral": 6,
+          "sector": "精密機器",
+          "unreported": 0
+        },
+        {
+          "bearish": 17,
+          "bullish": 14,
+          "neutral": 0,
+          "sector": "非鉄金属",
+          "unreported": 0
+        },
+        {
+          "bearish": 4,
+          "bullish": 0,
+          "neutral": 0,
+          "sector": "パルプ・紙",
+          "unreported": 0
+        },
+        {
+          "bearish": 4,
+          "bullish": 0,
+          "neutral": 4,
+          "sector": "石油・石炭製品",
+          "unreported": 0
+        },
+        {
+          "bearish": 5,
+          "bullish": 0,
+          "neutral": 5,
+          "sector": "ゴム製品",
+          "unreported": 0
+        },
+        {
+          "bearish": 5,
+          "bullish": 0,
+          "neutral": 0,
+          "sector": "証券・商品先物取引業",
+          "unreported": 1
+        },
+        {
+          "bearish": 26,
+          "bullish": 18,
+          "neutral": 19,
+          "sector": "化学",
+          "unreported": 2
+        },
+        {
+          "bearish": 14,
+          "bullish": 5,
+          "neutral": 10,
+          "sector": "ガラス・土石製品",
+          "unreported": 0
+        },
+        {
+          "bearish": 10,
+          "bullish": 0,
+          "neutral": 0,
+          "sector": "海運業",
+          "unreported": 1
+        },
+        {
+          "bearish": 19,
+          "bullish": 5,
+          "neutral": 18,
+          "sector": "食料品",
+          "unreported": 1
+        }
+      ],
+      "symbol": "^N225",
+      "upcoming_earnings": 128
+    },
+    "elapsed_ms": 341.3,
+    "status": 200
+  }
+}

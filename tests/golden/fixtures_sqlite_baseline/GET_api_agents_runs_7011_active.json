@@ -1,0 +1,12 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/agents/runs/7011/active"
+  },
+  "response": {
+    "body": [],
+    "elapsed_ms": 2.4,
+    "status": 200
+  }
+}

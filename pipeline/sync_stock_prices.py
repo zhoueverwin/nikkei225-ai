@@ -80,8 +80,10 @@ def _sync_via_yfinance(conn, company_code: str, company: dict, days: int) -> int
     import yfinance as yf
 
     ticker = f"{company_code}.T"
-    end = datetime.now()
-    start = end - timedelta(days=days)
+    # yfinance's `end` parameter is EXCLUSIVE — `end=today` returns through
+    # yesterday, never today. Use end=tomorrow so today's bar is included.
+    end = datetime.now() + timedelta(days=1)
+    start = end - timedelta(days=days + 1)
 
     try:
         stock = yf.Ticker(ticker)
@@ -110,6 +112,22 @@ def _sync_via_yfinance(conn, company_code: str, company: dict, days: int) -> int
 
     # Filter outliers (split adjustments, bad ticks)
     quotes = _filter_outliers(quotes)
+
+    # Drop today's row if TSE is still in session AND caller hasn't explicitly
+    # opted into intraday updates. yfinance returns intraday snapshots during
+    # market hours; the guard prevents accidental manual syncs from polluting
+    # finalized data. The hourly intraday cron sets ALLOW_INTRADAY_TODAY=1 to
+    # bypass — today's row gets overwritten each hour, finalized by the
+    # post-close (16:30 JST) sync.
+    import os as _os
+    from datetime import timezone, timedelta as _td
+    jst = timezone(_td(hours=9))
+    now_jst = datetime.now(jst)
+    today_jst = now_jst.strftime("%Y-%m-%d")
+    in_session = now_jst.hour < 15 or (now_jst.hour == 15 and now_jst.minute < 35)
+    allow_intraday = _os.environ.get("ALLOW_INTRADAY_TODAY", "").lower() in ("1", "true", "yes")
+    if in_session and not allow_intraday:
+        quotes = [q for q in quotes if q["date"] != today_jst]
 
     count = 0
     for q in quotes:

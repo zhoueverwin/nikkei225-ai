@@ -1,0 +1,89 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/market/gpif"
+  },
+  "response": {
+    "body": {
+      "history": [
+        {
+          "as_of": "<masked>",
+          "assets": {
+            "国内債券": {
+              "actual_pct": 25.29,
+              "aum_oku": 745707,
+              "aum_trillion": 74.6,
+              "deviation_pct": 0.29,
+              "target_pct": 25.0
+            },
+            "国内株式": {
+              "actual_pct": 24.67,
+              "aum_oku": 727461,
+              "aum_trillion": 72.7,
+              "deviation_pct": -0.33,
+              "target_pct": 25.0
+            },
+            "外国債券": {
+              "actual_pct": 24.69,
+              "aum_oku": 728046,
+              "aum_trillion": 72.8,
+              "deviation_pct": -0.31,
+              "target_pct": 25.0
+            },
+            "外国株式": {
+              "actual_pct": 25.34,
+              "aum_oku": 747157,
+              "aum_trillion": 74.7,
+              "deviation_pct": 0.34,
+              "target_pct": 25.0
+            }
+          },
+          "fetched_at": "<masked>",
+          "quarterly_return_pct": 5.84,
+          "source": "https://www.gpif.go.jp/operation/the-latest-results.html",
+          "total_aum_trillion": 294.8
+        }
+      ],
+      "latest": {
+        "as_of": "<masked>",
+        "assets": {
+          "国内債券": {
+            "actual_pct": 25.29,
+            "aum_oku": 745707,
+            "aum_trillion": 74.6,
+            "deviation_pct": 0.29,
+            "target_pct": 25.0
+          },
+          "国内株式": {
+            "actual_pct": 24.67,
+            "aum_oku": 727461,
+            "aum_trillion": 72.7,
+            "deviation_pct": -0.33,
+            "target_pct": 25.0
+          },
+          "外国債券": {
+            "actual_pct": 24.69,
+            "aum_oku": 728046,
+            "aum_trillion": 72.8,
+            "deviation_pct": -0.31,
+            "target_pct": 25.0
+          },
+          "外国株式": {
+            "actual_pct": 25.34,
+            "aum_oku": 747157,
+            "aum_trillion": 74.7,
+            "deviation_pct": 0.34,
+            "target_pct": 25.0
+          }
+        },
+        "fetched_at": "<masked>",
+        "quarterly_return_pct": 5.84,
+        "source": "https://www.gpif.go.jp/operation/the-latest-results.html",
+        "total_aum_trillion": 294.8
+      }
+    },
+    "elapsed_ms": 2.0,
+    "status": 200
+  }
+}

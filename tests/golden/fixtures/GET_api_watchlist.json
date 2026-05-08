@@ -1,0 +1,12 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/watchlist"
+  },
+  "response": {
+    "body": [],
+    "elapsed_ms": 1.4,
+    "status": 200
+  }
+}

@@ -4,6 +4,8 @@ __pycache__/
 *.egg-info/
 .venv/
 .env
+.env.local
+.env.*.local
 *.egg
 
 # Node
@@ -49,3 +51,6 @@ report_*.html
 # TDnet downloads
 tdnet_kessan_downloads/
 nikkei225-ai/
+
+# Logs
+logs/

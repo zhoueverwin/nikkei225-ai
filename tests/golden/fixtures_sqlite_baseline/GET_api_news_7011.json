@@ -1,0 +1,133 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/news/7011"
+  },
+  "response": {
+    "body": [
+      {
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNVWtUZzQ3RnZ2d1FQX3NiS2xSWUdTZlRaX2tJUmZKY0tyaUNOZ2d6RGZvVVJmMUI2UlpfSEQtRXlpYXpETTdqdE5aMm1DU0pWOXg1YnJqcTFfTy1GS2RFTUhsR0l2R29WT2s2SU9hTmc3Y2pMRlc4WEVld0RTZ2QwWTFJRjB0OEY5Vl8tZ0ptT0V3R0RaTEhBa0V3ZVJnejVqUk5FemxnMGw?oc=5",
+        "publishedAt": "Wed, 06 May 2026 20:00:00 GMT",
+        "snippet": "三菱重工、主力のガスタービンで「効率投資」 競合の半分の資金で3割増産 &nbsp;&nbsp; 日本経済新聞",
+        "source": "日本経済新聞",
+        "sourceType": "google",
+        "title": "三菱重工、主力のガスタービンで「効率投資」 競合の半分の資金で3割増産 - 日本経済新聞"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNczBuQW5Mc01oQ3JYblU1YnhMcUtidjJmZE9JOHVkSWhGb2VqZ0w2cGh1elJ6QjJBQnJ2TVpMcDNXVzl0Q1diVGdWeHdxUEJZLXQ2Tlg5UktJYm5KbEQwT0IxODNWWGxyUnJTOTQwMGd0WVJKZVRQbWtvbGZtelBUTjVKYlptX3JwellmQTRrSzNUSldRM1ZfWmJYVE5xX1FUZmNiX1VzSTM?oc=5",
+        "publishedAt": "Wed, 06 May 2026 11:13:00 GMT",
+        "snippet": "原発人材の育成急げ IHIは期間5分の1に、三菱重工はVR活用 &nbsp;&nbsp; 日本経済新聞",
+        "source": "日本経済新聞",
+        "sourceType": "google",
+        "title": "原発人材の育成急げ IHIは期間5分の1に、三菱重工はVR活用 - 日本経済新聞"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5SamVHTUNkSnJTeFNoNU5mSzR4YzA3eWNGc3FMZnZvWjVURWUtX2lNRlhncjlsaTFmeHpJX3pIZ09LdmwySU5UQnAtN2FIS1RxWThNQzJscDRXUQ?oc=5",
+        "publishedAt": "Fri, 01 May 2026 10:32:26 GMT",
+        "snippet": "三菱重工業(株)【7011】：株価チャート &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "google",
+        "title": "三菱重工業(株)【7011】：株価チャート - Yahoo!ファイナンス"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1Vb1Z4ekpNQlZzbTgzaENzYTM2SXJwZFlSdzdMSmRUSk9lOWhTR3pRSTlDMncwMTVNWnNBcHFIai1Qd1ZpRkUzUVBNblFVTzVkcGpBQ29fbG9ESHpI?oc=5",
+        "publishedAt": "Fri, 01 May 2026 07:00:00 GMT",
+        "snippet": "三菱重工業(株)【7011】：企業情報（決算時期や平均年収、代表者名など） &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "google",
+        "title": "三菱重工業(株)【7011】：企業情報（決算時期や平均年収、代表者名など） - Yahoo!ファイナンス"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBGUW1ydkNlOFU2WlA5VVh2dWV2Skk2RzRvMHRyRFZCQjB1S2lRSkdoMmcxc2NVTkhOM0YwcmgyUElQd2NaQ1hxZGM1ZzlENzJJOURCUm44Tk1Jb1FCLVVn?oc=5",
+        "publishedAt": "Fri, 01 May 2026 06:52:42 GMT",
+        "snippet": "三菱重工業(株)【7011】：今の株価の理由は？値動きの背景をAIが解説 &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "google",
+        "title": "三菱重工業(株)【7011】：今の株価の理由は？値動きの背景をAIが解説 - Yahoo!ファイナンス"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOeG1rd1VTNU5DSXZTMlJmVGNHRWtTa1ZfVkE2NzdxLWVfMGVway1OVTc4Vm5TYnJ6UG9QUFFCaDhNT0VJcFVoa3V2YVJBSWNJaTAySllDb2UtZTQ3d2d2TDhBV2M3S3plRVE2SXhFY3BIdWpqWjJ2Umo2SExnQmIyMnExamhCNFE?oc=5",
+        "publishedAt": "Thu, 23 Apr 2026 07:00:00 GMT",
+        "snippet": "三菱重工---大幅反発、ボーイングが決算を好感して上昇(フィスコ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "google",
+        "title": "三菱重工---大幅反発、ボーイングが決算を好感して上昇(フィスコ) - Yahoo!ファイナンス"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTVRVQnVITkFoX3RrQlpnTUhEUnAwTm5Ld1NPb1dkUEtWalBGOFRPeEVUTlM5N21sbEpVVW9qSWY4M1Rfd1dGaVRJRFZRZm5oOS1EOVBNOFJBV2JaWEJzMC16M1o4NGM5QWNIaFhMZU12Q19pVk9GamtqZjlyZzJFQ0xPV1JHV2U1NjNwMlB6cDd1QWFheENhSS02UnBrNkdqc3R3RlJ4YVk?oc=5",
+        "publishedAt": "Sat, 18 Apr 2026 07:00:00 GMT",
+        "snippet": "次世代地熱発電に機器 三菱重工系、米国で供給 &nbsp;&nbsp; 日本経済新聞",
+        "source": "日本経済新聞",
+        "sourceType": "google",
+        "title": "次世代地熱発電に機器 三菱重工系、米国で供給 - 日本経済新聞"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1Fa1c4a3gwbUpoNXN3THdsQkVCZGxGWXB6eTJyeDVVSVl1a3Uwd0xfYzd2RzhZTWxXQ2ZVZmJYYTZzT2NhZVF0UHBfWmpXNy1aeHk0X3ZlN2JjLVBXWWRkZHZtYw?oc=5",
+        "publishedAt": "Wed, 15 Apr 2026 04:33:49 GMT",
+        "snippet": "【三菱重工業（7011）】好決算なのにPER64倍、三菱重工の株価はなぜ上がり続けるのか？IRマネージャーが語る10兆円の予約券の正体 Hassan Nawaz (jdWwHetgq4) &nbsp;&nbsp; Mshale",
+        "source": "Mshale",
+        "sourceType": "google",
+        "title": "【三菱重工業（7011）】好決算なのにPER64倍、三菱重工の株価はなぜ上がり続けるのか？IRマネージャーが語る10兆円の予約券の正体 Hassan Nawaz (jdWwHetgq4) - Mshale"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5LeklBcW1zVURsaktJM1JkWEUzMFJzdEZYMnNCbmtpNXFEM0poUkFOb3huTFNVUEhTck11eDFBVFRVS3dZV25pbzVnZTM?oc=5",
+        "publishedAt": "Sun, 12 Apr 2026 07:00:00 GMT",
+        "snippet": "【三菱重工業(株)（7011）の株価】4月10日の終値「4,745円」前日比▲36円で続落、4,700円台で足踏み、過熱感の調整続く &nbsp;&nbsp; LIMO | くらしとお金の経済メディア",
+        "source": "LIMO | くらしとお金の経済メディア",
+        "sourceType": "google",
+        "title": "【三菱重工業(株)（7011）の株価】4月10日の終値「4,745円」前日比▲36円で続落、4,700円台で足踏み、過熱感の調整続く - LIMO | くらしとお金の経済メディア"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DNFhPelcwUGEwN2xvRnQ1SUM4XzZMbERuamlRQWpFU3ZUVWplQnhhVlpyMUwyNzhNS1d5Q01zNVdGSERCZEU4LUZmRV9OUUt6QjdZNUJvV2hmTWRxLUVkajV0eWNiVmw4V1FZZGxHQmNYaFpoT05zeHZxeVR0SWc?oc=5",
+        "publishedAt": "Fri, 10 Apr 2026 07:00:00 GMT",
+        "snippet": "三菱重工業（7011）優待なし・低配当でも爆騰「3年間で9.5倍」防衛装備庁の契約額1.4兆円超《国策》2大テーマ「防衛」「エネルギー」の有力株（LIMO） &nbsp;&nbsp; Yahoo!ニュース",
+        "source": "Yahoo!ニュース",
+        "sourceType": "google",
+        "title": "三菱重工業（7011）優待なし・低配当でも爆騰「3年間で9.5倍」防衛装備庁の契約額1.4兆円超《国策》2大テーマ「防衛」「エネルギー」の有力株（LIMO） - Yahoo!ニュース"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPTmxYLS13b1N1RjB1Z0tlV2NBckNBeDFOZmNtS3drWDBfNThFRDNoZW1zMFViSVFRa3J5SXhoQ09rOGtTai1ydGl3WjZpazNMUl8wUHpGYTdGTVdKdHpvSTNXczVBUU5nck94SUFBLVo1R2tTekg4ODI5NWIzMEtyT3dOY1pnNlU?oc=5",
+        "publishedAt": "Fri, 10 Apr 2026 07:00:00 GMT",
+        "snippet": "「3年で9.5倍！」国策銘柄：三菱重工（7011）なぜ「優待なし・低配当」でも買われるのか？注目の「稼ぐ力」とは？(LIMO) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "google",
+        "title": "「3年で9.5倍！」国策銘柄：三菱重工（7011）なぜ「優待なし・低配当」でも買われるのか？注目の「稼ぐ力」とは？(LIMO) - Yahoo!ファイナンス"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5sTTc3UlpaNjR3TE5mLVgxeHNvY205SHdyNk81bG15ZkU4eE1sYllidFNhazFyZEVKNDhuR0I1NGhUWTJkOEotT3JzaHF0cVZ2dGJXcWVR?oc=5",
+        "publishedAt": "Fri, 10 Apr 2026 07:00:00 GMT",
+        "snippet": "「3年で9.5倍！」国策銘柄：三菱重工（7011）なぜ「優待なし・低配当」でも買われるのか？注目の「稼ぐ力」とは？ 国策2大テーマ「防衛」「エネルギー」の有力株 &nbsp;&nbsp; LIMO | くらしとお金の経済メディア",
+        "source": "LIMO | くらしとお金の経済メディア",
+        "sourceType": "google",
+        "title": "「3年で9.5倍！」国策銘柄：三菱重工（7011）なぜ「優待なし・低配当」でも買われるのか？注目の「稼ぐ力」とは？ 国策2大テーマ「防衛」「エネルギー」の有力株 - LIMO | くらしとお金の経済メディア"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5nSnM5YmI5X3BHSkVUWThBLUZDc1Nhd1JHS2hFTE1jZ2dMVXNYWUJ5SGg1WlQzdzV0cUwzSEJQZVRrN3E2V3N0SE04b2N4TTlfRUE?oc=5",
+        "publishedAt": "Fri, 10 Apr 2026 01:38:18 GMT",
+        "snippet": "「3年で9.5倍！」国策銘柄：三菱重工（7011）なぜ「優待なし・低配当」でも買われるのか？注目の「稼ぐ力」とは？ &nbsp;&nbsp; LIMO | くらしとお金の経済メディア",
+        "source": "LIMO | くらしとお金の経済メディア",
+        "sourceType": "google",
+        "title": "「3年で9.5倍！」国策銘柄：三菱重工（7011）なぜ「優待なし・低配当」でも買われるのか？注目の「稼ぐ力」とは？ - LIMO | くらしとお金の経済メディア"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5oWWU3TE9pTWJzUkltenRaS2g0eHVBRk13ektDMjhNTzBlVjhNaGZGbHNIdFk4UUtOMnltOUpZT2VYYWh0TDRTNjRFaE0?oc=5",
+        "publishedAt": "Thu, 09 Apr 2026 07:00:00 GMT",
+        "snippet": "【三菱重工業（7011）の株価】4月9日の終値「4,781円」前日比▲69円で反落、高値圏での利益確定売りに押される展開《株価チャートをチェック》 &nbsp;&nbsp; LIMO | くらしとお金の経済メディア",
+        "source": "LIMO | くらしとお金の経済メディア",
+        "sourceType": "google",
+        "title": "【三菱重工業（7011）の株価】4月9日の終値「4,781円」前日比▲69円で反落、高値圏での利益確定売りに押される展開《株価チャートをチェック》 - LIMO | くらしとお金の経済メディア"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQXdYQmtzLXlvTkZWUE95WmEzbjNmcUtDTXBMMXllNnRpV29GcmJYZEpmc3loX3NJa0pKdEpTQm5JX0FHSURaRkp5eHFfeEdHNUxQLTh4WFZDMUJuanUyd3FuU0JUdm1zaHRwdEE4UWVFX3ZrWFdGZlptYmgzUFZYXzB2MWlKdkJzc3NmeTcxcnczVTY5bHJRY3dqNG1jQUdqNTNqMS1wVWdPQXFnajREbk0yODbSAboBQVVfeXFMT1ZURldYUDlEUnNxNG95SC1wSXRldjEwY3ZjUWFjU2FpQloxZjZ1VWtBSy1XQWJUTGZWVTJpS3JsZXJUSUVPU2JFREkwVXY0ekJOa0puNkRUNV81TzIzMlVwVzRqWWlwM2RndXpXaGFPSmRVUGJleHJ5eXdhak1rc1BjYUNjd1JZdGt5U0NYRWMxTU9WWWI3X25iUXhxQVNudG93a1R3eHJPQ2NmYllmelROV01VYTNJQURR?oc=5",
+        "publishedAt": "Wed, 08 Apr 2026 07:00:00 GMT",
+        "snippet": "三菱重工業（TSE:7011）、Fervo社との大型取引で米国の地熱事業の存在感を深める - 何が変わるのか？ &nbsp;&nbsp; simplywall.st",
+        "source": "simplywall.st",
+        "sourceType": "google",
+        "title": "三菱重工業（TSE:7011）、Fervo社との大型取引で米国の地熱事業の存在感を深める - 何が変わるのか？ - simplywall.st"
+      }
+    ],
+    "elapsed_ms": 1702.9,
+    "status": 200
+  }
+}

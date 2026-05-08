@@ -1,0 +1,36 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/share/4502"
+  },
+  "response": {
+    "body": {
+      "code": "4502",
+      "metrics": [
+        {
+          "change": "N/A",
+          "name": "収益",
+          "value": "3,654億円"
+        },
+        {
+          "change": "+117.1%",
+          "name": "最終利益",
+          "value": "1億円"
+        }
+      ],
+      "name": "武田薬品工業",
+      "ogp": {
+        "description": "武田薬品工業の最新決算をAIが分析",
+        "title": "武田薬品工業(4502) — AI決算分析 | Nikkei225 AI"
+      },
+      "sector": "医薬品",
+      "signal": "very_positive",
+      "signalLabel": "very_positive",
+      "signalScore": 100,
+      "summary": ""
+    },
+    "elapsed_ms": 1.8,
+    "status": 200
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/share/7011"
+  },
+  "response": {
+    "body": {
+      "code": "7011",
+      "metrics": [
+        {
+          "change": "+7.3%",
+          "name": "収益",
+          "value": "2.11兆円"
+        },
+        {
+          "change": "+2.1%",
+          "name": "税引前利益",
+          "value": "1,716億円"
+        },
+        {
+          "change": "+0.1%",
+          "name": "最終利益",
+          "value": "1,160億円"
+        }
+      ],
+      "name": "三菱重工業",
+      "ogp": {
+        "description": "三菱重工業の最新決算をAIが分析",
+        "title": "三菱重工業(7011) — AI決算分析 | Nikkei225 AI"
+      },
+      "sector": "輸送用機器",
+      "signal": "neutral",
+      "signalLabel": "neutral",
+      "signalScore": 0,
+      "summary": ""
+    },
+    "elapsed_ms": 2.3,
+    "status": 200
+  }
+}

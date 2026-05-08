@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/agents/rapid-rating/8306"
+  },
+  "response": {
+    "body": {
+      "detail": "この銘柄のRapid Ratingはまだ生成されていません"
+    },
+    "elapsed_ms": 2.4,
+    "status": 404
+  }
+}

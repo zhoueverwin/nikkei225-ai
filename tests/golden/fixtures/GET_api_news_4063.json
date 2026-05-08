@@ -1,0 +1,133 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/news/4063"
+  },
+  "response": {
+    "body": [
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOYVZiaTd2eGhfNlVrU0FuWWRZWklxOWlpZ3BMaHhZUk15QkFDQXUwODNGRTJfczdUNC1QOGlyWWJIck4zOFZOUWE2V3BKdDhNQVBDYWxuUWZnOXRNRm51M3B0VlNlQlJfbFBwY2ZZclJJM2F4NVVNcFNQbkZxZHI2UmVOYVQzRnc?oc=5",
+        "publishedAt": "Thu, 07 May 2026 08:01:00 GMT",
+        "snippet": "レーティング日報【最上位を継続＋目標株価を増額】 (5月7日)(株探ニュース) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "レーティング日報【最上位を継続＋目標株価を増額】 (5月7日)(株探ニュース)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPZDZPZTFGbU1Vb3gyRUgteUM3SFZGVVppWEFINm8wZ0l5QmMwdzYzN202Z2FRMFEzQVQxbE50ZDE2Y19VVHd0U3RYQXU1Q2dIdXNMcFQ2N0J5VU1fREhFc2d0ODhkZHpSWXMwQ2M1aWFwLVNaYl9lRUNOcC0zT1FvSWdHTWg5NTg?oc=5",
+        "publishedAt": "Thu, 07 May 2026 07:26:00 GMT",
+        "snippet": "日経平均寄与度ランキング（大引け）～日経平均は大幅続伸、ソフトバンクGやアドバンテストが2銘柄で約1263円分押し上げ &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "日経平均寄与度ランキング（大引け）～日経平均は大幅続伸、ソフトバンクGやアドバンテストが2銘柄で約1263円分押し上げ"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNV2xqZEktS2ZOWnFWT3ZfWWFHU1paMHBCMHFndk4tLTZKU1FiQ3lnbVdFOVRzRkxnbDl1dDY2cTBiNDFpUjlkeER1WHM1QTlBZDBlY2hFS2VJNnA1Rkc5c2dsTVF3TkF4ZXg4NGNGX2p3UlBiMjFrTzhsVUhQWUlPamJsNmNRWmM?oc=5",
+        "publishedAt": "Thu, 07 May 2026 06:56:00 GMT",
+        "snippet": "日経平均は大幅続伸し終値で初の６万２０００円乗せ、上昇幅も過去最大＝７日後場(ウエルスアドバイザー) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "日経平均は大幅続伸し終値で初の６万２０００円乗せ、上昇幅も過去最大＝７日後場(ウエルスアドバイザー)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBCMUVleHI4RU5mbEV3UFVYeldVeTRiZXhXb2JrQUJfVk1EazRzMnpDZGo4LWdiUmxyUG5maGtaNlVHQThJVnVldl9ybjRSLW9FTHk2aGNYLWhQZE5sOEJZ?oc=5",
+        "publishedAt": "Thu, 07 May 2026 06:54:53 GMT",
+        "snippet": "信越化学工業(株)【4063】：今の株価の理由は？値動きの背景をAIが解説 &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "google",
+        "title": "信越化学工業(株)【4063】：今の株価の理由は？値動きの背景をAIが解説 - Yahoo!ファイナンス"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQQ1ExSll2dk9SYnNSRmlzNjVuUlczMkY1a2pfZVVMcXRkTWNCcER1eGhvRzN5M2NSTDQ3YkFnMHBmXzRIRGZNQmh2aHVRWHlNZFZYd3BMUHUzZ1hKY0Y1WllUTjliazhsNkJDLXFwX052Z2NURF93TTlDS2Eya2lPdjhHaUdyNlE?oc=5",
+        "publishedAt": "Thu, 07 May 2026 06:48:26 GMT",
+        "snippet": "本日の【ボリンジャー｜±３σブレイク】引け 上抜け＝ 53 銘柄 下抜け＝ 31 銘柄 (5月7日)(株探ニュース) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "本日の【ボリンジャー｜±３σブレイク】引け 上抜け＝ 53 銘柄 下抜け＝ 31 銘柄 (5月7日)(株探ニュース)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPc1BZRlltR1E1NmlyZEdnM3NWWG05ajJkcGVBN0VMa01NSjJJOFZJTWRfVDR5MDJxUS1DenNzTkVGeG05ajdpMDFmNlFEcXlQWlFvQ0dPODlkNTJudDNPazVCR3Fod2pFLVdfc3hDTTQtbTZBSFlKV3VjbjBOYi1YY19XU3B0RDQ?oc=5",
+        "publishedAt": "Thu, 07 May 2026 06:47:00 GMT",
+        "snippet": "日経平均は急伸、半導体関連中心に指数を大きく押し上げ／相場概況(フィスコ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "日経平均は急伸、半導体関連中心に指数を大きく押し上げ／相場概況(フィスコ)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSkcxYXhEUllUQVAzZFBUZDZEdWNHZ3NHa3BxVnFaLVdKT2M2YkNla3JsZDlycFZiTlZYT3dRMnVodHdiZzVHU216VTBGcUhxcjMyWkdGbXhvckNRWnlqeHVxU2pxVDdVamxXbW9xSHZxVDJUeXVkeGxzR1JGMUVkQ0VPclo3NXM?oc=5",
+        "publishedAt": "Thu, 07 May 2026 05:21:00 GMT",
+        "snippet": "【アナリスト評価】信越化学工業、レーティング強気を継続、目標株価8,300円に引上げ（米系大手証券）(アイフィス株予報) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "google",
+        "title": "【アナリスト評価】信越化学工業、レーティング強気を継続、目標株価8,300円に引上げ（米系大手証券）(アイフィス株予報) - Yahoo!ファイナンス"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPS3pXdnh1QzlKMl9NY0xtc3dzOEo5ZFlPMllyNV95WTVIZkRVdG50TGJIVGxSQnhIdlkxdVJwOUlqWmE1Zjc2bEpMOTdYQ091N3ZNNURTMEVsZzZoeWlzejRlNDJsbjZPMlVZMHhSQ2NmMkxEYkFmdVFPUHB1UnM0dTF3elhfVFE?oc=5",
+        "publishedAt": "Thu, 07 May 2026 04:04:00 GMT",
+        "snippet": "後場の日経平均は3230円高でスタート、イビデンやソフトバンクGなどが上昇／後場の寄り付き概況(フィスコ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "後場の日経平均は3230円高でスタート、イビデンやソフトバンクGなどが上昇／後場の寄り付き概況(フィスコ)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNUFFoQ1Y2UElPaDc0dmlsa0VqRDZTWUJ1ZktnckpkVWkweER4ZWFzNjUwOVdzT3VPQXhqTERPb05BQTlzN290aGdudGswUnlXOXBqTHFDcWFnNVdwbUtFN0RFNHlfZXBzWHdTSjdVMFg0Nk5iLUFTazRoVW1zdWFxSHpqWFpiTjA?oc=5",
+        "publishedAt": "Thu, 07 May 2026 03:57:00 GMT",
+        "snippet": "日経平均は大幅続伸、ソフトバンクGが1銘柄で約717円分押し上げ(フィスコ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "日経平均は大幅続伸、ソフトバンクGが1銘柄で約717円分押し上げ(フィスコ)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQNkc3cHUxR01wNV8tWF9jRWMwYlY5QUxoYkdyTEVZY01GczlmcFgtdWhmLUkwaUZBd1VqS0F4aFJFUkJkOGtyMkZOOXZxcTJCbmJPejRYTnkwYkh0T1laY2hfRUx0anAxV0NKQnpOcEEtT0FpNTFGZEE2WjNMYkhSdGRPZjVRQXM?oc=5",
+        "publishedAt": "Thu, 07 May 2026 03:39:00 GMT",
+        "snippet": "後場に注目すべき3つのポイント～中東情勢の収束期待で買い優勢の展開(フィスコ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "後場に注目すべき3つのポイント～中東情勢の収束期待で買い優勢の展開(フィスコ)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxORmk3OFVTNHFrcVZJTm5XR0diOWg3VGRscGZNRXlyRFJ5bTVLdXA2RVItOVB5aXdtLVczQUUtdkJKWi12Rzd6eXF3dGxadUEzQjcwSy1sWnY4SlhhTTdHQlFpTmZjQmlpaEZGNHo1eVJ0QWwxaEd4R05GSWpLWlVRY21DUVA2T28?oc=5",
+        "publishedAt": "Thu, 07 May 2026 03:19:00 GMT",
+        "snippet": "日経平均は急伸、中東情勢の収束期待で買い優勢の展開／ランチタイムコメント(フィスコ) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "日経平均は急伸、中東情勢の収束期待で買い優勢の展開／ランチタイムコメント(フィスコ)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE16NV9kTHpLQmNrRmM5UmJpQlI5bHZhSWRPbk5NSXYtQWJFVFcwNDFSLXBSVUxtVkNXRy1STnYzNmVhNkVwNEVuOHlMSU1wcFdGU2NQeTIxMFJOX2VZNVFLWHozWQ?oc=5",
+        "publishedAt": "Thu, 07 May 2026 02:57:23 GMT",
+        "snippet": "半導体ETFが高値示唆、資金が装置・材料へ再流入の兆し【今日の市場はどう動いた？】 &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "半導体ETFが高値示唆、資金が装置・材料へ再流入の兆し【今日の市場はどう動いた？】"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPVER5UURNdVo3dlR6SFRfa3FGT2tCS0p2QUxRdzNvT0p4aDIxeWNuWXpYelNoTWtaSUlLXzFWcmwtWVdGNmRpQ0hSQVdLUG1wU3gxa2lhVUtEZ1ViQkpFRFk2ZTJMdmFmRGRuMkpXMHhJb1N1bjBYZkJQSUxHNVBOZTBCMk9zeEk?oc=5",
+        "publishedAt": "Thu, 07 May 2026 02:56:00 GMT",
+        "snippet": "日経平均は大幅続伸し初の６万２０００円台、プライム値上がり銘柄８割超＝７日前場(ウエルスアドバイザー) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "日経平均は大幅続伸し初の６万２０００円台、プライム値上がり銘柄８割超＝７日前場(ウエルスアドバイザー)"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1fMkp6dXlicG9laGZ2UEtQRG9zWXROT1ZkUG1PTEs5Wkg2OXg5NzNiUERobFBjc2lMRUxPOHItQU8wVS1ld1ZpQ2J4elNVRnhKUmxwWHNJRXRkWlRnRDMw?oc=5",
+        "publishedAt": "Thu, 07 May 2026 02:54:50 GMT",
+        "snippet": "信越化学工業(株)【4063】：今の株価の理由は？値動きの背景をAIが解説 &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "信越化学工業(株)【4063】：今の株価の理由は？値動きの背景をAIが解説"
+      },
+      {
+        "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPYm5mS1plUkltaDkySm45VHUwWFhaT19YOUtFWWxIOUdpMDV1R1ZTN3B2RjJtSDBfS29fc3cxbVBhUW5aUm52TDBiMXM5SnBVMTVIa2E5NXJKeDV0UXpQcnZURVU2aFEtbDRUMHFDN2E3TnBpYXYxUFBwVXViMmZUZWtWMTRzWlk?oc=5",
+        "publishedAt": "Thu, 07 May 2026 02:45:00 GMT",
+        "snippet": "本日の【ボリンジャー｜±３σブレイク】前場 上抜け＝ 58 銘柄 下抜け＝ 24 銘柄 (5月7日)(株探ニュース) &nbsp;&nbsp; Yahoo!ファイナンス",
+        "source": "Yahoo!ファイナンス",
+        "sourceType": "yahoo_finance",
+        "title": "本日の【ボリンジャー｜±３σブレイク】前場 上抜け＝ 58 銘柄 下抜け＝ 24 銘柄 (5月7日)(株探ニュース)"
+      }
+    ],
+    "elapsed_ms": 1740.8,
+    "status": 200
+  }
+}

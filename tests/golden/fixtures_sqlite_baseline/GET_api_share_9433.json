@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "GET",
+    "params": {},
+    "path": "/api/share/9433"
+  },
+  "response": {
+    "body": {
+      "code": "9433",
+      "metrics": [
+        {
+          "change": "+3.8%",
+          "name": "収益",
+          "value": "2.96兆円"
+        },
+        {
+          "change": "+0.7%",
+          "name": "税引前利益",
+          "value": "5,772億円"
+        },
+        {
+          "change": "+6.7%",
+          "name": "最終利益",
+          "value": "4,153億円"
+        }
+      ],
+      "name": "KDDI",
+      "ogp": {
+        "description": "KDDIの最新決算をAIが分析",
+        "title": "KDDI(9433) — AI決算分析 | Nikkei225 AI"
+      },
+      "sector": "情報・通信業",
+      "signal": "neutral",
+      "signalLabel": "neutral",
+      "signalScore": 6,
+      "summary": ""
+    },
+    "elapsed_ms": 1.9,
+    "status": 200
+  }
+}
