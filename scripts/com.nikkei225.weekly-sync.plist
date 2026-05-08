@@ -12,7 +12,7 @@
     <array>
         <string>/bin/zsh</string>
         <string>-lc</string>
-        <string>cd /Users/apple/Desktop/nikkei225_data_tools &amp;&amp; source .venv/bin/activate &amp;&amp; set -a &amp;&amp; source .env.local &amp;&amp; set +a &amp;&amp; python scripts/sync_jpx_flows.py &amp;&amp; python migrations/load_json_caches.py &amp;&amp; python scripts/sync_market_caps.py &gt;&gt; logs/weekly_$(date +%Y-%m-%d).log 2&gt;&amp;1</string>
+        <string>cd /Users/apple/nikkei225_data_tools &amp;&amp; source .venv/bin/activate &amp;&amp; set -a &amp;&amp; source .env.local &amp;&amp; set +a &amp;&amp; python scripts/sync_jpx_flows.py &amp;&amp; python migrations/load_json_caches.py &amp;&amp; python scripts/sync_market_caps.py &gt;&gt; logs/weekly_$(date +%Y-%m-%d).log 2&gt;&amp;1</string>
     </array>
 
     <!-- Sundays at 10:00 JST. Sunday in launchd: Weekday=0 (or 7 — both accepted). -->
@@ -24,12 +24,12 @@
     </dict>
 
     <key>StandardOutPath</key>
-    <string>/Users/apple/Desktop/nikkei225_data_tools/logs/launchd-weekly-out.log</string>
+    <string>/Users/apple/nikkei225_data_tools/logs/launchd-weekly-out.log</string>
     <key>StandardErrorPath</key>
-    <string>/Users/apple/Desktop/nikkei225_data_tools/logs/launchd-weekly-err.log</string>
+    <string>/Users/apple/nikkei225_data_tools/logs/launchd-weekly-err.log</string>
 
     <key>WorkingDirectory</key>
-    <string>/Users/apple/Desktop/nikkei225_data_tools</string>
+    <string>/Users/apple/nikkei225_data_tools</string>
 
     <key>RunAtLoad</key>
     <false/>

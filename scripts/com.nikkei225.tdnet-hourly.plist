@@ -14,7 +14,7 @@
     <array>
         <string>/bin/zsh</string>
         <string>-lc</string>
-        <string>cd /Users/apple/Desktop/nikkei225_data_tools &amp;&amp; source .venv/bin/activate &amp;&amp; set -a &amp;&amp; source .env.local &amp;&amp; set +a &amp;&amp; python sync_all.py --step kessan --resume &gt;&gt; logs/tdnet_hourly_$(date +%Y-%m-%d).log 2&gt;&amp;1 &amp;&amp; python sync_all.py --step ir --resume &gt;&gt; logs/tdnet_hourly_$(date +%Y-%m-%d).log 2&gt;&amp;1</string>
+        <string>cd /Users/apple/nikkei225_data_tools &amp;&amp; source .venv/bin/activate &amp;&amp; set -a &amp;&amp; source .env.local &amp;&amp; set +a &amp;&amp; python sync_all.py --step kessan --resume &gt;&gt; logs/tdnet_hourly_$(date +%Y-%m-%d).log 2&gt;&amp;1 &amp;&amp; python sync_all.py --step ir --resume &gt;&gt; logs/tdnet_hourly_$(date +%Y-%m-%d).log 2&gt;&amp;1</string>
     </array>
 
     <!-- Hourly 09:00-18:00 JST, weekdays. Mon=1, Fri=5. -->
@@ -72,12 +72,12 @@
     </array>
 
     <key>StandardOutPath</key>
-    <string>/Users/apple/Desktop/nikkei225_data_tools/logs/launchd-tdnet-out.log</string>
+    <string>/Users/apple/nikkei225_data_tools/logs/launchd-tdnet-out.log</string>
     <key>StandardErrorPath</key>
-    <string>/Users/apple/Desktop/nikkei225_data_tools/logs/launchd-tdnet-err.log</string>
+    <string>/Users/apple/nikkei225_data_tools/logs/launchd-tdnet-err.log</string>
 
     <key>WorkingDirectory</key>
-    <string>/Users/apple/Desktop/nikkei225_data_tools</string>
+    <string>/Users/apple/nikkei225_data_tools</string>
 
     <key>RunAtLoad</key>
     <false/>

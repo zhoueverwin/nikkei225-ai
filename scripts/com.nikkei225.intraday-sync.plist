@@ -17,7 +17,7 @@
     <array>
         <string>/bin/zsh</string>
         <string>-lc</string>
-        <string>cd /Users/apple/Desktop/nikkei225_data_tools &amp;&amp; source .venv/bin/activate &amp;&amp; set -a &amp;&amp; source .env.local &amp;&amp; ALLOW_INTRADAY_TODAY=1 set +a &amp;&amp; ALLOW_INTRADAY_TODAY=1 python -c 'from pipeline.db import get_connection; from pipeline.sync_stock_prices import sync_multiple; conn=get_connection(); codes=[r[&quot;id&quot;] for r in conn.execute(&quot;SELECT id FROM companies WHERE is_nikkei225=1&quot;).fetchall()]; conn.close(); sync_multiple(codes, days=2)' &gt;&gt; logs/intraday_$(date +%Y-%m-%d).log 2&gt;&amp;1</string>
+        <string>cd /Users/apple/nikkei225_data_tools &amp;&amp; source .venv/bin/activate &amp;&amp; set -a &amp;&amp; source .env.local &amp;&amp; ALLOW_INTRADAY_TODAY=1 set +a &amp;&amp; ALLOW_INTRADAY_TODAY=1 python -c 'from pipeline.db import get_connection; from pipeline.sync_stock_prices import sync_multiple; conn=get_connection(); codes=[r[&quot;id&quot;] for r in conn.execute(&quot;SELECT id FROM companies WHERE is_nikkei225=1&quot;).fetchall()]; conn.close(); sync_multiple(codes, days=2)' &gt;&gt; logs/intraday_$(date +%Y-%m-%d).log 2&gt;&amp;1</string>
     </array>
 
     <!-- Hourly 09:00–15:00 JST, weekdays only. TSE: 09:00–15:30 JST. -->
@@ -66,12 +66,12 @@
     </array>
 
     <key>StandardOutPath</key>
-    <string>/Users/apple/Desktop/nikkei225_data_tools/logs/launchd-intraday-out.log</string>
+    <string>/Users/apple/nikkei225_data_tools/logs/launchd-intraday-out.log</string>
     <key>StandardErrorPath</key>
-    <string>/Users/apple/Desktop/nikkei225_data_tools/logs/launchd-intraday-err.log</string>
+    <string>/Users/apple/nikkei225_data_tools/logs/launchd-intraday-err.log</string>
 
     <key>WorkingDirectory</key>
-    <string>/Users/apple/Desktop/nikkei225_data_tools</string>
+    <string>/Users/apple/nikkei225_data_tools</string>
 
     <key>RunAtLoad</key>
     <false/>
