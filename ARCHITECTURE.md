@@ -130,6 +130,372 @@ Same wire format as the legacy implementation — all React components in `web/s
 
 ---
 
+## Deep Dive: Chat Agent Internals
+
+This section explains each design decision in detail — useful when
+building or modifying an agentic system.
+
+### Full Request Lifecycle
+
+```mermaid
+sequenceDiagram
+    participant Browser
+    participant FastAPI as FastAPI<br/>server.py
+    participant Stream as stream.py<br/>run_chat_stream()
+    participant Memory as memory.py<br/>recall
+    participant Agent as agent.py<br/>Agent Loop
+    participant LLM as DeepSeek<br/>deepseek-chat
+    participant Executor as tool_executor.py
+    participant Tool as Tool / Sub-tool
+    participant DB as SQLite / Exa / RSS
+    participant Flush as memory_flush.py
+
+    Browser->>FastAPI: POST /api/chat/{code}  {message}
+    FastAPI->>FastAPI: auth resolve, thread create/reuse<br/>_build_company_context()
+    FastAPI->>Stream: run_chat_stream(turn, config)
+    Stream->>Memory: recall_memo_text(code) — up to 3 memos, BM25
+    Memory-->>Stream: memo bullet list (or empty)
+    Stream->>Agent: run(messages, tools, config)
+
+    loop Agent Loop (max_iterations+1 times)
+        Agent->>Agent: microcompact if ≥8 tool msgs
+        Agent->>LLM: chat.completions.create(stream=True)<br/>system + history + new query + tool schemas
+        LLM-->>Agent: stream: text deltas or tool_calls
+        Agent-->>Stream: StreamProgressEvent (text chunk)
+        Stream-->>FastAPI: SSE {type:"text", text: delta}
+        FastAPI-->>Browser: SSE chunk
+
+        alt finish_reason == "tool_calls"
+            Agent->>Executor: execute_tool_calls(calls)
+            Executor->>Executor: partition into concurrent / solo batches
+            loop Per batch
+                Executor->>Tool: execute(code, company_name, args, cid_start)
+                Tool->>DB: fetch (SQLite / Exa / RSS)
+                DB-->>Tool: raw data
+                Tool-->>Executor: ToolResult {summary_for_llm, widget, citations}
+                Executor-->>Stream: ToolStartEvent, ToolEndEvent
+                Stream-->>FastAPI: SSE tool_call, tool_result, citation, widget
+                FastAPI-->>Browser: SSE chunks
+            end
+            Agent->>Agent: append tool results to messages, loop
+        else finish_reason == "stop"
+            Agent->>Agent: break
+        end
+    end
+
+    Agent->>Flush: maybe_flush(history) — best-effort, ≥2 turns
+    Flush->>LLM: extract durable facts from history
+    Flush->>DB: INSERT agent_memos (memo_type='chat_session')
+
+    Stream-->>FastAPI: DoneEvent + final_state
+    FastAPI->>DB: INSERT chat_messages (content, blocks, tokens)
+    FastAPI-->>Browser: SSE [DONE]
+```
+
+---
+
+### 1. The Agentic Loop (Think → Act → Observe)
+
+Every LLM-powered agent follows the same fundamental cycle. Here's how
+each phase maps to code:
+
+**Think**: `agent.py:run()` builds the full message list and calls
+DeepSeek. The model reads the system prompt, conversation history, memo
+context, and the user query, then decides whether to answer directly
+(`finish_reason=stop`) or invoke tools (`finish_reason=tool_calls`).
+
+**Act**: `tool_executor.py:execute_tool_calls()` fires the tool calls.
+Tools fetch live data (SQLite, Exa, RSS) and return structured results —
+never ask the LLM to "look something up." Data fetch is always code;
+analysis is always LLM.
+
+**Observe**: Tool results are appended to the messages list as
+`role=tool` entries, each keyed to a `tool_call_id`. The loop then
+restarts — the model now sees what the tools returned and decides whether
+to call more tools or produce the final answer.
+
+**Termination**: Two conditions stop the loop:
+1. `finish_reason == "stop"` — model chose to respond, no more tools.
+2. `iterations >= max_iterations` — hard cap (free=0, premium=5).
+
+```
+iteration 0:  user query → LLM → tool_calls=[get_financials, web_search]
+iteration 1:  tool results → LLM → tool_calls=[read_filing]
+iteration 2:  tool results → LLM → stop → final answer
+```
+
+---
+
+### 2. Router Tool Pattern (Two-Level Tool Hierarchy)
+
+A naive design exposes every sub-tool directly. With 7+ sub-tools, the
+model sees a long schema list every call, wastes tokens picking
+sub-tools, and makes errors.
+
+The **router pattern** wraps related sub-tools behind a single top-level
+tool that takes a free-form query. The router makes its own inner LLM
+call to route the query to the right leaf tool(s). From the outer
+agent's perspective there are only 5 tools; from the router's
+perspective it only needs to pick among 2–3 sub-tools.
+
+```
+Outer Agent (DeepSeek, 5 tools visible)
+    └→ get_financials(query="前期の売上と利益は?")
+           Inner LLM call: "route this to financial_history AND earnings_calendar"
+           ├→ financial_history(code, periods=4)   → SQLite financial_data
+           └→ earnings_calendar(code, window=90d)  → SQLite earnings_calendar
+           Renumber citations [1],[2],[3] sequentially
+           Return combined summary_for_llm + widgets + citations
+    └→ get_market_data(query="直近のニュースと株価")
+           Inner LLM call: "route to news AND stock_price"
+           ├→ news(code)          → Google News / Yahoo RSS
+           └→ stock_price(code)   → SQLite stock_prices
+           Renumber citations
+           Return combined result
+```
+
+**Why inner LLM for routing vs rule-based dispatch?**  
+A rule-based dispatcher (keyword matching) fails on ambiguous queries
+("通期見通し" could be earnings calendar OR financial history). The inner
+LLM handles intent naturally. Cost is small — routing calls use minimal
+tokens and no tools themselves.
+
+**Why not just give the outer agent all 7 sub-tools?**  
+Context budget. Every tool schema added to the prompt costs ~100–200
+tokens. With OpenAI-format function calling, 7 detailed tool schemas
+push the system prompt to ~6K tokens before any data is injected. 5 +
+inner routing keeps total prompt overhead under 3K tokens.
+
+---
+
+### 3. Concurrency Model
+
+`tool_executor.py` partitions tool calls into **batches** and runs each
+batch as either concurrent or serial:
+
+```python
+# Simplified logic:
+batches = []
+current = []
+for call in tool_calls:
+    tool = registry[call.name]
+    if tool.concurrency_safe and current and current[-1].concurrency_safe:
+        current.append(call)      # extend current parallel batch
+    else:
+        if current:
+            batches.append(current)
+        current = [call]          # start new batch
+batches.append(current)
+
+for batch in batches:
+    if len(batch) == 1 or not batch[0].concurrency_safe:
+        results = [await tool.execute(...)]          # serial
+    else:
+        results = await asyncio.gather(              # parallel
+            *[tool.execute(...) for tool in batch]
+        )
+```
+
+`read_filing` is `concurrency_safe=False` because it does a multi-MB
+string scan over PDF text and holds a DB cursor. Everything else is
+`concurrency_safe=True` (each tool opens its own DB connection or
+makes an independent HTTP call).
+
+**Effect**: if the model calls `get_financials` and `web_search` in the
+same turn, they run concurrently — halving latency. If it also calls
+`read_filing`, that runs after the concurrent pair completes.
+
+---
+
+### 4. Context Window Management (Microcompaction)
+
+A multi-turn session accumulates tool messages fast:
+- Each tool call produces a `role=tool` message (often 500–2000 tokens)
+- After 5 iterations × 3 tool calls = 15 tool messages ≈ 15K–30K tokens
+- At 60K tokens the model's effective reasoning degrades
+
+**Microcompaction** (`microcompact.py`) triggers when either:
+- Accumulated tool message count ≥ `COUNT_TRIGGER` (default 8), OR
+- Total token count in tool messages > `TOKEN_TRIGGER` (default 60K)
+
+It keeps the last `KEEP_RECENT=4` tool messages verbatim (they have the
+freshest data) and strips the content of older ones, replacing with a
+one-line summary. The model still sees that those tools were called (so
+it doesn't repeat them), but the token cost drops 80–90%.
+
+```
+Before compaction (12 tool messages, ~18K tokens):
+  tool[1] result: "revenue 2.1T, OP 320B..." (800 tokens)
+  tool[2] result: "stock_prices: [...500 rows...]" (1200 tokens)
+  ...
+  tool[9–12] result: verbatim (kept)
+
+After compaction (12 tool messages, ~3K tokens):
+  tool[1] result: "[compacted]"   (4 tokens)
+  tool[2] result: "[compacted]"   (4 tokens)
+  ...
+  tool[9–12] result: verbatim (kept)
+```
+
+The yield of a `MicrocompactEvent` is informational — it lets the
+frontend (or logs) show "compacted N tokens" as a debug trace.
+
+---
+
+### 5. Memory Architecture (Session Memory Across Conversations)
+
+The agent has **three memory time horizons**:
+
+| Horizon | Where | What's stored | When read |
+|---|---|---|---|
+| Intra-turn | `messages[]` list | Full tool results, raw text | Every LLM call in current turn |
+| Intra-session | `chat_messages` table | Conversation history (role+content) | Loaded as context window |
+| Cross-session | `agent_memos` table | Durable facts extracted by flush | System prompt preamble |
+
+**Recall** (`memory.py`): At the start of every session, a BM25 search
+queries `agent_memos` for this company. Up to 3 memos are retrieved and
+rendered as a bullet list injected into the system prompt. They give
+the model heuristic context ("user is long-term holder, prefers
+dividend-focused analysis") without bloating the context window.
+
+**IMPORTANT guardrail**: the system prompt explicitly says "memos are
+for heuristic hints only — NEVER use them for time-sensitive facts
+(prices, dividends, forecasts). Always call tools for those." Without
+this, a model might answer "the dividend is ¥200" from a 6-month-old
+memo instead of fetching the latest from the DB.
+
+**Flush** (`memory_flush.py`): After ≥2 turns, a best-effort
+(fire-and-forget, no `await`) inner LLM call extracts durable facts from
+the conversation. "Durable" means stable across time: user investment
+thesis, sector interests, preferred analysis style. Time-sensitive data
+(stock prices, latest earnings) is explicitly excluded. The result is
+saved to `agent_memos` as `memo_type='chat_session'`.
+
+**Why BM25 over embeddings?**
+- BM25 is a proven TF-IDF variant — fast, zero infrastructure (runs in
+  the same SQLite process), and works well for keyword-heavy financial
+  Japanese text (company names, ticker codes, terminology).
+- Embeddings require a separate model (OpenAI or local), add ~100ms
+  per query, and need a vector store. For a 19-memo table the accuracy
+  gain would be invisible.
+
+---
+
+### 6. Citation System
+
+Every piece of data the model references must have a traceable source.
+The citation system enforces this end-to-end:
+
+1. **Tool assigns IDs**: Each leaf tool assigns citation IDs starting at
+   `cid_start` (passed in so IDs are globally unique per turn).
+   `cite(cid, source_type, title, url, pdf_url, date)` returns a
+   `Citation` object and a `[N]` marker to embed in the summary text.
+
+2. **Router renumbers**: When `get_financials` aggregates results from
+   `financial_history` (citations [1][2]) and `earnings_calendar`
+   (citation [1]), it renumbers the second sub-tool's citations
+   starting at 3 → [3]. The summary text is updated by string
+   replacement.
+
+3. **Agent carries through**: The outer agent puts the full
+   `summary_for_llm` (with embedded [N] markers) into the tool message.
+   The model is instructed to carry through [N] from source text into
+   its final answer, not to invent new citation numbers.
+
+4. **Translator emits**: `event_translator.py` emits each citation as a
+   separate `citation` SSE event with full metadata (url, pdf_url, date).
+   The React component (`CitationFootnotes`) renders them as footnotes
+   with links.
+
+**Why separate `citation` events rather than embedding URLs inline?**
+Inline URLs bloat the streamed text (long URLs break formatting). More
+importantly, citation metadata is structured — React can render a
+hoverable card with source type icon, date, PDF badge. That's not
+possible from inline markdown links.
+
+---
+
+### 7. Guardrails
+
+Several layers prevent common agentic failure modes:
+
+| Failure mode | Guardrail | Implementation |
+|---|---|---|
+| Infinite tool loop | Hard iteration cap | `max_iterations` in `AgentConfig` |
+| Repeating same query | Jaccard similarity warning | `scratchpad.py` — warns after 3 similar calls (threshold 0.7) |
+| Stale data from memory | System prompt data-freshness rule | Explicit: "never use memos for prices/forecasts, always call tools" |
+| Investment advice | Forbidden phrase list | `channels.py` — 6 forbidden phrases (買い時, 推奨, 割安, 割高, 有望, 売り時) |
+| Invented citations | Citation rule in prompt | "only use [N] where tools explicitly provided the marker" |
+| Context overflow | Microcompaction | Strips old tool content at 8-msg / 60K-token threshold |
+| Anon users calling tools | Empty tool registry | When `tier=free`, `run()` is called with `tools=[]` |
+| Metadata chatter | Prompt rule | No "～を調べます" / "～を確認しました" — tool UI shows this |
+
+---
+
+### 8. Streaming Architecture
+
+The agent is a chain of async generators. Each layer yields typed
+events; the next layer translates or forwards them. Nothing blocks.
+
+```
+agent.py:run()                       yields AgentEvent
+    ↓
+stream.py:run_chat_stream()          translates + yields (block_dict, None)
+    ↓                                or (None, final_state) at end
+server.py:_stream_chat_turn()        yields f"data: {json}\n\n"
+    ↓
+FastAPI StreamingResponse            HTTP/1.1 chunked transfer
+    ↓
+Browser EventSource                  parses SSE, dispatches events
+```
+
+**Why generator chains instead of queues?**
+Backpressure. If the browser is slow, FastAPI pauses sending, which
+pauses the generator, which pauses the DeepSeek stream. No buffering
+needed. With queues you'd need bounded buffers and explicit flow control.
+
+**Why SSE instead of WebSockets?**
+SSE is unidirectional (server → browser), which is all we need. It
+reconnects automatically on drop, works through HTTP proxies, and has
+native browser support (`EventSource`). WebSockets add bidirectional
+complexity for no benefit here — the user's new query starts a new
+HTTP POST.
+
+---
+
+### Key File Map
+
+| Concept | File |
+|---|---|
+| HTTP endpoint + context build | `server.py` → `chat_legacy()`, `_stream_chat_turn()`, `_build_company_context()` |
+| Session + message persistence | `chat/threads.py` |
+| Stream adapter (event → SSE) | `chat/stream.py` |
+| Agentic loop | `chat/agent/agent.py` |
+| LLM client (DeepSeek) | `chat/agent/llm_client.py` |
+| System prompt builder | `chat/agent/prompts.py` |
+| Channel guardrails | `chat/agent/channels.py` |
+| Tool executor + concurrency | `chat/agent/tool_executor.py` |
+| Tool registry | `chat/agent/tools/__init__.py` |
+| Router: financials | `chat/agent/tools/get_financials.py` |
+| Router: market data | `chat/agent/tools/get_market_data.py` |
+| Leaf: filing reader | `chat/agent/tools/read_filings.py` |
+| Leaf: web search (Exa) | `chat/agent/tools/web_search.py` |
+| Leaf: memory search | `chat/agent/tools/memory_search.py` |
+| Sub-tool: financial history | `chat/agent/tools/financials.py` |
+| Sub-tool: earnings calendar | `chat/agent/tools/earnings.py` |
+| Sub-tool: news | `chat/agent/tools/news.py` |
+| Sub-tool: stock prices | `chat/agent/tools/stock_price.py` |
+| Sub-tool: IR disclosures | `chat/agent/tools/filings_list.py` |
+| Microcompaction | `chat/agent/microcompact.py` |
+| Memory recall | `chat/agent/memory.py` |
+| Memory flush | `chat/agent/memory_flush.py` |
+| Scratchpad (loop guard) | `chat/agent/scratchpad.py` |
+| Event types | `chat/agent/types.py` |
+| Event translator | `chat/agent/event_translator.py` |
+
+
+---
+
 # 2. Rapid Rating Agent
 
 Linear 4-stage pipeline. Three sequential LLM calls produce a rating
