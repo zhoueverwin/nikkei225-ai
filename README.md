@@ -239,6 +239,34 @@ Cron is wired via **5 macOS launchd jobs**:
 | `scripts/com.nikkei225.weekly-sync.plist` | **Sundays 10:00 JST** | JPX investor flows + market caps. Runs `sync_jpx_flows.py` → `load_json_caches.py` → `sync_market_caps.py`. |
 | `scripts/com.nikkei225.gpif-quarterly.plist` | **5th of each month 10:00 JST** | GPIF quarterly portfolio. Monthly cadence is harmless (idempotent); covers the quarterly publication ~60 days after quarter-end. |
 
+### Architecture: why every plist calls a Python wrapper
+
+Each plist's `ProgramArguments` is just:
+
+```
+.venv/bin/python  scripts/launchd_runner.py  <job-name>
+```
+
+**No shell, no `source .venv/bin/activate`, no `source .env.local`.** The
+runner does all of that in Python:
+
+1. Loads `.env.local` into the process environment.
+2. `chdir`s to the project root.
+3. Looks up the command sequence for `<job-name>` in a dispatch dict.
+4. Runs each command, tee'ing stdout/stderr to `logs/<job>_<YYYY-MM-DD>.log`.
+
+**Why this design:** macOS 15 (Tahoe) TCC blocks launchd-spawned `/bin/zsh`
+from reading user-owned files unless `/bin/zsh` itself is granted Full Disk
+Access — and granting FDA to a system binary via the GUI picker is
+impractical (system paths are hidden from the file dialog). Calling a
+user-space binary (`.venv/bin/python`) directly sidesteps the issue: that
+binary is easy to grant FDA to if needed, and on most Macs it isn't even
+required because user-space binaries have broader default access than
+`/bin/zsh` does.
+
+When adding a new scheduled job: add a recipe to `JOBS` in
+`scripts/launchd_runner.py`, then create a plist that points at it.
+
 ### How they work together
 
 - **09:00 JST** — TSE opens. `stock_prices` row for today doesn't exist yet.
@@ -253,30 +281,51 @@ Cron is wired via **5 macOS launchd jobs**:
 
 ### Loading all launchd jobs (run once)
 
-```bash
-# Symlink all 5 plists to ~/Library/LaunchAgents/
-for f in scripts/com.nikkei225.*.plist; do
-  ln -sf "$(pwd)/$f" ~/Library/LaunchAgents/
-done
+The plists hard-code `/Users/apple/nikkei225_data_tools` paths. If the
+repo lives elsewhere, edit the plists first or sed-replace the paths.
 
-# Load each
+```bash
+# Copy all 5 plists into ~/Library/LaunchAgents/ (copy, not symlink — launchd
+# can be picky about plist permissions on symlinks)
+cp scripts/com.nikkei225.*.plist ~/Library/LaunchAgents/
+
+# Load each (idempotent — unload first in case a previous version was loaded)
 for f in ~/Library/LaunchAgents/com.nikkei225.*.plist; do
-  launchctl unload "$f" 2>/dev/null  # in case previous version was loaded
+  launchctl unload "$f" 2>/dev/null
   launchctl load "$f"
 done
 
 # Verify all 5 are loaded:
 launchctl list | grep nikkei225
-# Expected:
+# Expected (PID column = "-" when idle, exit column = 0):
 #   - com.nikkei225.daily-sync
 #   - com.nikkei225.intraday-sync
 #   - com.nikkei225.tdnet-hourly
 #   - com.nikkei225.weekly-sync
 #   - com.nikkei225.gpif-quarterly
 
-# Trigger any job manually for testing:
-launchctl start com.nikkei225.weekly-sync
-launchctl start com.nikkei225.tdnet-hourly
+# Manually fire any job for testing (kickstart -k force-restarts a running one):
+launchctl kickstart -k gui/$(id -u)/com.nikkei225.intraday-sync
+
+# Tail the runner log to see what it actually ran:
+tail -f logs/intraday_sync_$(date +%Y-%m-%d).log
+```
+
+After a repo move, paths inside the venv (`.venv/bin/activate`,
+`.venv/pyvenv.cfg`) and inside the plists need to be updated to the new
+absolute path before `launchctl load` works. Easiest way:
+
+```bash
+# Patch venv activate scripts (preserves installed packages)
+perl -i -pe 's|/Users/apple/OLD_PATH|/Users/apple/NEW_PATH|g' \
+  .venv/bin/activate .venv/bin/activate.csh .venv/bin/activate.fish .venv/pyvenv.cfg
+
+# Patch plists, reinstall, reload
+perl -i -pe 's|/Users/apple/OLD_PATH|/Users/apple/NEW_PATH|g' scripts/com.nikkei225.*.plist
+cp scripts/com.nikkei225.*.plist ~/Library/LaunchAgents/
+for f in ~/Library/LaunchAgents/com.nikkei225.*.plist; do
+  launchctl unload "$f" 2>/dev/null; launchctl load "$f"
+done
 ```
 
 ### Manual override of the in-session guard
@@ -305,27 +354,53 @@ launchctl start com.nikkei225.daily-sync
 
 ### IMPORTANT setup gotchas
 
-1. **Move repo OUT of iCloud-synced directories.** Default `~/Desktop/` is
-   iCloud-synced on most Macs, which can corrupt the local SQLite fallback DB
-   (`data/nikkei225ai.db`) under heavy writes. Recommend moving to `~/code/` or
-   disable iCloud Desktop & Documents sync (System Settings → Apple Account →
-   iCloud → Drive → Sync this Mac).
+1. **Repo location: keep it out of iCloud-synced directories AND out of
+   `~/Desktop`, `~/Documents`, `~/Downloads`.** On modern macOS those folders
+   are protected by stricter TCC than the rest of `~/`, and launchd jobs
+   will hit "Operation not permitted" when reading project files. iCloud
+   sync of `~/Desktop` can also corrupt the SQLite fallback DB
+   (`data/nikkei225ai.db`) under heavy writes. Recommended location:
+   `~/nikkei225_data_tools/` (a top-level directory under `$HOME`). Disable
+   iCloud Desktop & Documents sync if it's enabled (System Settings → Apple
+   Account → iCloud → Drive → Sync this Mac).
 
-2. **Time zone matters.** launchd's `StartCalendarInterval` uses the laptop's
+2. **macOS Tahoe (15.x) TCC + launchd.** launchd-spawned processes do NOT
+   inherit Terminal.app's Full Disk Access. If you ever revert to a
+   shell-based plist (`/bin/zsh -lc "..."`), every job will fail with
+   `getcwd: cannot access parent directories: Operation not permitted` and
+   `zsh:source:1: operation not permitted: .venv/bin/activate`. The
+   workaround currently in use: don't use a shell — call `.venv/bin/python
+   scripts/launchd_runner.py <job>` directly. The runner handles env
+   loading, chdir, and command sequencing. See "Architecture" subsection
+   above. If you must restore the shell-based version for some reason, you
+   need to grant Full Disk Access to `/bin/zsh`, which requires dragging it
+   from a Finder window with hidden files visible (`⌘⇧.`) — system binaries
+   are hidden from the standard file picker.
+
+3. **Time zone matters.** launchd's `StartCalendarInterval` uses the laptop's
    *local* time zone. If you travel through time zones, the sync fires at the
    wrong wall-clock time vs JST. For best results, set the Mac to JST while
    running as a server.
 
-3. **Lid-closed operation.** A MacBook with the lid closed and no external
+4. **Lid-closed operation.** A MacBook with the lid closed and no external
    display will sleep — sync won't run. Two options:
    - Plug in an external monitor (or use HDMI dummy plug) so the Mac stays
      awake with lid closed.
    - Run `caffeinate -d` in a background process to prevent sleep.
 
-4. **Logs.** All sync runs append to `logs/sync_YYYY-MM-DD.log` and
-   `logs/launchd-{out,err}.log`. Tail those when debugging.
+5. **Logs.** Three places to look when debugging:
+   - `logs/<job>_<YYYY-MM-DD>.log` — runner output: each command run + exit
+     code + sync stdout/stderr. Job names use underscores (e.g.
+     `intraday_sync_2026-05-08.log`, `daily_sync_…`, `tdnet_hourly_…`,
+     `weekly_sync_…`, `gpif_quarterly_…`).
+   - `logs/launchd-<job>-{out,err}.log` — launchd's own capture of the
+     ProgramArguments stdout/stderr. Should be empty in normal operation
+     (the runner redirects to its own log). If you see TCC / permission
+     errors, they show up here, not in the runner log.
+   - `launchctl list | grep nikkei225` — exit code column shows the most
+     recent run's exit status (0 = success).
 
-5. **Heartbeat into `sync_runs` table.** Each sync writes a row at start +
+6. **Heartbeat into `sync_runs` table.** Each sync writes a row at start +
    end. Query freshness:
    ```sql
    SELECT job_name,
